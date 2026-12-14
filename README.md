@@ -3,16 +3,17 @@
 TextBI is a free, browser-based design studio for creating custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
 
 **Suggested GitHub repository description:**
-Free browser-based logo maker, YouTube banner creator, and text-behind-image editor. Customize designs and export high-resolution PNGs.
+Free all-in-one browser studio for custom logos, YouTube channel art, and text-behind-image designs. Create, preview, and export high-resolution PNGs—no install needed.
 
 ## Features
 
 - **Text Behind Image:** Keep the original layered text effect and image-blend controls.
 - **Logo:** Create a 1024 × 1024 px design, including transparent PNG backgrounds.
 - **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
+- **Responsive editing:** Titles automatically fit the preview on mobile and desktop; short names use balanced color groups, and a one-character title clearly disables the unused second group.
 - **Custom designs:** Choose sample or local backgrounds; adjust title, typeface, colors, and banner subtitle.
 - **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
-- **PNG export:** Each mode exports at its intended pixel dimensions.
+- **PNG export:** Each mode exports at its intended pixel dimensions with the selected font, text opacity, blend mode, and design styling.
 
 ## Use TextBI
 

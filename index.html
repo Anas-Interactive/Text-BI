@@ -3,29 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create text-behind-image designs, custom logos, and YouTube channel banners in your browser. Export crisp PNGs in the right dimensions for every project.">
+    <meta name="description" content="Create logos, YouTube banners, and text-behind-image art in TextBI, a free all-in-one browser studio with high-resolution PNG exports.">
     <meta name="google-site-verification" content="SRDoUBk6adfovfpD_oNQG4BuT_fqkUjoUKlzWg_xtz0">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#111827">
     <link rel="canonical" href="https://anasjdev.github.io/TEXTBI/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TextBI">
-    <meta property="og:title" content="TextBI — Free Logo &amp; YouTube Banner Maker">
-    <meta property="og:description" content="Create text-behind-image designs, custom logos, and YouTube channel banners in your browser. Export crisp PNGs in the right dimensions for every project.">
+    <meta property="og:title" content="TextBI — Free Logo, Banner &amp; Text Art Maker">
+    <meta property="og:description" content="Create logos, YouTube banners, and text-behind-image art in TextBI, a free all-in-one browser studio with high-resolution PNG exports.">
     <meta property="og:url" content="https://anasjdev.github.io/TEXTBI/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="TextBI — Free Logo &amp; YouTube Banner Maker">
-    <meta name="twitter:description" content="Create text-behind-image designs, custom logos, and YouTube channel banners in your browser. Export crisp PNGs in the right dimensions for every project.">
+    <meta name="twitter:title" content="TextBI — Free Logo, Banner &amp; Text Art Maker">
+    <meta name="twitter:description" content="Create logos, YouTube banners, and text-behind-image art in TextBI, a free all-in-one browser studio with high-resolution PNG exports.">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <title>TextBI — Free Logo &amp; YouTube Banner Maker</title>
+    <title>TextBI — Free Logo, Banner &amp; Text Art Maker</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "TextBI",
       "url": "https://anasjdev.github.io/TEXTBI/",
-      "description": "A browser-based editor for text-behind-image designs, custom logos, and YouTube channel banners.",
+      "description": "A free all-in-one browser studio for logos, YouTube banners, and text-behind-image art with high-resolution PNG exports.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -630,6 +630,13 @@
         .color-hex-input:focus {
             border-color: #00BFFF;
         }
+
+        .color-hex-input:disabled,
+        .color-picker-btn:disabled,
+        .swap-colors-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
         
         .color-picker-btn {
             background-color: rgba(255, 255, 255, 0.1);
@@ -1040,6 +1047,10 @@
                 padding: 14px;
             }
 
+            .mode-switch {
+                max-width: 100%;
+            }
+
             .logo {
                 font-size: 2.2rem;
             }
@@ -1071,6 +1082,35 @@
             
             .color-picker-area {
                 height: 180px;
+            }
+
+            .color-picker-container {
+                gap: 10px;
+            }
+
+            .color-preview {
+                flex: 0 0 36px;
+                width: 36px;
+                height: 36px;
+            }
+
+            .color-input-wrapper,
+            .color-input,
+            .color-hex-input {
+                min-width: 0;
+            }
+
+            .color-input {
+                gap: 8px;
+            }
+
+            .color-hex-input {
+                padding: 10px 8px;
+            }
+
+            .color-picker-btn {
+                flex: 0 0 auto;
+                padding: 10px 12px;
             }
             
             .preset-colors {
@@ -1123,7 +1163,7 @@
                 <span class="logo-text-blue">Bİ</span>
             </div>
             <h1>Create a Logo, YouTube Banner, or Text-Behind-Image Design</h1>
-            <p class="subtitle">A free browser-based design studio with crisp PNG exports.</p>
+            <p class="subtitle">Your free all-in-one creator studio—design and export, right in your browser.</p>
         </header>
 
         <nav class="mode-switch" role="tablist" aria-label="Choose a design type">
@@ -1223,7 +1263,7 @@
                         <label for="blendMode">Image Blend</label>
                         <span id="blendValue">Multiply</span>
                     </div>
-                    <input type="range" min="1" max="5" value="3" class="slider" id="blendMode" aria-label="Image blend mode">
+                    <input type="range" min="1" max="5" value="4" class="slider" id="blendMode" aria-label="Image blend mode">
                 </div>
 
                 <label class="field-label" for="fontFamily">Font style</label>
@@ -1424,6 +1464,7 @@
         const color1HexInput = document.getElementById('color1Hex');
         const color2HexInput = document.getElementById('color2Hex');
         const colorPickerBtns = document.querySelectorAll('.color-picker-btn');
+        const secondColorPickerBtn = document.querySelector('.color-picker-btn[data-part="2"]');
         const swapColorsBtn = document.getElementById('swapColorsBtn');
         
         // Custom color picker elements
@@ -1521,13 +1562,50 @@
             autoAdjustTextSize();
             setEditorStatus('');
         }
+
+        function getSplitTitleParts() {
+            const characters = Array.from(currentText);
+            const letterCount = characters.filter((character) => !/\s/.test(character)).length;
+            const firstPartLetterCount = letterCount <= 4 ? Math.ceil(letterCount / 2) : 4;
+            let seenLetters = 0;
+            let splitIndex = characters.length;
+            for (let index = 0; index < characters.length; index += 1) {
+                if (!/\s/.test(characters[index])) {
+                    seenLetters += 1;
+                    if (seenLetters === firstPartLetterCount) {
+                        splitIndex = index + 1;
+                        break;
+                    }
+                }
+            }
+            return [characters.slice(0, splitIndex).join(''), characters.slice(splitIndex).join('')];
+        }
+
+        function updateColorGroupLabels() {
+            const [firstPart, secondPart] = getSplitTitleParts();
+            const firstCount = Array.from(firstPart).filter((character) => !/\s/.test(character)).length;
+            const secondCount = Array.from(secondPart).filter((character) => !/\s/.test(character)).length;
+            color1Label.textContent = `First ${firstCount} letter${firstCount === 1 ? '' : 's'}`;
+            color2Label.textContent = secondCount
+                ? `Last ${secondCount} letter${secondCount === 1 ? '' : 's'}`
+                : 'No second group';
+            color2HexInput.disabled = secondCount === 0;
+            secondColorPickerBtn.disabled = secondCount === 0;
+            swapColorsBtn.disabled = secondCount === 0;
+        }
+
+        function updateDesignFontFamily() {
+            textBehind.style.fontFamily = fontFamilyInput.value;
+            textPart1.style.fontFamily = fontFamilyInput.value;
+            textPart2.style.fontFamily = fontFamilyInput.value;
+        }
         
         // Initialize
         function init() {
             updateTextBehind();
             setSampleImageActive(0);
             setEditorMode('behind');
-            textBehind.style.fontFamily = fontFamilyInput.value;
+            updateDesignFontFamily();
             generatePresetColors();
             drawColorPicker();
             setupColorPickerCanvas();
@@ -1577,7 +1655,7 @@
                     backgroundColorInput.value = preset.background;
                     backgroundModeInput.value = preset.mode;
                     fontFamilyInput.value = preset.font;
-                    textBehind.style.fontFamily = preset.font;
+                    updateDesignFontFamily();
                     updateTextBehind();
                     updateCanvasBackground();
                     designPresetBtns.forEach((item) => item.classList.toggle('active', item === button));
@@ -1603,7 +1681,13 @@
                 designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
             });
             fontFamilyInput.addEventListener('change', () => {
-                textBehind.style.fontFamily = fontFamilyInput.value;
+                updateDesignFontFamily();
+                autoAdjustTextSize();
+            });
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                window.clearTimeout(resizeTimeout);
+                resizeTimeout = window.setTimeout(autoAdjustTextSize, 100);
             });
         }
         
@@ -1698,17 +1782,7 @@
         
         // Update the text behind the image
         function updateTextBehind() {
-            // Split text into two parts (first 4 chars and the rest)
-            let part1 = currentText.substring(0, 4);
-            let part2 = currentText.substring(4);
-            
-            // If text is shorter than 4 characters, adjust
-            if (currentText.length <= 4) {
-                part1 = currentText;
-                part2 = "";
-            }
-            
-            // Update the text behind
+            const [part1, part2] = getSplitTitleParts();
             textPart1.textContent = part1;
             textPart2.textContent = part2;
             
@@ -1724,38 +1798,41 @@
             // Update hex inputs
             color1HexInput.value = color1.toUpperCase();
             color2HexInput.value = color2.toUpperCase();
-            
-            // Auto-adjust font size if text is too long
+            updateColorGroupLabels();
             autoAdjustTextSize();
         }
         
-        // Auto-adjust text size based on text length
         function autoAdjustTextSize() {
-            const textLength = currentText.length;
             const baseSize = parseInt(textSizeSlider.value);
-            
-            // Calculate max font size based on text length
-            let maxSize = baseSize;
-            if (textLength > 8) {
-                maxSize = Math.max(30, baseSize - (textLength - 8) * 8);
-            } else if (textLength > 6) {
-                maxSize = Math.max(30, baseSize - 10);
-            }
-            
-            // Apply the size
-            textBehind.style.fontSize = `${maxSize}px`;
-            sizeValue.textContent = `${maxSize}px`;
-            
-            // Adjust letter spacing based on size and length
-            if (textLength > 6) {
+            const letterCount = Array.from(currentText).filter((character) => !/\s/.test(character)).length;
+            let fittedSize = baseSize;
+
+            if (letterCount > 6) {
                 textBehind.style.letterSpacing = "-3px";
-            } else if (maxSize > 150) {
+            } else if (baseSize > 150) {
                 textBehind.style.letterSpacing = "-8px";
-            } else if (maxSize > 100) {
+            } else if (baseSize > 100) {
                 textBehind.style.letterSpacing = "-5px";
             } else {
                 textBehind.style.letterSpacing = "-2px";
             }
+
+            const textStyle = getComputedStyle(textBehind);
+            const availableWidth = Math.max(1, textBehind.clientWidth - parseFloat(textStyle.paddingLeft) - parseFloat(textStyle.paddingRight));
+            const measureTitleWidth = () => Array.from(textBehind.querySelectorAll('span')).reduce((total, part) => {
+                const range = document.createRange();
+                range.selectNodeContents(part);
+                return total + range.getBoundingClientRect().width;
+            }, 0);
+
+            textBehind.style.fontSize = `${fittedSize}px`;
+            let titleWidth = measureTitleWidth();
+            while (titleWidth > availableWidth && fittedSize > 12) {
+                fittedSize = Math.max(12, fittedSize * availableWidth / titleWidth * 0.98);
+                textBehind.style.fontSize = `${fittedSize}px`;
+                titleWidth = measureTitleWidth();
+            }
+            sizeValue.textContent = `${Math.round(fittedSize)}px`;
         }
         
         function loadImageCandidate(source) {
@@ -1877,12 +1954,6 @@
                         btn.classList.remove('active');
                     }
                 });
-
-                // Update color labels
-                const part1Length = Math.min(4, currentText.length);
-                color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-                const part2Length = Math.max(0, currentText.length - 4);
-                color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
             }
         });
 
@@ -1902,12 +1973,6 @@
                 // Update active state
                 presetBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                
-                // Update color labels
-                const part1Length = Math.min(4, currentText.length);
-                color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-                const part2Length = Math.max(0, currentText.length - 4);
-                color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
             });
         });
         
@@ -2229,93 +2294,167 @@
             context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
         }
 
-        function getTextParts() {
-            const firstPart = currentText.substring(0, 4);
-            return currentText.length <= 4
-                ? [currentText, '']
-                : [firstPart, currentText.substring(4)];
-        }
-
-        function drawSplitTitle(context, width, centerY, maxWidth, fontSize) {
-            const [firstPart, secondPart] = getTextParts();
-            const family = fontFamilyInput.value;
-            let fittedSize = fontSize;
-            context.font = `900 ${fittedSize}px ${family}`;
-            while (context.measureText(currentText).width > maxWidth && fittedSize > 20) {
-                fittedSize -= Math.max(1, Math.round(fontSize * 0.025));
-                context.font = `900 ${fittedSize}px ${family}`;
+        function applyTextShadow(context, shadow) {
+            if (!shadow || shadow === 'none') {
+                context.shadowColor = 'transparent';
+                context.shadowBlur = 0;
+                context.shadowOffsetX = 0;
+                context.shadowOffsetY = 0;
+                return;
             }
 
-            const firstWidth = context.measureText(firstPart).width;
-            const secondWidth = context.measureText(secondPart).width;
-            const startX = (width - firstWidth - secondWidth) / 2;
-            context.textAlign = 'left';
+            const match = shadow.match(/(rgba?\([^)]*\)|#[\da-f]{3,8}|[a-z]+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/i);
+            if (match) {
+                context.shadowColor = match[1];
+                context.shadowOffsetX = Number(match[2]);
+                context.shadowOffsetY = Number(match[3]);
+                context.shadowBlur = Number(match[4] || 0);
+            }
+        }
+
+        function drawStyledText(context, element, containerRect, opacity) {
+            const text = element.textContent;
+            if (!text) {
+                return;
+            }
+
+            const style = getComputedStyle(element);
+            if (!element.firstChild || element.firstChild.nodeType !== Node.TEXT_NODE) {
+                return;
+            }
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const textRect = range.getBoundingClientRect();
+
+            const isSubtitle = element === designSubtitle;
+            const supportsLetterSpacing = 'letterSpacing' in context;
+            context.save();
+            context.globalAlpha = opacity;
+            context.fillStyle = style.color;
+            context.font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            context.textAlign = isSubtitle ? 'center' : 'left';
             context.textBaseline = 'middle';
-            context.fillStyle = color1;
-            context.fillText(firstPart, startX, centerY);
-            if (secondPart) {
-                context.fillStyle = color2;
-                context.fillText(secondPart, startX + firstWidth, centerY);
+            if (supportsLetterSpacing) {
+                context.letterSpacing = style.letterSpacing;
             }
+            applyTextShadow(context, style.textShadow);
+            const elementRect = element.getBoundingClientRect();
+            const lineHeight = style.lineHeight === 'normal'
+                ? parseFloat(style.fontSize) * 1.2
+                : parseFloat(style.lineHeight);
+            const baselineOffset = parseFloat(style.fontSize) / 8;
+            const lines = [text];
+            if (isSubtitle) {
+                const wrapped = [];
+                let line = '';
+                text.split(/\s+/).forEach((word) => {
+                    const candidate = line ? `${line} ${word}` : word;
+                    if (line && context.measureText(candidate).width > elementRect.width) {
+                        wrapped.push(line);
+                        line = word;
+                    } else {
+                        line = candidate;
+                    }
+                });
+                if (line) {
+                    wrapped.push(line);
+                }
+                lines.splice(0, lines.length, ...wrapped);
+            }
+
+            lines.forEach((line, index) => {
+                const x = isSubtitle
+                    ? elementRect.left - containerRect.left + elementRect.width / 2
+                    : textRect.left - containerRect.left;
+                const y = isSubtitle
+                    ? elementRect.top - containerRect.top + (index + 0.5) * lineHeight + baselineOffset
+                    : textRect.top - containerRect.top + textRect.height / 2 + baselineOffset;
+                if (isSubtitle) {
+                    context.fillText(line, x, y, elementRect.width);
+                } else {
+                    const spacing = parseFloat(style.letterSpacing) || 0;
+                    const targetWidth = context.measureText(line).width + spacing * Math.max(0, Array.from(line).length - 1);
+                    if (!supportsLetterSpacing && spacing) {
+                        context.fillText(line, x, y, Math.max(1, targetWidth));
+                    } else {
+                        context.fillText(line, x, y);
+                    }
+                }
+            });
+            context.restore();
         }
 
-        function drawDesignBackground(width, height) {
-            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
-            if (currentMode === 'banner' && background === 'transparent') {
-                throw new Error('YouTube banners require a solid, gradient, or image background.');
-            }
+        function drawTitleGroup(context, containerRect, previewWidth, previewHeight) {
+            const titleLayer = document.createElement('canvas');
+            titleLayer.width = hiddenCanvas.width;
+            titleLayer.height = hiddenCanvas.height;
+            const titleContext = titleLayer.getContext('2d');
+            titleContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.width / previewWidth);
+            const titleRect = textBehind.getBoundingClientRect();
+            titleContext.beginPath();
+            titleContext.rect(
+                titleRect.left - containerRect.left,
+                titleRect.top - containerRect.top,
+                titleRect.width,
+                titleRect.height
+            );
+            titleContext.clip();
+            textBehind.querySelectorAll('span').forEach((part) => {
+                drawStyledText(titleContext, part, containerRect, 1);
+            });
 
-            if (background === 'image') {
-                drawImageCover(hiddenCtx, uploadedImage, width, height);
-            } else if (background === 'solid') {
-                hiddenCtx.fillStyle = backgroundColorInput.value;
-                hiddenCtx.fillRect(0, 0, width, height);
-            } else if (background === 'gradient') {
-                const gradient = hiddenCtx.createLinearGradient(0, height, width, 0);
-                gradient.addColorStop(0, color1);
-                gradient.addColorStop(1, color2);
-                hiddenCtx.fillStyle = gradient;
-                hiddenCtx.fillRect(0, 0, width, height);
-            } else if (background !== 'transparent') {
-                throw new Error('Choose a supported canvas background style.');
-            }
+            context.save();
+            context.setTransform(1, 0, 0, 1, 0, 0);
+            context.globalAlpha = Number(getComputedStyle(textBehind).opacity);
+            context.drawImage(titleLayer, 0, 0);
+            context.restore();
         }
 
         function drawExportDesign(width, height) {
-            hiddenCtx.clearRect(0, 0, width, height);
+            const containerRect = screenshotContainer.getBoundingClientRect();
+            const previewWidth = Math.max(1, containerRect.width);
+            const previewHeight = Math.max(1, containerRect.height);
+            const scale = width / previewWidth;
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
-            const previewWidth = Math.max(1, screenshotContainer.clientWidth);
-            const previewFontSize = parseFloat(getComputedStyle(textBehind).fontSize);
-            const scaledFontSize = Math.max(20, previewFontSize * width / previewWidth);
-            const opacity = Number(textOpacitySlider.value) / 100;
-            if (currentMode === 'behind') {
-                hiddenCtx.fillStyle = '#0d1525';
-                hiddenCtx.fillRect(0, 0, width, height);
-            } else if (background !== 'transparent') {
-                drawDesignBackground(width, height);
-            }
+            const containerStyle = getComputedStyle(screenshotContainer);
 
             hiddenCtx.save();
-            hiddenCtx.globalAlpha = opacity;
-            hiddenCtx.shadowColor = currentMode === 'behind' ? 'transparent' : 'rgba(0, 0, 0, 0.4)';
-            hiddenCtx.shadowBlur = currentMode === 'behind' ? 0 : width * 0.012;
+            hiddenCtx.scale(scale, scale);
+            hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
 
             if (currentMode === 'behind') {
-                drawSplitTitle(hiddenCtx, width, height / 2, width * 0.92, scaledFontSize);
+                hiddenCtx.fillStyle = containerStyle.backgroundColor;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background === 'solid') {
+                hiddenCtx.fillStyle = containerStyle.backgroundColor;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background === 'gradient') {
+                const gradient = hiddenCtx.createLinearGradient(0, 0, previewWidth, previewHeight);
+                gradient.addColorStop(0, color1);
+                gradient.addColorStop(1, color2);
+                hiddenCtx.fillStyle = gradient;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background !== 'image' && background !== 'transparent') {
+                hiddenCtx.restore();
+                throw new Error('Choose a supported canvas background style.');
+            }
+
+            if (currentMode === 'behind') {
+                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = blendModes[parseInt(blendModeSlider.value, 10) - 1];
-                drawImageCover(hiddenCtx, uploadedImage, width, height);
-            } else {
+                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = 'source-over';
-                drawSplitTitle(hiddenCtx, width, height * (currentMode === 'banner' ? 0.48 : 0.5), width * 0.82, scaledFontSize);
-                if (currentMode === 'banner' && taglineInput.value.trim()) {
-                    hiddenCtx.font = `600 ${Math.max(24, Math.min(width * 0.035, scaledFontSize * 0.34))}px ${fontFamilyInput.value}`;
-                    hiddenCtx.textAlign = 'center';
-                    hiddenCtx.textBaseline = 'middle';
-                    hiddenCtx.fillStyle = '#FFFFFF';
-                    hiddenCtx.shadowBlur = width * 0.006;
-                    hiddenCtx.fillText(taglineInput.value.trim(), width / 2, height * 0.59, width * 0.56);
+            } else if (background === 'image') {
+                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+            }
+
+            if (currentMode !== 'behind') {
+                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
+                if (currentMode === 'banner' && !designSubtitle.hidden) {
+                    drawStyledText(hiddenCtx, designSubtitle, containerRect, 1);
                 }
             }
+
             hiddenCtx.restore();
         }
 
@@ -2333,6 +2472,8 @@
 
             hiddenCanvas.width = width;
             hiddenCanvas.height = height;
+            hiddenCtx.imageSmoothingEnabled = true;
+            hiddenCtx.imageSmoothingQuality = 'high';
             drawExportDesign(width, height);
 
             const blob = await new Promise((resolve, reject) => {
@@ -2398,12 +2539,6 @@
         
         // Initialize the app
         init();
-        
-        // Update color labels on load
-        const part1Length = Math.min(4, currentText.length);
-        color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-        const part2Length = Math.max(0, currentText.length - 4);
-        color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
         
         // Auto-adjust text on load
         autoAdjustTextSize();

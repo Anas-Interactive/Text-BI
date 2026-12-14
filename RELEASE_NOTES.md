@@ -14,9 +14,11 @@
 
 - Made PNG generation wait for valid image data and report load/export failures instead of silently continuing.
 - Added cross-origin image loading for sample photos and high-resolution, correctly sized canvas exports.
+- Matched export font families, text baseline, opacity, and image blend mode to the live preview, and corrected gradient direction.
 - Updated the export preview and downloaded file to use the same rendered canvas.
 
 ## Improved
 
 - Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.
+- Fit titles to the available preview width on mobile and desktop, balance color groups for short titles, and disable the unused second group for one-character titles.
 - Kept uploaded images local to the browser and reject unsupported or oversized uploads with a visible message.
