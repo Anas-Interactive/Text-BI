@@ -22,11 +22,11 @@ Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional s
 
 ## Search visibility
 
-The page includes a descriptive title and meta description, a canonical URL, index/follow directives, WebApplication structured data, and a sitemap. The canonical URL and sitemap currently use:
+The page includes a descriptive title and meta description, a canonical URL, Google Search Console verification metadata, social preview metadata, WebApplication structured data, and a sitemap. The canonical URL and sitemap use:
 
-`https://anas-interactive.github.io/Text-BI/`
+`https://anasjdev.github.io/TEXTBI/`
 
-Confirm that this remains the correct deployed URL before publishing. The matching source repository is `anasjdev/TEXTBI`, while the supplied Pages URL uses a different owner. For GitHub Pages project sites, crawlers expect `robots.txt` at the host root, not only under `/Text-BI/`; configure it in the repository serving `anas-interactive.github.io` if needed, and point it to the sitemap above. Search engines decide indexing and ranking independently; metadata cannot guarantee a position.
+The verification tag is in place, but Google Search Console ownership verification must still be completed in Search Console. For GitHub Pages project sites, `robots.txt` is served from the hostname root and must be managed by the root Pages site rather than this project repository. Search engines decide indexing and ranking independently; metadata cannot guarantee a position.
 
 ## Release notes
 

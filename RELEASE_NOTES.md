@@ -8,7 +8,7 @@
 - Added a 1024 × 1024 px logo canvas with transparent PNG background support.
 - Added a 2560 × 1440 px YouTube banner canvas with a safe-area preview guide and optional subtitle.
 - Added editable font styles, color backgrounds, and mode-aware canvas size labels.
-- Added descriptive search metadata, canonical URL, WebApplication structured data, and a sitemap.
+- Added canonical, Open Graph and Twitter preview metadata, Google Search Console verification metadata, WebApplication structured data, and a sitemap.
 
 ## Fixed
 
