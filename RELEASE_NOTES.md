@@ -1,0 +1,22 @@
+# Release notes draft
+
+**Status:** Unreleased draft — version/tag not assigned.
+
+## Added
+
+- Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
+- Added a 1024 × 1024 px logo canvas with transparent PNG background support.
+- Added a 2560 × 1440 px YouTube banner canvas with a safe-area preview guide and optional subtitle.
+- Added editable font styles, color backgrounds, and mode-aware canvas size labels.
+- Added descriptive search metadata, canonical URL, WebApplication structured data, and a sitemap.
+
+## Fixed
+
+- Made PNG generation wait for valid image data and report load/export failures instead of silently continuing.
+- Added cross-origin image loading for sample photos and high-resolution, correctly sized canvas exports.
+- Updated the export preview and downloaded file to use the same rendered canvas.
+
+## Improved
+
+- Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.
+- Kept uploaded images local to the browser and reject unsupported or oversized uploads with a visible message.
