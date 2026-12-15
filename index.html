@@ -2,9 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
+    <meta name="google-site-verification" content="xigjG8XC_NCQru3L5mfsyYNw-wSPyeRuJW32YJaR3wE" />
     <meta name="google-site-verification" content="SRDoUBk6adfovfpD_oNQG4BuT_fqkUjoUKlzWg_xtz0" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TEXTBİ - Text Behind Image</title>
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="theme-color" content="#111827">
+    <link rel="canonical" href="https://anasjdev.github.io/TEXTBI/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TextBI">
+    <meta property="og:title" content="Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI">
+    <meta property="og:description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
+    <meta property="og:url" content="https://anasjdev.github.io/TEXTBI/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI">
+    <meta name="twitter:description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <title>Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TextBI",
+      "url": "https://anasjdev.github.io/TEXTBI/",
+      "description": "A free browser-based design tool for YouTube banners, text logos, and text-behind-image artwork, with PNG export.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "featureList": [
+        "YouTube banner maker with a 2560 by 1440 pixel canvas",
+        "Text logo maker with a 1024 by 1024 pixel canvas and transparent PNG export",
+        "Text-behind-image editor with a 1200 by 720 pixel canvas",
+        "Custom fonts, colors, and image backgrounds",
+        "Browser-based editing with local image uploads"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -13,12 +51,17 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Arial, sans-serif;
         }
+
+        :focus-visible {
+            outline: 3px solid #67e8f9;
+            outline-offset: 3px;
+        }
         
         body {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: radial-gradient(ellipse at 20% 0%, #1c3154 0%, #111827 48%, #0b1020 100%);
             color: #fff;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -26,13 +69,13 @@
         
         .container {
             width: 100%;
-            max-width: 500px;
+            max-width: 1160px;
             margin: 0 auto;
         }
         
         header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             width: 100%;
         }
         
@@ -65,18 +108,84 @@
         .subtitle {
             color: #aaa;
             font-size: 1rem;
-            margin-bottom: 25px;
+            margin-bottom: 0;
+        }
+
+        .mode-switch {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 auto 20px;
+            padding: 6px;
+            max-width: max-content;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .mode-tab {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 16px;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .mode-tab[aria-selected="true"] {
+            color: #111827;
+            background: #FFD700;
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            align-items: start;
+            gap: 24px;
+        }
+
+        .preview-column {
+            min-width: 0;
+        }
+
+        .canvas-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 10px;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .canvas-caption strong {
+            color: #fff;
+        }
+
+        .editor-status {
+            min-height: 1.5em;
+            margin: 0 0 12px;
+            color: #a7f3d0;
+            font-size: 0.9rem;
+        }
+
+        .editor-status.error {
+            color: #fca5a5;
         }
         
         .image-container {
             position: relative;
             width: 100%;
-            height: 300px;
+            aspect-ratio: 5 / 3;
+            height: auto;
             margin-bottom: 25px;
-            border-radius: 15px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
             background-color: #0d1525;
+            isolation: isolate;
         }
         
         .uploaded-image {
@@ -87,6 +196,115 @@
             position: relative;
             z-index: 2;
             mix-blend-mode: multiply;
+        }
+
+        .image-container[data-mode="logo"] {
+            aspect-ratio: 1;
+            max-width: 620px;
+            margin-inline: auto;
+        }
+
+        .image-container[data-mode="banner"] {
+            aspect-ratio: 16 / 9;
+        }
+
+        .image-container[data-mode="logo"] .uploaded-image,
+        .image-container[data-mode="banner"] .uploaded-image {
+            z-index: 1;
+            mix-blend-mode: normal;
+        }
+
+        .image-container[data-mode="logo"] .text-behind,
+        .image-container[data-mode="banner"] .text-behind {
+            z-index: 2;
+            flex-direction: row;
+            gap: 0;
+            padding: 5%;
+            white-space: normal;
+            overflow: hidden;
+            text-align: center;
+            letter-spacing: 0;
+            line-height: 1.05;
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .image-container[data-mode="logo"] .text-behind {
+            font-size: clamp(2rem, 9vw, 5rem);
+        }
+
+        .image-container[data-mode="banner"] .text-behind {
+            font-size: clamp(2rem, 7vw, 5rem);
+        }
+
+        .image-container[data-background="solid"] .uploaded-image,
+        .image-container[data-background="gradient"] .uploaded-image,
+        .image-container[data-background="transparent"] .uploaded-image {
+            display: none;
+        }
+
+        .image-container[data-mode="logo"][data-background="transparent"] {
+            background-color: transparent;
+            background-image: linear-gradient(45deg, #ffffff12 25%, transparent 25%), linear-gradient(-45deg, #ffffff12 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ffffff12 75%), linear-gradient(-45deg, transparent 75%, #ffffff12 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        }
+
+        .image-container[data-background="solid"],
+        .image-container[data-background="gradient"] {
+            background-color: var(--design-background, #172554);
+        }
+
+        .image-container[data-background="gradient"] {
+            background-image: linear-gradient(135deg, var(--design-color-one, #FFD700), var(--design-color-two, #00BFFF));
+        }
+
+        .image-container[data-mode="banner"] .text-behind {
+            top: 28%;
+            height: 45%;
+        }
+
+        .design-subtitle {
+            position: absolute;
+            z-index: 3;
+            top: 58%;
+            left: 8%;
+            width: 84%;
+            color: #fff;
+            font-size: clamp(0.75rem, 2.8vw, 1.2rem);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+            pointer-events: none;
+        }
+
+        .design-subtitle[hidden] {
+            display: none;
+        }
+
+        .safe-area {
+            position: absolute;
+            z-index: 4;
+            top: 35.3%;
+            left: 19.7%;
+            width: 60.6%;
+            height: 29.4%;
+            border: 1px dashed rgba(255, 255, 255, 0.85);
+            border-radius: 5px;
+            color: #fff;
+            font-size: clamp(0.55rem, 1.4vw, 0.75rem);
+            text-align: center;
+            padding-top: 3px;
+            text-shadow: 0 1px 5px #000;
+            pointer-events: none;
+        }
+
+        .safe-area {
+            display: none;
+        }
+
+        .image-container[data-mode="banner"] .safe-area {
+            display: block;
         }
         
         .text-behind {
@@ -116,6 +334,52 @@
             margin-bottom: 25px;
             width: 100%;
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .controls h2 {
+            color: #FDE68A;
+        }
+
+        .creative-controls {
+            display: none;
+        }
+
+        #workspaceGrid[data-mode="logo"] .logo-controls,
+        #workspaceGrid[data-mode="banner"] .banner-controls {
+            display: block;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            font-size: 0.93rem;
+            font-weight: 600;
+        }
+
+        .field-select,
+        .field-color,
+        .field-text {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            background: #151f34;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .field-color {
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .helper-text {
+            margin-top: 8px;
+            color: #aab4c4;
+            font-size: 0.86rem;
+            line-height: 1.45;
         }
         
         .control-group {
@@ -165,6 +429,12 @@
         
         .btn:active {
             transform: translateY(0);
+        }
+
+        .btn:disabled {
+            cursor: wait;
+            opacity: 0.75;
+            transform: none;
         }
         
         .btn-upload {
@@ -367,6 +637,13 @@
         
         .color-hex-input:focus {
             border-color: #00BFFF;
+        }
+
+        .color-hex-input:disabled,
+        .color-picker-btn:disabled,
+        .swap-colors-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
         }
         
         .color-picker-btn {
@@ -610,6 +887,36 @@
             color: #00BFFF;
             text-decoration: none;
         }
+
+        .seo-copy {
+            max-width: 860px;
+            margin: 38px auto 0;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.045);
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .seo-copy h2,
+        .seo-copy h3 {
+            margin: 0 0 12px;
+            color: #fff;
+        }
+
+        .seo-copy h3 {
+            margin-top: 22px;
+            font-size: 1.05rem;
+        }
+
+        .seo-copy p + p {
+            margin-top: 12px;
+        }
+
+        .seo-copy ul {
+            margin: 8px 0 0 22px;
+        }
         
         .hidden {
             display: none;
@@ -715,6 +1022,11 @@
         .export-download:hover {
             background-color: #0099CC;
         }
+
+        .export-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
         
         .export-cancel {
             background-color: rgba(255, 255, 255, 0.1);
@@ -726,7 +1038,27 @@
         }
         
         /* Mobile optimizations */
+        @media (max-width: 840px) {
+            .workspace-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .preview-column {
+                max-width: 680px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
+
         @media (max-width: 500px) {
+            body {
+                padding: 14px;
+            }
+
+            .mode-switch {
+                max-width: 100%;
+            }
+
             .logo {
                 font-size: 2.2rem;
             }
@@ -736,7 +1068,7 @@
             }
             
             .image-container {
-                height: 250px;
+                min-height: 0;
             }
             
             .text-behind {
@@ -759,6 +1091,35 @@
             .color-picker-area {
                 height: 180px;
             }
+
+            .color-picker-container {
+                gap: 10px;
+            }
+
+            .color-preview {
+                flex: 0 0 36px;
+                width: 36px;
+                height: 36px;
+            }
+
+            .color-input-wrapper,
+            .color-input,
+            .color-hex-input {
+                min-width: 0;
+            }
+
+            .color-input {
+                gap: 8px;
+            }
+
+            .color-hex-input {
+                padding: 10px 8px;
+            }
+
+            .color-picker-btn {
+                flex: 0 0 auto;
+                padding: 10px 12px;
+            }
             
             .preset-colors {
                 grid-template-columns: repeat(5, 1fr);
@@ -767,17 +1128,18 @@
             .export-buttons {
                 flex-direction: column;
             }
+
+            .mode-tab {
+                padding: 10px 11px;
+                font-size: 0.85rem;
+            }
+
+            .seo-copy {
+                padding: 20px;
+            }
         }
         
         @media (max-height: 700px) {
-            .image-container {
-                height: 220px;
-            }
-            
-            .text-behind {
-                font-size: 5rem;
-            }
-            
             .color-picker-popup {
                 padding: 15px;
                 max-height: 90vh;
@@ -788,44 +1150,101 @@
                 height: 150px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container" id="main-content">
         <header>
             <div class="logo">
                 <span class="logo-text-yellow">TEXT</span>
                 <span class="logo-text-blue">Bİ</span>
             </div>
-            <h1>Text Behind Image Generator</h1>
-            <p class="subtitle">Upload an image and place text behind it in TEXTBİ style</p>
+            <h1>Free Online Logo, YouTube Banner, and Text-Image Maker</h1>
+            <p class="subtitle">Your free all-in-one creator studio—design and export, right in your browser.</p>
         </header>
-        
-        <!-- Screenshot Container - This is what will be captured -->
-        <div class="image-container" id="screenshotContainer">
+
+        <nav class="mode-switch" role="tablist" aria-label="Choose a design type">
+            <button class="mode-tab" id="modeBehind" type="button" role="tab" aria-selected="true" aria-controls="screenshotContainer" data-mode="behind">Text Behind Image</button>
+            <button class="mode-tab" id="modeLogo" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="logo">Logo</button>
+            <button class="mode-tab" id="modeBanner" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="banner">YouTube Banner</button>
+        </nav>
+        <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
+
+        <div class="workspace-grid" id="workspaceGrid" data-mode="behind">
+            <section class="preview-column" aria-label="Live design preview">
+                <p class="canvas-caption">
+                    <span><strong id="previewLabel">Text-behind-image preview</strong></span>
+                    <span id="canvasDimensions">1200 × 720 px</span>
+                </p>
+        <div class="image-container" id="screenshotContainer" data-mode="behind" data-background="image" role="img" aria-label="Live design preview">
             <div class="text-behind" id="textBehind">
                 <span class="text-part1" id="textPart1">TEXT</span>
                 <span class="text-part2" id="textPart2">Bİ</span>
             </div>
-            <img id="uploadedImage" class="uploaded-image" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Uploaded image">
+            <img id="uploadedImage" class="uploaded-image" crossorigin="anonymous" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="">
+            <p class="design-subtitle" id="designSubtitle" hidden></p>
+            <div class="safe-area" id="safeAreaGuide" aria-hidden="true">YouTube safe area</div>
         </div>
         
-        <div class="controls">
+        </section>
+        <section class="controls" aria-label="Design controls">
             <div class="control-group">
                 <h2><i class="fas fa-image"></i> Choose Image</h2>
                 <button class="btn btn-upload" id="uploadBtn">
                     <i class="fas fa-upload"></i> Upload Your Image
                 </button>
-                <input type="file" id="imageUpload" accept="image/*" class="hidden">
+                <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+                <p class="helper-text">Your images stay in this browser. Supported formats: JPEG, PNG, WebP, or GIF (up to 20 MB).</p>
                 
                 <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa; text-align: center;">Or choose a sample:</p>
-                <div class="sample-images">
-                    <img class="sample-img active" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" data-src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Mountain Landscape">
-                    <img class="sample-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba" data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Night Sky">
-                    <img class="sample-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" data-src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Lake View">
-                    <img class="sample-img" src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1" data-src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1" alt="Beach Sunset">
-                    <img class="sample-img" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07" data-src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07" alt="Forest Path">
+                <div class="sample-images" role="group" aria-label="Sample backgrounds">
+                    <img class="sample-img active" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Mountain landscape sample">
+                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Night sky sample">
+                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Lake view sample">
+                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Beach sunset sample">
+                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Forest path sample">
                 </div>
+            </div>
+
+            <div class="control-group creative-controls logo-controls banner-controls">
+                <h2><i class="fas fa-fill-drip"></i> Canvas Background</h2>
+                <label class="field-label" for="backgroundMode">Background style</label>
+                <select class="field-select" id="backgroundMode">
+                    <option value="image">Use selected image</option>
+                    <option value="gradient">Color gradient</option>
+                    <option value="solid">Solid color</option>
+                    <option value="transparent">Transparent PNG (logo only)</option>
+                </select>
+                <label class="field-label" for="backgroundColor" style="margin-top: 14px;">Background color</label>
+                <input class="field-color" id="backgroundColor" type="color" value="#172554">
+                <p class="helper-text">Transparent backgrounds are available for logos. YouTube banners always export with an opaque background.</p>
+            </div>
+
+            <div class="control-group creative-controls logo-controls banner-controls">
+                <h2><i class="fas fa-magic"></i> Start with a style</h2>
+                <div class="preset-texts" aria-label="Design style presets">
+                    <button class="preset-btn design-preset" type="button" data-preset="sunset">Sunset Glow</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="ocean">Ocean Creator</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="mono">Studio Mono</button>
+                </div>
+            </div>
+
+            <div class="control-group creative-controls banner-controls">
+                <h2><i class="fas fa-align-center"></i> Banner Details</h2>
+                <label class="field-label" for="taglineInput">Subtitle (optional)</label>
+                <input class="field-text" type="text" id="taglineInput" maxlength="60" placeholder="New videos every week">
+                <p class="helper-text">Keep important text within the safe-area guide so it remains visible across devices.</p>
             </div>
             
             <div class="control-group">
@@ -833,45 +1252,53 @@
                 
                 <div class="slider-container">
                     <div class="slider-label">
-                        <span>Text Size</span>
+                        <label for="textSize">Text Size</label>
                         <span id="sizeValue">120px</span>
                     </div>
-                    <input type="range" min="30" max="200" value="120" class="slider" id="textSize">
+                    <input type="range" min="30" max="200" value="120" class="slider" id="textSize" aria-label="Text size">
                 </div>
                 
                 <div class="slider-container">
                     <div class="slider-label">
-                        <span>Text Opacity</span>
+                        <label for="textOpacity">Text Opacity</label>
                         <span id="opacityValue">90%</span>
                     </div>
-                    <input type="range" min="10" max="100" value="90" class="slider" id="textOpacity">
+                    <input type="range" min="10" max="100" value="90" class="slider" id="textOpacity" aria-label="Text opacity">
                 </div>
                 
                 <div class="slider-container">
                     <div class="slider-label">
-                        <span>Image Blend</span>
+                        <label for="blendMode">Image Blend</label>
                         <span id="blendValue">Multiply</span>
                     </div>
-                    <input type="range" min="1" max="5" value="3" class="slider" id="blendMode">
+                    <input type="range" min="1" max="5" value="4" class="slider" id="blendMode" aria-label="Image blend mode">
                 </div>
+
+                <label class="field-label" for="fontFamily">Font style</label>
+                <select class="field-select" id="fontFamily">
+                    <option value="Arial, sans-serif">Modern sans</option>
+                    <option value="Impact, Haettenschweiler, sans-serif">Heavy display</option>
+                    <option value="Georgia, serif">Classic serif</option>
+                    <option value="'Trebuchet MS', sans-serif">Rounded sans</option>
+                </select>
             </div>
             
             <div class="control-group">
                 <h2><i class="fas fa-font"></i> Text Content</h2>
                 
                 <div class="text-input-container">
-                    <input type="text" class="text-input" id="textInput" value="TEXTBİ" maxlength="20">
-                    <button class="btn-apply" id="applyText">Apply</button>
+                    <input type="text" class="text-input" id="textInput" value="TEXTBİ" maxlength="20" aria-label="Design title">
+                    <button class="btn-apply" id="applyText" type="button">Apply</button>
                 </div>
                 
                 <p style="margin-top: 15px; margin-bottom: 10px; font-size: 0.9rem;">Quick presets:</p>
                 <div class="preset-texts">
-                    <button class="preset-btn active" data-text="TEXTBİ">TEXTBİ</button>
-                    <button class="preset-btn" data-text="LOVE">LOVE</button>
-                    <button class="preset-btn" data-text="DREAM">DREAM</button>
-                    <button class="preset-btn" data-text="ART">ART</button>
-                    <button class="preset-btn" data-text="FREEDOM">FREEDOM</button>
-                    <button class="preset-btn" data-text="DESIGN">DESIGN</button>
+                    <button class="preset-btn active" type="button" data-text="TEXTBİ">TEXTBİ</button>
+                    <button class="preset-btn" type="button" data-text="LOVE">LOVE</button>
+                    <button class="preset-btn" type="button" data-text="DREAM">DREAM</button>
+                    <button class="preset-btn" type="button" data-text="ART">ART</button>
+                    <button class="preset-btn" type="button" data-text="FREEDOM">FREEDOM</button>
+                    <button class="preset-btn" type="button" data-text="DESIGN">DESIGN</button>
                 </div>
             </div>
             
@@ -923,15 +1350,16 @@
                 </div>
             </div>
             
-            <button class="btn" id="downloadBtn">
-                <i class="fas fa-download"></i> Export Image
+            <button class="btn" id="downloadBtn" type="button">
+                <i class="fas fa-download" aria-hidden="true"></i> Export PNG
             </button>
+        </section>
         </div>
         
         <!-- Custom Color Picker Modal -->
         <div class="custom-color-picker" id="customColorPicker">
             <div class="color-picker-popup">
-                <button class="close-color-picker" id="closeColorPicker">
+                <button class="close-color-picker" id="closeColorPicker" type="button" aria-label="Close color picker">
                     <i class="fas fa-times"></i>
                 </button>
                 
@@ -973,32 +1401,54 @@
                     <!-- Preset colors will be generated by JavaScript -->
                 </div>
                 
-                <button class="apply-color-btn" id="applyColorBtn">Apply Color</button>
+                <button class="apply-color-btn" id="applyColorBtn" type="button">Apply Color</button>
             </div>
         </div>
         
         <!-- Export Modal -->
         <div class="export-overlay" id="exportOverlay">
-            <div class="export-popup">
-                <h3>Export Your Image</h3>
-                <p>Preview of your TEXTBİ creation:</p>
-                <img id="exportPreview" class="export-preview" alt="Export Preview">
+            <div class="export-popup" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+                <h3 id="exportTitle">Export your design</h3>
+                <p id="exportDescription">PNG preview at the selected canvas dimensions:</p>
+                <img id="exportPreview" class="export-preview" alt="Preview of the exported design">
                 <div class="export-buttons">
-                    <button class="export-btn export-download" id="finalDownloadBtn">
+                    <button class="export-btn export-download" id="finalDownloadBtn" type="button" disabled>
                         <i class="fas fa-download"></i> Download Image
                     </button>
-                    <button class="export-btn export-cancel" id="cancelExportBtn">
+                    <button class="export-btn export-cancel" id="cancelExportBtn" type="button">
                         <i class="fas fa-times"></i> Cancel
                     </button>
                 </div>
             </div>
         </div>
-        
-        <div class="footer">
-            <p>TEXTBİ Style Text Behind Image Generator | Made for mobile</p>
-            <p>Now with full custom color picker and perfect image export!</p>
-        </div>
-    </div>
+
+        <section class="seo-copy" aria-labelledby="aboutTextbi">
+            <h2 id="aboutTextbi">Create YouTube channel art and logos online</h2>
+            <p>TextBI is a free YouTube banner maker and logo maker that runs in your browser. Make channel graphics without installing design software: choose a sample or your own image, customize your text, colors, and font, then export a PNG.</p>
+            <h3>Free YouTube banner maker</h3>
+            <p>Design YouTube channel art on a 2560 × 1440 pixel canvas. Add a title and optional subtitle, choose an image or color background, and use the safe-area guide to keep important details visible across devices. Preview your banner and export it as a full-size PNG.</p>
+            <h3>Free logo maker</h3>
+            <p>Create a square logo with custom text, font, and colors, then export a 1024 × 1024 PNG. Choose a transparent background when you need a logo that can sit over other images or video.</p>
+            <h3>How to make a YouTube banner or logo</h3>
+            <ul>
+                <li>Select the YouTube Banner or Logo design tab above.</li>
+                <li>Choose a background, enter your title, and adjust the font and colors.</li>
+                <li>Check the live preview, then select Export PNG to create your image.</li>
+            </ul>
+            <p>TextBI is free to use, works in a modern browser, and does not require an account or software installation. Uploaded images are processed in your browser and are not sent to a TextBI server.</p>
+            <h3>Explore TextBI design tools</h3>
+            <ul>
+                <li><a href="youtube-banner-maker/">Create a YouTube banner online</a></li>
+                <li><a href="logo-maker/">Make a custom text logo</a></li>
+                <li><a href="text-behind-image/">Create a text-behind-image effect</a></li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <p>TextBI — a free, browser-based logo, banner, and image-text editor.</p>
+            <p>Canvas dimensions: logo 1024 × 1024 · YouTube banner 2560 × 1440 · text-behind-image 1200 × 720.</p>
+        </footer>
+    </main>
 
     <!-- Hidden canvas for manual export as fallback -->
     <canvas id="hiddenCanvas" class="hidden"></canvas>
@@ -1019,7 +1469,8 @@
         const blendValue = document.getElementById('blendValue');
         const textInput = document.getElementById('textInput');
         const applyTextBtn = document.getElementById('applyText');
-        const presetBtns = document.querySelectorAll('.preset-btn');
+        const presetBtns = document.querySelectorAll('.preset-btn[data-text]');
+        const designPresetBtns = document.querySelectorAll('.design-preset');
         const downloadBtn = document.getElementById('downloadBtn');
         const sampleImages = document.querySelectorAll('.sample-img');
         const color1Label = document.getElementById('color1Label');
@@ -1031,6 +1482,7 @@
         const color1HexInput = document.getElementById('color1Hex');
         const color2HexInput = document.getElementById('color2Hex');
         const colorPickerBtns = document.querySelectorAll('.color-picker-btn');
+        const secondColorPickerBtn = document.querySelector('.color-picker-btn[data-part="2"]');
         const swapColorsBtn = document.getElementById('swapColorsBtn');
         
         // Custom color picker elements
@@ -1056,6 +1508,16 @@
         const finalDownloadBtn = document.getElementById('finalDownloadBtn');
         const cancelExportBtn = document.getElementById('cancelExportBtn');
         const screenshotContainer = document.getElementById('screenshotContainer');
+        const workspaceGrid = document.getElementById('workspaceGrid');
+        const editorStatus = document.getElementById('editorStatus');
+        const modeTabs = document.querySelectorAll('.mode-tab');
+        const canvasDimensions = document.getElementById('canvasDimensions');
+        const previewLabel = document.getElementById('previewLabel');
+        const backgroundModeInput = document.getElementById('backgroundMode');
+        const backgroundColorInput = document.getElementById('backgroundColor');
+        const taglineInput = document.getElementById('taglineInput');
+        const designSubtitle = document.getElementById('designSubtitle');
+        const fontFamilyInput = document.getElementById('fontFamily');
         
         // Hidden canvas for manual export
         const hiddenCanvas = document.getElementById('hiddenCanvas');
@@ -1070,6 +1532,10 @@
         let color2 = "#00BFFF"; // Blue for second part
         let blendModes = ["normal", "screen", "overlay", "multiply", "hard-light"];
         let blendLabels = ["Normal", "Screen", "Overlay", "Multiply", "Hard Light"];
+        let currentMode = "behind";
+        let activeImageObjectUrl = null;
+        let exportPreviewUrl = null;
+        let exportBlob = null;
         
         // Color picker state
         let currentColorPart = 1; // 1 for first part, 2 for second part
@@ -1077,16 +1543,96 @@
         let isMouseDown = false;
         
         // Export state
-        let exportDataURL = null;
+        function setEditorStatus(message, isError) {
+            editorStatus.textContent = message;
+            editorStatus.classList.toggle('error', Boolean(isError));
+        }
+
+        function updateCanvasBackground() {
+            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
+            screenshotContainer.dataset.background = background;
+            screenshotContainer.style.setProperty('--design-background', backgroundColorInput.value);
+            screenshotContainer.style.setProperty('--design-color-one', color1);
+            screenshotContainer.style.setProperty('--design-color-two', color2);
+            if (currentMode === 'banner' && background === 'transparent') {
+                backgroundModeInput.value = 'gradient';
+                screenshotContainer.dataset.background = 'gradient';
+            }
+        }
+
+        function setEditorMode(mode) {
+            currentMode = mode;
+            screenshotContainer.dataset.mode = mode;
+            workspaceGrid.dataset.mode = mode;
+            modeTabs.forEach((tab) => {
+                tab.setAttribute('aria-selected', String(tab.dataset.mode === mode));
+            });
+
+            const labels = {
+                behind: { title: 'Text-behind-image preview', dimensions: '1200 × 720 px' },
+                logo: { title: 'Logo preview', dimensions: '1024 × 1024 px' },
+                banner: { title: 'YouTube banner preview', dimensions: '2560 × 1440 px' }
+            };
+            previewLabel.textContent = labels[mode].title;
+            canvasDimensions.textContent = labels[mode].dimensions;
+            designSubtitle.hidden = mode !== 'banner' || !taglineInput.value.trim();
+            updateCanvasBackground();
+            autoAdjustTextSize();
+            setEditorStatus('');
+        }
+
+        function getSplitTitleParts() {
+            const characters = Array.from(currentText);
+            const letterCount = characters.filter((character) => !/\s/.test(character)).length;
+            const firstPartLetterCount = letterCount <= 4 ? Math.ceil(letterCount / 2) : 4;
+            let seenLetters = 0;
+            let splitIndex = characters.length;
+            for (let index = 0; index < characters.length; index += 1) {
+                if (!/\s/.test(characters[index])) {
+                    seenLetters += 1;
+                    if (seenLetters === firstPartLetterCount) {
+                        splitIndex = index + 1;
+                        break;
+                    }
+                }
+            }
+            return [characters.slice(0, splitIndex).join(''), characters.slice(splitIndex).join('')];
+        }
+
+        function updateColorGroupLabels() {
+            const [firstPart, secondPart] = getSplitTitleParts();
+            const firstCount = Array.from(firstPart).filter((character) => !/\s/.test(character)).length;
+            const secondCount = Array.from(secondPart).filter((character) => !/\s/.test(character)).length;
+            color1Label.textContent = `First ${firstCount} letter${firstCount === 1 ? '' : 's'}`;
+            color2Label.textContent = secondCount
+                ? `Last ${secondCount} letter${secondCount === 1 ? '' : 's'}`
+                : 'No second group';
+            color2HexInput.disabled = secondCount === 0;
+            secondColorPickerBtn.disabled = secondCount === 0;
+            swapColorsBtn.disabled = secondCount === 0;
+        }
+
+        function updateDesignFontFamily() {
+            textBehind.style.fontFamily = fontFamilyInput.value;
+            textPart1.style.fontFamily = fontFamilyInput.value;
+            textPart2.style.fontFamily = fontFamilyInput.value;
+        }
         
         // Initialize
         function init() {
             updateTextBehind();
             setSampleImageActive(0);
+            const requestedMode = new URLSearchParams(window.location.search).get('mode');
+            const initialMode = ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
+            setEditorMode(initialMode);
+            updateDesignFontFamily();
             generatePresetColors();
             drawColorPicker();
             setupColorPickerCanvas();
             updateSelectedColorDisplay();
+            uploadedImage.addEventListener('error', () => {
+                setEditorStatus('That background could not be loaded. Try another sample or upload an image from your device.', true);
+            });
             
             // Close color picker when clicking outside
             customColorPicker.addEventListener('click', (e) => {
@@ -1101,6 +1647,68 @@
                     closeExportModal();
                 }
             });
+
+            modeTabs.forEach((tab) => {
+                tab.addEventListener('click', () => setEditorMode(tab.dataset.mode));
+                tab.addEventListener('keydown', (event) => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+                        return;
+                    }
+                    event.preventDefault();
+                    const direction = event.key === 'ArrowRight' ? 1 : -1;
+                    const nextIndex = (Array.from(modeTabs).indexOf(tab) + direction + modeTabs.length) % modeTabs.length;
+                    modeTabs[nextIndex].focus();
+                    setEditorMode(modeTabs[nextIndex].dataset.mode);
+                });
+            });
+
+            const designPresets = {
+                sunset: { first: '#FF7A59', second: '#FBBF24', background: '#29132E', mode: 'gradient', font: 'Impact, Haettenschweiler, sans-serif' },
+                ocean: { first: '#67E8F9', second: '#A5B4FC', background: '#172554', mode: 'gradient', font: 'Arial, sans-serif' },
+                mono: { first: '#FFFFFF', second: '#CBD5E1', background: '#111827', mode: 'solid', font: 'Georgia, serif' }
+            };
+            designPresetBtns.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const preset = designPresets[button.dataset.preset];
+                    color1 = preset.first;
+                    color2 = preset.second;
+                    backgroundColorInput.value = preset.background;
+                    backgroundModeInput.value = preset.mode;
+                    fontFamilyInput.value = preset.font;
+                    updateDesignFontFamily();
+                    updateTextBehind();
+                    updateCanvasBackground();
+                    designPresetBtns.forEach((item) => item.classList.toggle('active', item === button));
+                });
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    if (exportOverlay.classList.contains('active')) {
+                        closeExportModal();
+                        downloadBtn.focus();
+                    } else if (customColorPicker.classList.contains('active')) {
+                        closeColorPickerModal();
+                        colorPickerBtns[0].focus();
+                    }
+                }
+            });
+
+            backgroundModeInput.addEventListener('change', updateCanvasBackground);
+            backgroundColorInput.addEventListener('input', updateCanvasBackground);
+            taglineInput.addEventListener('input', () => {
+                designSubtitle.textContent = taglineInput.value.trim();
+                designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
+            });
+            fontFamilyInput.addEventListener('change', () => {
+                updateDesignFontFamily();
+                autoAdjustTextSize();
+            });
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                window.clearTimeout(resizeTimeout);
+                resizeTimeout = window.setTimeout(autoAdjustTextSize, 100);
+            });
         }
         
         // Close color picker modal
@@ -1111,6 +1719,13 @@
         // Close export modal
         function closeExportModal() {
             exportOverlay.classList.remove('active');
+            finalDownloadBtn.disabled = true;
+            if (exportPreviewUrl) {
+                URL.revokeObjectURL(exportPreviewUrl);
+                exportPreviewUrl = null;
+            }
+            exportPreview.removeAttribute('src');
+            exportBlob = null;
         }
         
         // Generate preset colors
@@ -1187,17 +1802,7 @@
         
         // Update the text behind the image
         function updateTextBehind() {
-            // Split text into two parts (first 4 chars and the rest)
-            let part1 = currentText.substring(0, 4);
-            let part2 = currentText.substring(4);
-            
-            // If text is shorter than 4 characters, adjust
-            if (currentText.length <= 4) {
-                part1 = currentText;
-                part2 = "";
-            }
-            
-            // Update the text behind
+            const [part1, part2] = getSplitTitleParts();
             textPart1.textContent = part1;
             textPart2.textContent = part2;
             
@@ -1207,70 +1812,122 @@
             // Update color previews
             color1Preview.style.backgroundColor = color1;
             color2Preview.style.backgroundColor = color2;
+            screenshotContainer.style.setProperty('--design-color-one', color1);
+            screenshotContainer.style.setProperty('--design-color-two', color2);
             
             // Update hex inputs
             color1HexInput.value = color1.toUpperCase();
             color2HexInput.value = color2.toUpperCase();
-            
-            // Auto-adjust font size if text is too long
+            updateColorGroupLabels();
             autoAdjustTextSize();
         }
         
-        // Auto-adjust text size based on text length
         function autoAdjustTextSize() {
-            const containerWidth = screenshotContainer.offsetWidth;
-            const textLength = currentText.length;
             const baseSize = parseInt(textSizeSlider.value);
-            
-            // Calculate max font size based on text length
-            let maxSize = baseSize;
-            if (textLength > 8) {
-                maxSize = Math.max(30, baseSize - (textLength - 8) * 8);
-            } else if (textLength > 6) {
-                maxSize = baseSize - 10;
-            }
-            
-            // Apply the size
-            textBehind.style.fontSize = `${maxSize}px`;
-            sizeValue.textContent = `${maxSize}px`;
-            
-            // Adjust letter spacing based on size and length
-            if (textLength > 6) {
+            const letterCount = Array.from(currentText).filter((character) => !/\s/.test(character)).length;
+            let fittedSize = baseSize;
+
+            if (letterCount > 6) {
                 textBehind.style.letterSpacing = "-3px";
-            } else if (maxSize > 150) {
+            } else if (baseSize > 150) {
                 textBehind.style.letterSpacing = "-8px";
-            } else if (maxSize > 100) {
+            } else if (baseSize > 100) {
                 textBehind.style.letterSpacing = "-5px";
             } else {
                 textBehind.style.letterSpacing = "-2px";
             }
+
+            const textStyle = getComputedStyle(textBehind);
+            const availableWidth = Math.max(1, textBehind.clientWidth - parseFloat(textStyle.paddingLeft) - parseFloat(textStyle.paddingRight));
+            const measureTitleWidth = () => Array.from(textBehind.querySelectorAll('span')).reduce((total, part) => {
+                const range = document.createRange();
+                range.selectNodeContents(part);
+                return total + range.getBoundingClientRect().width;
+            }, 0);
+
+            textBehind.style.fontSize = `${fittedSize}px`;
+            let titleWidth = measureTitleWidth();
+            while (titleWidth > availableWidth && fittedSize > 12) {
+                fittedSize = Math.max(12, fittedSize * availableWidth / titleWidth * 0.98);
+                textBehind.style.fontSize = `${fittedSize}px`;
+                titleWidth = measureTitleWidth();
+            }
+            sizeValue.textContent = `${Math.round(fittedSize)}px`;
         }
         
+        function loadImageCandidate(source) {
+            return new Promise((resolve, reject) => {
+                const candidate = new Image();
+                candidate.crossOrigin = 'anonymous';
+                candidate.onload = () => resolve(candidate);
+                candidate.onerror = () => reject(new Error('The image could not be loaded or is not available for canvas export.'));
+                candidate.src = source;
+            });
+        }
+
+        async function setImageSource(source) {
+            await loadImageCandidate(source);
+            const previousObjectUrl = activeImageObjectUrl;
+            uploadedImage.crossOrigin = 'anonymous';
+            uploadedImage.src = source;
+            activeImageObjectUrl = source.startsWith('blob:') ? source : null;
+            if (previousObjectUrl && previousObjectUrl !== source) {
+                URL.revokeObjectURL(previousObjectUrl);
+            }
+            setEditorStatus('Background image ready.');
+        }
+
         // Handle image upload
         uploadBtn.addEventListener('click', () => {
             imageUpload.click();
         });
         
-        imageUpload.addEventListener('change', (e) => {
+        imageUpload.addEventListener('change', async (e) => {
             const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    uploadedImage.src = event.target.result;
-                    // Remove active class from sample images
-                    sampleImages.forEach(img => img.classList.remove('active'));
-                };
-                reader.readAsDataURL(file);
+            if (!file) {
+                return;
+            }
+            if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
+                setEditorStatus('Choose a PNG, JPEG, WebP, or GIF image.', true);
+                imageUpload.value = '';
+                return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                setEditorStatus('That image is larger than 20 MB. Choose a smaller file.', true);
+                imageUpload.value = '';
+                return;
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            try {
+                await setImageSource(objectUrl);
+                sampleImages.forEach(img => img.classList.remove('active'));
+            } catch (error) {
+                URL.revokeObjectURL(objectUrl);
+                setEditorStatus(error.message, true);
+            } finally {
+                imageUpload.value = '';
             }
         });
         
         // Handle sample image selection
         sampleImages.forEach((img, index) => {
-            img.addEventListener('click', () => {
-                uploadedImage.src = img.dataset.src;
-                // Set crossOrigin attribute for CORS
-                uploadedImage.crossOrigin = "anonymous";
-                setSampleImageActive(index);
+            img.setAttribute('role', 'button');
+            img.tabIndex = 0;
+            img.setAttribute('aria-pressed', String(index === 0));
+            img.addEventListener('click', async () => {
+                try {
+                    await setImageSource(img.dataset.src);
+                    setSampleImageActive(index);
+                } catch (error) {
+                    setEditorStatus('This sample image cannot be exported from its current source. Choose another sample or upload your own image.', true);
+                }
+            });
+            img.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    img.click();
+                }
             });
         });
         
@@ -1281,24 +1938,12 @@
                 } else {
                     img.classList.remove('active');
                 }
+                img.setAttribute('aria-pressed', String(i === index));
             });
         }
         
         // Handle text size change
-        textSizeSlider.addEventListener('input', () => {
-            const size = textSizeSlider.value;
-            sizeValue.textContent = `${size}px`;
-            textBehind.style.fontSize = `${size}px`;
-            
-            // Adjust letter spacing based on size
-            if (size > 150) {
-                textBehind.style.letterSpacing = "-8px";
-            } else if (size > 100) {
-                textBehind.style.letterSpacing = "-5px";
-            } else {
-                textBehind.style.letterSpacing = "-2px";
-            }
-        });
+        textSizeSlider.addEventListener('input', autoAdjustTextSize);
         
         // Handle text opacity change
         textOpacitySlider.addEventListener('input', () => {
@@ -1318,6 +1963,7 @@
         applyTextBtn.addEventListener('click', () => {
             if (textInput.value.trim() !== "") {
                 currentText = textInput.value.toUpperCase();
+                textInput.value = currentText;
                 updateTextBehind();
                 
                 // Update active preset button
@@ -1328,12 +1974,12 @@
                         btn.classList.remove('active');
                     }
                 });
-                
-                // Update color labels
-                const part1Length = Math.min(4, currentText.length);
-                color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-                const part2Length = Math.max(0, currentText.length - 4);
-                color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
+            }
+        });
+
+        textInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                applyTextBtn.click();
             }
         });
         
@@ -1347,12 +1993,6 @@
                 // Update active state
                 presetBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                
-                // Update color labels
-                const part1Length = Math.min(4, currentText.length);
-                color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-                const part2Length = Math.max(0, currentText.length - 4);
-                color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
             });
         });
         
@@ -1637,133 +2277,279 @@
             drawColorPicker();
         });
         
-        // Handle download button - Export functionality
+        function waitForUploadedImage() {
+            if (uploadedImage.complete) {
+                return uploadedImage.naturalWidth > 0
+                    ? Promise.resolve()
+                    : Promise.reject(new Error('The selected background image failed to load. Choose another image or upload a local file.'));
+            }
+
+            return new Promise((resolve, reject) => {
+                const timeout = window.setTimeout(() => {
+                    cleanup();
+                    reject(new Error('The background image is taking too long to load. Try another image or upload a local file.'));
+                }, 15000);
+                const cleanup = () => {
+                    window.clearTimeout(timeout);
+                    uploadedImage.removeEventListener('load', onLoad);
+                    uploadedImage.removeEventListener('error', onError);
+                };
+                const onLoad = () => {
+                    cleanup();
+                    resolve();
+                };
+                const onError = () => {
+                    cleanup();
+                    reject(new Error('The selected background image failed to load. Choose another image or upload a local file.'));
+                };
+                uploadedImage.addEventListener('load', onLoad, { once: true });
+                uploadedImage.addEventListener('error', onError, { once: true });
+            });
+        }
+
+        function drawImageCover(context, image, width, height) {
+            const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+            const drawWidth = image.naturalWidth * scale;
+            const drawHeight = image.naturalHeight * scale;
+            context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+        }
+
+        function applyTextShadow(context, shadow) {
+            if (!shadow || shadow === 'none') {
+                context.shadowColor = 'transparent';
+                context.shadowBlur = 0;
+                context.shadowOffsetX = 0;
+                context.shadowOffsetY = 0;
+                return;
+            }
+
+            const match = shadow.match(/(rgba?\([^)]*\)|#[\da-f]{3,8}|[a-z]+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/i);
+            if (match) {
+                context.shadowColor = match[1];
+                context.shadowOffsetX = Number(match[2]);
+                context.shadowOffsetY = Number(match[3]);
+                context.shadowBlur = Number(match[4] || 0);
+            }
+        }
+
+        function drawStyledText(context, element, containerRect, opacity) {
+            const text = element.textContent;
+            if (!text) {
+                return;
+            }
+
+            const style = getComputedStyle(element);
+            if (!element.firstChild || element.firstChild.nodeType !== Node.TEXT_NODE) {
+                return;
+            }
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const textRect = range.getBoundingClientRect();
+
+            const isSubtitle = element === designSubtitle;
+            const supportsLetterSpacing = 'letterSpacing' in context;
+            context.save();
+            context.globalAlpha = opacity;
+            context.fillStyle = style.color;
+            context.font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            context.textAlign = isSubtitle ? 'center' : 'left';
+            context.textBaseline = 'middle';
+            if (supportsLetterSpacing) {
+                context.letterSpacing = style.letterSpacing;
+            }
+            applyTextShadow(context, style.textShadow);
+            const elementRect = element.getBoundingClientRect();
+            const lineHeight = style.lineHeight === 'normal'
+                ? parseFloat(style.fontSize) * 1.2
+                : parseFloat(style.lineHeight);
+            const baselineOffset = parseFloat(style.fontSize) / 8;
+            const lines = [text];
+            if (isSubtitle) {
+                const wrapped = [];
+                let line = '';
+                text.split(/\s+/).forEach((word) => {
+                    const candidate = line ? `${line} ${word}` : word;
+                    if (line && context.measureText(candidate).width > elementRect.width) {
+                        wrapped.push(line);
+                        line = word;
+                    } else {
+                        line = candidate;
+                    }
+                });
+                if (line) {
+                    wrapped.push(line);
+                }
+                lines.splice(0, lines.length, ...wrapped);
+            }
+
+            lines.forEach((line, index) => {
+                const x = isSubtitle
+                    ? elementRect.left - containerRect.left + elementRect.width / 2
+                    : textRect.left - containerRect.left;
+                const y = isSubtitle
+                    ? elementRect.top - containerRect.top + (index + 0.5) * lineHeight + baselineOffset
+                    : textRect.top - containerRect.top + textRect.height / 2 + baselineOffset;
+                if (isSubtitle) {
+                    context.fillText(line, x, y, elementRect.width);
+                } else {
+                    const spacing = parseFloat(style.letterSpacing) || 0;
+                    const targetWidth = context.measureText(line).width + spacing * Math.max(0, Array.from(line).length - 1);
+                    if (!supportsLetterSpacing && spacing) {
+                        context.fillText(line, x, y, Math.max(1, targetWidth));
+                    } else {
+                        context.fillText(line, x, y);
+                    }
+                }
+            });
+            context.restore();
+        }
+
+        function drawTitleGroup(context, containerRect, previewWidth, previewHeight) {
+            const titleLayer = document.createElement('canvas');
+            titleLayer.width = hiddenCanvas.width;
+            titleLayer.height = hiddenCanvas.height;
+            const titleContext = titleLayer.getContext('2d');
+            titleContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.width / previewWidth);
+            const titleRect = textBehind.getBoundingClientRect();
+            titleContext.beginPath();
+            titleContext.rect(
+                titleRect.left - containerRect.left,
+                titleRect.top - containerRect.top,
+                titleRect.width,
+                titleRect.height
+            );
+            titleContext.clip();
+            textBehind.querySelectorAll('span').forEach((part) => {
+                drawStyledText(titleContext, part, containerRect, 1);
+            });
+
+            context.save();
+            context.setTransform(1, 0, 0, 1, 0, 0);
+            context.globalAlpha = Number(getComputedStyle(textBehind).opacity);
+            context.drawImage(titleLayer, 0, 0);
+            context.restore();
+        }
+
+        function drawExportDesign(width, height) {
+            const containerRect = screenshotContainer.getBoundingClientRect();
+            const previewWidth = Math.max(1, containerRect.width);
+            const previewHeight = Math.max(1, containerRect.height);
+            const scale = width / previewWidth;
+            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
+            const containerStyle = getComputedStyle(screenshotContainer);
+
+            hiddenCtx.save();
+            hiddenCtx.scale(scale, scale);
+            hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
+
+            if (currentMode === 'behind') {
+                hiddenCtx.fillStyle = containerStyle.backgroundColor;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background === 'solid') {
+                hiddenCtx.fillStyle = containerStyle.backgroundColor;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background === 'gradient') {
+                const gradient = hiddenCtx.createLinearGradient(0, 0, previewWidth, previewHeight);
+                gradient.addColorStop(0, color1);
+                gradient.addColorStop(1, color2);
+                hiddenCtx.fillStyle = gradient;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background !== 'image' && background !== 'transparent') {
+                hiddenCtx.restore();
+                throw new Error('Choose a supported canvas background style.');
+            }
+
+            if (currentMode === 'behind') {
+                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
+                hiddenCtx.globalCompositeOperation = blendModes[parseInt(blendModeSlider.value, 10) - 1];
+                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+                hiddenCtx.globalCompositeOperation = 'source-over';
+            } else if (background === 'image') {
+                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+            }
+
+            if (currentMode !== 'behind') {
+                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
+                if (currentMode === 'banner' && !designSubtitle.hidden) {
+                    drawStyledText(hiddenCtx, designSubtitle, containerRect, 1);
+                }
+            }
+
+            hiddenCtx.restore();
+        }
+
+        async function generateManualExport() {
+            const sizes = {
+                behind: [1200, 720],
+                logo: [1024, 1024],
+                banner: [2560, 1440]
+            };
+            const [width, height] = sizes[currentMode];
+            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
+            if (background === 'image') {
+                await waitForUploadedImage();
+            }
+
+            hiddenCanvas.width = width;
+            hiddenCanvas.height = height;
+            hiddenCtx.imageSmoothingEnabled = true;
+            hiddenCtx.imageSmoothingQuality = 'high';
+            drawExportDesign(width, height);
+
+            const blob = await new Promise((resolve, reject) => {
+                hiddenCanvas.toBlob((result) => {
+                    if (result) {
+                        resolve(result);
+                    } else {
+                        reject(new Error('Your browser could not create the PNG. Try a smaller image or another browser.'));
+                    }
+                }, 'image/png');
+            });
+            if (exportPreviewUrl) {
+                URL.revokeObjectURL(exportPreviewUrl);
+            }
+            exportBlob = blob;
+            exportPreviewUrl = URL.createObjectURL(blob);
+            exportPreview.src = exportPreviewUrl;
+            finalDownloadBtn.disabled = false;
+        }
+
         downloadBtn.addEventListener('click', async () => {
-            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
             downloadBtn.disabled = true;
-            
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Generating PNG…';
+            setEditorStatus('Preparing your full-size PNG…');
             try {
-                // Use manual canvas approach to avoid CORS issues
                 await generateManualExport();
-                
-                // Show export modal
                 exportOverlay.classList.add('active');
-                
+                setEditorStatus(`PNG preview ready at ${hiddenCanvas.width} × ${hiddenCanvas.height} pixels.`);
+                finalDownloadBtn.focus();
             } catch (error) {
-                console.error('Error generating image:', error);
-                alert('Sorry, there was an error generating your image. Please try a different image or check console for details.');
+                console.error('Error generating PNG:', error);
+                setEditorStatus(error.message || 'The PNG could not be generated. Try a different image.', true);
             } finally {
-                downloadBtn.innerHTML = '<i class="fas fa-download"></i> Export Image';
+                downloadBtn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Export PNG';
                 downloadBtn.disabled = false;
             }
         });
-        
-        // Generate manual export using canvas
-        async function generateManualExport() {
-            // Wait for image to load
-            await new Promise((resolve) => {
-                if (uploadedImage.complete) {
-                    resolve();
-                } else {
-                    uploadedImage.onload = resolve;
-                    uploadedImage.onerror = resolve;
-                }
-            });
-            
-            const container = screenshotContainer;
-            const width = container.offsetWidth;
-            const height = container.offsetHeight;
-            
-            // Set hidden canvas dimensions (higher resolution for better quality)
-            hiddenCanvas.width = width * 2;
-            hiddenCanvas.height = height * 2;
-            
-            // Clear canvas with background color
-            hiddenCtx.fillStyle = '#0d1525';
-            hiddenCtx.fillRect(0, 0, hiddenCanvas.width, hiddenCanvas.height);
-            
-            // Get text properties
-            const textOpacity = parseFloat(textBehind.style.opacity || 0.9);
-            const fontSize = parseInt(getComputedStyle(textBehind).fontSize) * 2; // Double for high resolution
-            
-            // Draw text first (behind)
-            hiddenCtx.save();
-            hiddenCtx.globalAlpha = textOpacity;
-            hiddenCtx.font = `900 ${fontSize}px Arial, sans-serif`;
-            hiddenCtx.textAlign = 'center';
-            hiddenCtx.textBaseline = 'middle';
-            
-            // Get text parts
-            let part1 = currentText.substring(0, 4);
-            let part2 = currentText.substring(4);
-            if (currentText.length <= 4) {
-                part1 = currentText;
-                part2 = "";
-            }
-            
-            // Calculate text positioning
-            const centerX = hiddenCanvas.width / 2;
-            const centerY = hiddenCanvas.height / 2;
-            
-            // Draw first part of text
-            hiddenCtx.fillStyle = color1;
-            hiddenCtx.fillText(part1, centerX, centerY);
-            
-            // Measure first part width
-            const part1Width = hiddenCtx.measureText(part1).width;
-            
-            // Draw second part of text
-            hiddenCtx.fillStyle = color2;
-            hiddenCtx.fillText(part2, centerX + part1Width / 2, centerY);
-            
-            hiddenCtx.restore();
-            
-            // Draw the image on top
-            hiddenCtx.save();
-            
-            // Apply blend mode
-            const blendIndex = parseInt(blendModeSlider.value) - 1;
-            const blendMode = blendModes[blendIndex];
-            
-            // For canvas blend modes
-            if (blendMode === 'multiply') {
-                hiddenCtx.globalCompositeOperation = 'multiply';
-            } else if (blendMode === 'overlay') {
-                // Canvas doesn't have overlay, use hard-light as approximation
-                hiddenCtx.globalCompositeOperation = 'hard-light';
-            } else if (blendMode === 'screen') {
-                hiddenCtx.globalCompositeOperation = 'screen';
-            } else if (blendMode === 'hard-light') {
-                hiddenCtx.globalCompositeOperation = 'hard-light';
-            }
-            
-            // Draw the image scaled to canvas size
-            hiddenCtx.drawImage(uploadedImage, 0, 0, hiddenCanvas.width, hiddenCanvas.height);
-            hiddenCtx.restore();
-            
-            // Create export data URL
-            exportDataURL = hiddenCanvas.toDataURL('image/png');
-            
-            // Show preview in export modal
-            exportPreview.src = exportDataURL;
-        }
-        
-        // Handle final download
+
         finalDownloadBtn.addEventListener('click', () => {
-            if (!exportDataURL) return;
-            
-            // Create a temporary link element
+            if (!exportBlob) {
+                setEditorStatus('Generate a PNG preview before downloading.', true);
+                return;
+            }
+
+            const downloadUrl = URL.createObjectURL(exportBlob);
             const link = document.createElement('a');
-            link.href = exportDataURL;
-            link.download = `textbi-${Date.now()}.png`;
-            
-            // Trigger download
+            const safeTitle = currentText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
+            const modeName = currentMode === 'behind' ? 'text-design' : currentMode === 'banner' ? 'youtube-banner' : 'logo';
+            link.href = downloadUrl;
+            link.download = `textbi-${modeName}-${safeTitle}.png`;
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link);
-            
-            // Close export modal
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
             closeExportModal();
+            downloadBtn.focus();
         });
         
         // Handle cancel export
@@ -1773,12 +2559,6 @@
         
         // Initialize the app
         init();
-        
-        // Update color labels on load
-        const part1Length = Math.min(4, currentText.length);
-        color1Label.textContent = `First ${part1Length} letter${part1Length === 1 ? '' : 's'}`;
-        const part2Length = Math.max(0, currentText.length - 4);
-        color2Label.textContent = part2Length > 0 ? `Last ${part2Length} letter${part2Length === 1 ? '' : 's'}` : 'Rest of the text';
         
         // Auto-adjust text on load
         autoAdjustTextSize();

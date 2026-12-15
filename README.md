@@ -1,2 +1,36 @@
-# Text-BI
-Text BI is the first version of our upcoming Text Behind Image app, built to help creators design standout YouTube banners and logos—in fact, we used it to create our entire studio logo!
+# TextBI
+
+TextBI is a free, browser-based design studio for creating custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
+
+**Suggested GitHub repository description:**
+Free YouTube banner maker and logo maker. Design channel art online and export high-resolution PNGs.
+
+## Features
+
+- **Text Behind Image:** Keep the original layered text effect and image-blend controls.
+- **Logo:** Create a 1024 × 1024 px design, including transparent PNG backgrounds.
+- **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
+- **Responsive editing:** Titles automatically fit the preview on mobile and desktop; short names use balanced color groups, and a one-character title clearly disables the unused second group.
+- **Custom designs:** Choose sample or local backgrounds; adjust title, typeface, colors, and banner subtitle.
+- **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
+- **PNG export:** Each mode exports at its intended pixel dimensions with the selected font, text opacity, blend mode, and design styling.
+
+## Use TextBI
+
+Open the published app, choose a design mode, edit the title and style, and select **Export PNG**. For a logo, choose **Transparent PNG** under Canvas Background when you need a transparent canvas. For YouTube art, keep important text inside the safe-area guide.
+
+Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional sample photos are loaded from Unsplash.
+
+## Search visibility
+
+TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, in addition to the editor. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=banner` and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
+
+The site includes Google Search Console verification metadata, social preview metadata, structured data, and a sitemap. Its canonical URLs use:
+
+`https://anasjdev.github.io/TEXTBI/`
+
+After publishing content changes, verify ownership in Google Search Console, submit `sitemap.xml`, and use URL Inspection to request a recrawl of changed pages. GitHub Pages project sites share the host-root `robots.txt` at `https://anasjdev.github.io/robots.txt`; this project repository cannot publish its own host-root robots file. Manage that file from the account's root Pages site if crawl directives are needed. Search engines decide crawling, indexing, and ranking independently; metadata and keyword targeting cannot guarantee inclusion or a position. No live rank tracker, search-volume data, or analytics integration is included.
+
+## Release notes
+
+See [RELEASE_NOTES.md](./RELEASE_NOTES.md) for the current unreleased draft. It has no version or tag assigned.
