@@ -4208,7 +4208,7 @@
             context.restore();
         }
 
-        function drawStyledText(context, element, containerRect, layer, color) {
+        function drawStyledText(context, element, containerRect, layer, color, exportScale) {
             const text = element.textContent;
             if (!text) {
                 return;
@@ -4243,9 +4243,9 @@
             }
             if (layer.shadowEnabled) {
                 context.shadowColor = 'rgba(0, 0, 0, 0.72)';
-                context.shadowBlur = layer.shadowBlur;
+                context.shadowBlur = layer.shadowBlur * exportScale;
                 context.shadowOffsetX = 0;
-                context.shadowOffsetY = 2;
+                context.shadowOffsetY = 2 * exportScale;
             }
             const spacing = layer.letterSpacing;
             if ('letterSpacing' in context) {
@@ -4303,7 +4303,7 @@
                     const partColor = layer.fillMode === 'split'
                         ? (index === 0 ? layer.color1 : layer.color2)
                         : layer.fillColor;
-                    drawStyledText(titleContext, part, containerRect, layer, partColor);
+                    drawStyledText(titleContext, part, containerRect, layer, partColor, hiddenCanvas.width / previewWidth);
                 });
             });
 
