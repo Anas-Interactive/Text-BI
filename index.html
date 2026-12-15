@@ -7,6 +7,7 @@
     <meta name="google-site-verification" content="xigjG8XC_NCQru3L5mfsyYNw-wSPyeRuJW32YJaR3wE" />
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#111827">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="canonical" href="https://anasjdev.github.io/TEXTBI/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TextBI">
@@ -141,7 +142,7 @@
 
         .workspace-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+            grid-template-columns: minmax(0, 0.9fr) minmax(520px, 1.1fr);
             align-items: start;
             gap: 24px;
         }
@@ -198,6 +199,7 @@
             display: block;
             position: relative;
             z-index: 2;
+            pointer-events: none;
             mix-blend-mode: multiply;
             transform: scale(var(--image-zoom, 1));
             transform-origin: center;
@@ -276,16 +278,19 @@
 
         .design-subtitle {
             position: absolute;
-            z-index: 3;
-            top: 58%;
-            left: 8%;
-            width: 84%;
+            z-index: 1;
+            top: 66%;
+            left: 50%;
+            width: max-content;
+            max-width: 90%;
             color: #fff;
             font-size: clamp(0.75rem, 2.8vw, 1.2rem);
             font-weight: 600;
             letter-spacing: 0.08em;
             text-align: center;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+            transform: translate(-50%, -50%);
+            white-space: pre;
             pointer-events: none;
         }
 
@@ -320,8 +325,8 @@
         
         .text-behind {
             position: absolute;
-            top: 0;
-            left: 0;
+            top: 50%;
+            left: 50%;
             width: 100%;
             height: 100%;
             display: flex;
@@ -332,9 +337,166 @@
             font-weight: 900;
             opacity: 0.9;
             letter-spacing: -5px;
+            transform: translate(-50%, -50%);
             user-select: none;
             white-space: nowrap; /* Prevent text wrapping */
             overflow: visible; /* Allow text to overflow container */
+        }
+
+        .text-layer-surface {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .image-container[data-mode="logo"] .text-layer-surface,
+        .image-container[data-mode="banner"] .text-layer-surface {
+            z-index: 2;
+        }
+
+        .text-layer-surface > .text-behind,
+        .text-layer-surface > .design-subtitle,
+        .text-layer-surface > .extra-text-layer {
+            pointer-events: auto;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .text-layer-surface > .text-behind {
+            pointer-events: none;
+            outline: none;
+        }
+
+        .text-layer-surface > .text-behind > span {
+            pointer-events: auto;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        .text-layer-surface.is-dragging,
+        .text-layer-surface.is-dragging * {
+            cursor: grabbing !important;
+        }
+
+        .text-layer.is-selected {
+            outline: 1px dashed rgba(255, 255, 255, 0.8);
+            outline-offset: 4px;
+        }
+
+        #textBehind.is-selected {
+            outline: none;
+        }
+
+        .extra-text-layer {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-weight: 800;
+            white-space: pre;
+            user-select: none;
+        }
+
+        .layer-fill-gradient {
+            color: transparent !important;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .layer-list {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .layer-list-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .layer-select {
+            flex: 1;
+            min-width: 0;
+            min-height: 42px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .layer-select[aria-pressed="true"] {
+            border-color: #67e8f9;
+            background: rgba(103, 232, 249, 0.16);
+        }
+
+        .layer-action {
+            min-width: 42px;
+            min-height: 42px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .layer-action:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .alignment-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .alignment-buttons .layer-action {
+            width: 100%;
+        }
+
+        .field-number {
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 9px;
+            background: #151f34;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .position-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .position-fields .slider {
+            margin-top: 10px;
+        }
+
+        .inline-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            color: #e2e8f0;
+        }
+
+        .inline-toggle input {
+            width: 18px;
+            height: 18px;
+            accent-color: #00BFFF;
         }
 
         .text-behind > span {
@@ -343,6 +505,10 @@
         }
         
         .controls {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 14px;
             background-color: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
             border-radius: 15px;
@@ -353,12 +519,27 @@
         }
 
         .editor-toolbar {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             width: 100%;
-            max-width: 860px;
+            max-width: 460px;
             margin: 0 auto 12px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 6px;
+            min-width: 0;
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .toolbar-group--project {
+            flex: 1;
         }
 
         .editor-toolbar .btn {
@@ -368,6 +549,15 @@
             padding: 10px 8px;
             font-size: 0.9rem;
             box-shadow: none;
+        }
+
+        .toolbar-group--history .btn {
+            flex: 0 0 44px;
+        }
+
+        .toolbar-group--project .btn {
+            flex: 1 1 0;
+            white-space: nowrap;
         }
 
         .editor-toolbar .btn:disabled {
@@ -390,6 +580,26 @@
 
         .controls h2 {
             color: #FDE68A;
+        }
+
+        .controls > .control-group {
+            min-width: 0;
+            margin: 0;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .controls > .control-group:first-child,
+        #textContentControls,
+        #colorControls,
+        #downloadBtn {
+            grid-column: 1 / -1;
+        }
+
+        #downloadBtn {
+            margin: 0;
         }
 
         .creative-controls {
@@ -468,7 +678,7 @@
         .control-group:last-child {
             margin-bottom: 0;
         }
-        
+
         h2 {
             font-size: 1.3rem;
             margin-bottom: 12px;
@@ -1117,7 +1327,7 @@
         }
         
         /* Mobile optimizations */
-        @media (max-width: 840px) {
+        @media (max-width: 1000px) {
             .workspace-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
@@ -1127,6 +1337,12 @@
                 width: 100%;
                 margin: 0 auto;
                 position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .controls {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -1143,8 +1359,8 @@
                 position: sticky;
                 top: 8px;
                 z-index: 30;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                padding: 8px;
+                max-width: 100%;
+                padding: 6px;
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 border-radius: 14px;
                 background: rgba(17, 24, 39, 0.96);
@@ -1156,6 +1372,11 @@
                 min-height: 46px;
                 padding: 9px 6px;
                 font-size: 0.88rem;
+            }
+
+            .toolbar-group--project .btn {
+                padding-inline: 5px;
+                font-size: 0.78rem;
             }
 
             .logo {
@@ -1279,10 +1500,14 @@
             <button class="mode-tab" id="modeBanner" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="banner">YouTube Banner</button>
         </nav>
         <div class="editor-toolbar" role="group" aria-label="Project actions">
-            <button class="btn btn-secondary" id="undoBtn" type="button" aria-label="Undo" disabled><i class="fas fa-undo" aria-hidden="true"></i> Undo</button>
-            <button class="btn btn-secondary" id="redoBtn" type="button" aria-label="Redo" disabled><i class="fas fa-redo" aria-hidden="true"></i> Redo</button>
-            <button class="btn btn-secondary" id="saveProjectBtn" type="button"><i class="fas fa-save" aria-hidden="true"></i> Save project</button>
-            <button class="btn btn-secondary" id="openProjectBtn" type="button"><i class="fas fa-folder-open" aria-hidden="true"></i> Open project</button>
+            <div class="toolbar-group toolbar-group--history" role="group" aria-label="History">
+                <button class="btn btn-secondary" id="undoBtn" type="button" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)" disabled><i class="fas fa-undo" aria-hidden="true"></i></button>
+                <button class="btn btn-secondary" id="redoBtn" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd+Y)" disabled><i class="fas fa-redo" aria-hidden="true"></i></button>
+            </div>
+            <div class="toolbar-group toolbar-group--project" role="group" aria-label="Project files">
+                <button class="btn btn-secondary" id="saveProjectBtn" type="button"><i class="fas fa-save" aria-hidden="true"></i> Save</button>
+                <button class="btn btn-secondary" id="openProjectBtn" type="button"><i class="fas fa-folder-open" aria-hidden="true"></i> Open</button>
+            </div>
         </div>
         <input class="project-file-input" id="projectFileInput" type="file" accept=".json,application/json">
         <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
@@ -1294,12 +1519,14 @@
                     <span id="canvasDimensions">1200 × 720 px</span>
                 </p>
         <div class="image-container" id="screenshotContainer" data-mode="behind" data-background="image" role="img" aria-label="Live design preview">
-            <div class="text-behind" id="textBehind">
-                <span class="text-part1" id="textPart1">TEXT</span>
-                <span class="text-part2" id="textPart2">Bİ</span>
+            <div class="text-layer-surface" id="textLayersSurface">
+                <div class="text-behind text-layer" id="textBehind" data-layer-id="title" role="button" tabindex="0" aria-label="Title text layer">
+                    <span class="text-part1" id="textPart1">TEXT</span>
+                    <span class="text-part2" id="textPart2">Bİ</span>
+                </div>
+                <p class="design-subtitle text-layer" id="designSubtitle" data-layer-id="subtitle" role="button" tabindex="0" hidden></p>
             </div>
             <img id="uploadedImage" class="uploaded-image" crossorigin="anonymous" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="">
-            <p class="design-subtitle" id="designSubtitle" hidden></p>
             <div class="safe-area" id="safeAreaGuide" aria-hidden="true">YouTube safe area</div>
         </div>
         
@@ -1338,7 +1565,7 @@
                     <input class="slider" id="imageZoom" type="range" min="1" max="3" step="0.1" value="1" aria-label="Image zoom and crop">
                 </div>
                 <button class="framing-reset" id="resetImageFraming" type="button">Reset framing</button>
-                <p class="helper-text">Frame the selected photo in the preview. PNG export uses the same crop.</p>
+                <p class="helper-text">Frame the selected photo in the preview. Image exports use the same crop.</p>
             </div>
 
             <div class="control-group creative-controls logo-controls banner-controls">
@@ -1370,8 +1597,10 @@
 
             <div class="control-group creative-controls banner-controls">
                 <h2><i class="fas fa-align-center"></i> Banner Details</h2>
-                <label class="field-label" for="taglineInput">Subtitle (optional)</label>
-                <input class="field-text" type="text" id="taglineInput" maxlength="60" placeholder="New videos every week">
+                <label class="inline-toggle" for="safeAreaToggle">
+                    <input type="checkbox" id="safeAreaToggle" checked>
+                    Show YouTube safe-area guide
+                </label>
                 <p class="helper-text">Keep important text within the safe-area guide so it remains visible across devices.</p>
             </div>
             
@@ -1411,16 +1640,23 @@
                 </select>
             </div>
             
-            <div class="control-group">
+            <div class="control-group" id="textContentControls">
                 <h2><i class="fas fa-font"></i> Text Content</h2>
-                
+                <div class="layer-list" id="layerList" role="group" aria-label="Text layers"></div>
+                <div class="alignment-buttons" style="margin-bottom: 12px;">
+                    <button class="layer-action" id="addTextLayerBtn" type="button" aria-label="Add text layer" title="Add text layer"><i class="fas fa-plus" aria-hidden="true"></i> Text</button>
+                    <button class="layer-action" id="addSubtitleLayerBtn" type="button" aria-label="Add subtitle layer" title="Add subtitle layer"><i class="fas fa-plus" aria-hidden="true"></i> Subtitle</button>
+                    <button class="layer-action" id="duplicateLayerBtn" type="button" aria-label="Duplicate selected layer" title="Duplicate selected layer"><i class="far fa-copy" aria-hidden="true"></i> Duplicate</button>
+                    <button class="layer-action" id="deleteLayerBtn" type="button" aria-label="Delete selected layer" title="Delete selected layer"><i class="fas fa-trash" aria-hidden="true"></i></button>
+                    <button class="layer-action" id="moveLayerUpBtn" type="button" aria-label="Move layer forward" title="Move layer forward"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+                    <button class="layer-action" id="moveLayerDownBtn" type="button" aria-label="Move layer backward" title="Move layer backward"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+                </div>
                 <div class="text-input-container">
-                    <input type="text" class="text-input" id="textInput" value="TEXTBİ" maxlength="20" aria-label="Design title">
+                    <input type="text" class="text-input" id="textInput" value="TEXTBİ" maxlength="60" aria-label="Selected layer text">
                     <button class="btn-apply" id="applyText" type="button">Apply</button>
                 </div>
-                
                 <p style="margin-top: 15px; margin-bottom: 10px; font-size: 0.9rem;">Quick presets:</p>
-                <div class="preset-texts">
+                <div class="preset-texts" id="titleTextPresets">
                     <button class="preset-btn active" type="button" data-text="TEXTBİ">TEXTBİ</button>
                     <button class="preset-btn" type="button" data-text="LOVE">LOVE</button>
                     <button class="preset-btn" type="button" data-text="DREAM">DREAM</button>
@@ -1429,8 +1665,80 @@
                     <button class="preset-btn" type="button" data-text="DESIGN">DESIGN</button>
                 </div>
             </div>
-            
+
             <div class="control-group">
+                <h2><i class="fas fa-arrows-alt"></i> Layout &amp; alignment</h2>
+                <div class="position-fields">
+                    <div>
+                        <label class="field-label" for="layerPositionX">Horizontal position (%)</label>
+                        <input class="field-number" id="layerPositionX" type="number" min="-100" max="200" step="0.1" value="50">
+                        <input class="slider" id="layerPositionXSlider" type="range" min="-100" max="200" step="0.1" value="50" aria-label="Horizontal layer position">
+                    </div>
+                    <div>
+                        <label class="field-label" for="layerPositionY">Vertical position (%)</label>
+                        <input class="field-number" id="layerPositionY" type="number" min="-100" max="200" step="0.1" value="50">
+                        <input class="slider" id="layerPositionYSlider" type="range" min="-100" max="200" step="0.1" value="50" aria-label="Vertical layer position">
+                    </div>
+                </div>
+                <div class="alignment-buttons" style="margin-top: 12px;">
+                    <button class="layer-action" type="button" data-align-x="left" aria-label="Align left" title="Align left"><i class="fas fa-align-left" aria-hidden="true"></i></button>
+                    <button class="layer-action" type="button" data-align-x="center" aria-label="Align horizontal center" title="Align horizontal center"><i class="fas fa-align-center" aria-hidden="true"></i></button>
+                    <button class="layer-action" type="button" data-align-x="right" aria-label="Align right" title="Align right"><i class="fas fa-align-right" aria-hidden="true"></i></button>
+                    <button class="layer-action" type="button" data-align-y="top" aria-label="Align top" title="Align top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+                    <button class="layer-action" type="button" data-align-y="middle" aria-label="Align vertical center" title="Align vertical center"><i class="fas fa-arrows-alt-v" aria-hidden="true"></i></button>
+                    <button class="layer-action" type="button" data-align-y="bottom" aria-label="Align bottom" title="Align bottom"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+                </div>
+                <label class="inline-toggle" for="snapToggle">
+                    <input type="checkbox" id="snapToggle" checked>
+                    Snap to center and 5% grid while dragging
+                </label>
+                <p class="helper-text">Coordinates mark each layer's center. Drag a layer in the preview or enter exact positions. Negative and over-100 positions are allowed for intentional off-canvas placement.</p>
+            </div>
+
+            <div class="control-group">
+                <h2><i class="fas fa-magic"></i> Selected layer effects</h2>
+                <label class="field-label" for="layerFillMode">Text fill</label>
+                <select class="field-select" id="layerFillMode">
+                    <option value="split">Two-color split</option>
+                    <option value="solid">Solid color</option>
+                    <option value="gradient">Gradient</option>
+                </select>
+                <div class="position-fields" style="margin-top: 12px;">
+                    <div>
+                        <label class="field-label" for="layerFillColor">Solid / gradient start</label>
+                        <input class="field-color" id="layerFillColor" type="color" value="#FFD700">
+                    </div>
+                    <div>
+                        <label class="field-label" for="layerGradientEnd">Gradient end</label>
+                        <input class="field-color" id="layerGradientEnd" type="color" value="#00BFFF">
+                    </div>
+                </div>
+                <div class="position-fields" style="margin-top: 12px;">
+                    <div>
+                        <label class="field-label" for="layerStrokeColor">Outline color</label>
+                        <input class="field-color" id="layerStrokeColor" type="color" value="#111827">
+                    </div>
+                    <div>
+                        <div class="slider-label"><label for="layerStrokeWidth">Outline width</label><span id="layerStrokeWidthValue">0px</span></div>
+                        <input class="slider" id="layerStrokeWidth" type="range" min="0" max="12" step="0.5" value="0" aria-label="Text outline width">
+                    </div>
+                </div>
+                <label class="inline-toggle" for="layerShadowToggle">
+                    <input type="checkbox" id="layerShadowToggle" checked>
+                    Soft text shadow
+                </label>
+                <div class="slider-container" style="margin-top: 12px;">
+                    <div class="slider-label"><label for="layerShadowBlur">Shadow softness</label><span id="layerShadowBlurValue">8px</span></div>
+                    <input class="slider" id="layerShadowBlur" type="range" min="0" max="32" value="8" aria-label="Text shadow softness">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-label"><label for="layerLetterSpacing">Letter spacing</label><span id="layerLetterSpacingValue">-5px</span></div>
+                    <input class="slider" id="layerLetterSpacing" type="range" min="-12" max="32" value="-5" aria-label="Text letter spacing">
+                </div>
+                <p class="helper-text">Effects apply only to the selected layer and are included in PNG and JPEG exports.</p>
+            </div>
+            
+            <div class="control-group" id="colorControls">
                 <h2><i class="fas fa-palette"></i> Text Colors</h2>
                 
                 <div class="color-controls">
@@ -1479,7 +1787,7 @@
             </div>
             
             <button class="btn" id="downloadBtn" type="button">
-                <i class="fas fa-download" aria-hidden="true"></i> Export PNG
+                <i class="fas fa-download" aria-hidden="true"></i> Export Image
             </button>
         </section>
         </div>
@@ -1537,6 +1845,11 @@
         <div class="export-overlay" id="exportOverlay">
             <div class="export-popup" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
                 <h3 id="exportTitle">Export your design</h3>
+                <label class="field-label" for="exportFormat">File format</label>
+                <select class="field-select" id="exportFormat">
+                    <option value="image/png">PNG — best quality</option>
+                    <option value="image/jpeg">JPEG — smaller file</option>
+                </select>
                 <p id="exportDescription">PNG preview at the selected canvas dimensions:</p>
                 <img id="exportPreview" class="export-preview" alt="Preview of the exported design">
                 <div class="export-buttons">
@@ -1590,6 +1903,32 @@
         const textBehind = document.getElementById('textBehind');
         const textPart1 = document.getElementById('textPart1');
         const textPart2 = document.getElementById('textPart2');
+        const textLayersSurface = document.getElementById('textLayersSurface');
+        const layerList = document.getElementById('layerList');
+        const addTextLayerBtn = document.getElementById('addTextLayerBtn');
+        const addSubtitleLayerBtn = document.getElementById('addSubtitleLayerBtn');
+        const duplicateLayerBtn = document.getElementById('duplicateLayerBtn');
+        const deleteLayerBtn = document.getElementById('deleteLayerBtn');
+        const moveLayerUpBtn = document.getElementById('moveLayerUpBtn');
+        const moveLayerDownBtn = document.getElementById('moveLayerDownBtn');
+        const layerPositionXInput = document.getElementById('layerPositionX');
+        const layerPositionYInput = document.getElementById('layerPositionY');
+        const layerPositionXSlider = document.getElementById('layerPositionXSlider');
+        const layerPositionYSlider = document.getElementById('layerPositionYSlider');
+        const snapToggle = document.getElementById('snapToggle');
+        const safeAreaToggle = document.getElementById('safeAreaToggle');
+        const safeAreaGuide = document.getElementById('safeAreaGuide');
+        const layerFillModeInput = document.getElementById('layerFillMode');
+        const layerFillColorInput = document.getElementById('layerFillColor');
+        const layerGradientEndInput = document.getElementById('layerGradientEnd');
+        const layerStrokeColorInput = document.getElementById('layerStrokeColor');
+        const layerStrokeWidthInput = document.getElementById('layerStrokeWidth');
+        const layerStrokeWidthValue = document.getElementById('layerStrokeWidthValue');
+        const layerShadowToggle = document.getElementById('layerShadowToggle');
+        const layerShadowBlurInput = document.getElementById('layerShadowBlur');
+        const layerShadowBlurValue = document.getElementById('layerShadowBlurValue');
+        const layerLetterSpacingInput = document.getElementById('layerLetterSpacing');
+        const layerLetterSpacingValue = document.getElementById('layerLetterSpacingValue');
         const textSizeSlider = document.getElementById('textSize');
         const textOpacitySlider = document.getElementById('textOpacity');
         const blendModeSlider = document.getElementById('blendMode');
@@ -1636,6 +1975,8 @@
         const exportPreview = document.getElementById('exportPreview');
         const finalDownloadBtn = document.getElementById('finalDownloadBtn');
         const cancelExportBtn = document.getElementById('cancelExportBtn');
+        const exportFormatInput = document.getElementById('exportFormat');
+        const exportDescription = document.getElementById('exportDescription');
         const screenshotContainer = document.getElementById('screenshotContainer');
         const workspaceGrid = document.getElementById('workspaceGrid');
         const editorStatus = document.getElementById('editorStatus');
@@ -1644,7 +1985,6 @@
         const previewLabel = document.getElementById('previewLabel');
         const backgroundModeInput = document.getElementById('backgroundMode');
         const backgroundColorInput = document.getElementById('backgroundColor');
-        const taglineInput = document.getElementById('taglineInput');
         const designSubtitle = document.getElementById('designSubtitle');
         const fontFamilyInput = document.getElementById('fontFamily');
         const undoBtn = document.getElementById('undoBtn');
@@ -1672,6 +2012,56 @@
         let currentText = "TEXTBİ";
         let color1 = "#FFD700"; // Yellow for first part
         let color2 = "#00BFFF"; // Blue for second part
+        function createDefaultTextLayers() {
+            return [
+                {
+                id: 'title',
+                name: 'Title',
+                type: 'title',
+                text: 'TEXTBİ',
+                x: 50,
+                y: 50,
+                fontSize: 120,
+                opacity: 0.9,
+                fontFamily: 'Arial, sans-serif',
+                letterSpacing: -5,
+                fillMode: 'split',
+                color1: '#FFD700',
+                color2: '#00BFFF',
+                fillColor: '#FFD700',
+                gradientEnd: '#00BFFF',
+                strokeColor: '#111827',
+                strokeWidth: 0,
+                shadowEnabled: true,
+                shadowBlur: 8
+                },
+                {
+                id: 'subtitle',
+                name: 'Subtitle',
+                type: 'subtitle',
+                text: '',
+                x: 50,
+                y: 66,
+                fontSize: 28,
+                opacity: 1,
+                fontFamily: 'Arial, sans-serif',
+                letterSpacing: 1.6,
+                fillMode: 'solid',
+                color1: '#FFFFFF',
+                color2: '#FFFFFF',
+                fillColor: '#FFFFFF',
+                gradientEnd: '#00BFFF',
+                strokeColor: '#111827',
+                strokeWidth: 0,
+                shadowEnabled: true,
+                shadowBlur: 8
+                }
+            ];
+        }
+        let textLayers = createDefaultTextLayers();
+        let selectedLayerId = 'title';
+        let snapToGrid = true;
+        let showSafeArea = true;
         let blendModes = ["normal", "screen", "overlay", "multiply", "hard-light"];
         let blendLabels = ["Normal", "Screen", "Overlay", "Multiply", "Hard Light"];
         let currentMode = "behind";
@@ -1682,7 +2072,16 @@
         const historyImageObjectUrls = new Set();
         let historyCaptureTimer = null;
         let isRestoringHistory = false;
+        let draggingLayerId = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
         const maximumHistoryEntries = 60;
+        let autosaveTimer = null;
+        let autosaveDatabasePromise = null;
+        let isExporting = false;
+        let autosaveRevision = 0;
+        let autosaveCachedImageSource = null;
+        let autosaveCachedImage = null;
         
         // Color picker state
         let currentColorPart = 1; // 1 for first part, 2 for second part
@@ -1707,12 +2106,339 @@
             imageZoomValue.textContent = `${zoom.toFixed(1)}×`;
         }
 
+        function getSelectedLayer() {
+            return textLayers.find((layer) => layer.id === selectedLayerId) || textLayers[0];
+        }
+
+        function getTitleLayer() {
+            return textLayers.find((layer) => layer.type === 'title') || textLayers[0];
+        }
+
+        function getSubtitleLayer() {
+            return textLayers.find((layer) => layer.type === 'subtitle');
+        }
+
+        function getLayerElement(layer) {
+            if (layer.type === 'title') {
+                return textBehind;
+            }
+            if (layer.type === 'subtitle') {
+                return designSubtitle;
+            }
+            return Array.from(textLayersSurface.querySelectorAll('.extra-text-layer'))
+                .find((node) => node.dataset.layerId === layer.id) || null;
+        }
+
+        function makeLayerNode(layer) {
+            const node = document.createElement('div');
+            node.className = 'extra-text-layer text-layer';
+            node.dataset.layerId = layer.id;
+            node.setAttribute('role', 'button');
+            node.tabIndex = 0;
+            node.setAttribute('aria-label', `${layer.name} text layer`);
+            const firstPart = document.createElement('span');
+            firstPart.className = 'layer-part-one';
+            const secondPart = document.createElement('span');
+            secondPart.className = 'layer-part-two';
+            node.append(firstPart, secondPart);
+            return node;
+        }
+
+        function applyLayerStyles(layer, index) {
+            const node = getLayerElement(layer);
+            if (!node) {
+                return;
+            }
+            if (layer.type === 'title') {
+                const [first, second] = layer.fillMode === 'split'
+                    ? getSplitTitleParts(layer.text)
+                    : [layer.text, ''];
+                textPart1.textContent = first;
+                textPart2.textContent = second;
+                textPart1.style.color = layer.fillMode === 'split' ? layer.color1 : layer.fillColor;
+                textPart2.style.color = layer.color2;
+                [textPart1, textPart2].forEach((part) => {
+                    part.classList.toggle('layer-fill-gradient', layer.fillMode === 'gradient');
+                    part.style.backgroundImage = layer.fillMode === 'gradient'
+                        ? `linear-gradient(90deg, ${layer.fillColor}, ${layer.gradientEnd})`
+                        : '';
+                });
+            } else if (layer.type === 'subtitle') {
+                const [first, second] = layer.fillMode === 'split'
+                    ? getSplitTitleParts(layer.text)
+                    : [layer.text, ''];
+                node.replaceChildren();
+                [first, second].forEach((value, index) => {
+                    if (!value) {
+                        return;
+                    }
+                    const part = document.createElement('span');
+                    part.textContent = value;
+                    part.style.color = layer.fillMode === 'split'
+                        ? (index === 0 ? layer.color1 : layer.color2)
+                        : layer.fillColor;
+                    part.classList.toggle('layer-fill-gradient', layer.fillMode === 'gradient');
+                    part.style.backgroundImage = layer.fillMode === 'gradient'
+                        ? `linear-gradient(90deg, ${layer.fillColor}, ${layer.gradientEnd})`
+                        : '';
+                    node.appendChild(part);
+                });
+            } else {
+                const [first, second] = layer.fillMode === 'split'
+                    ? getSplitTitleParts(layer.text)
+                    : [layer.text, ''];
+                const firstPart = node.querySelector('.layer-part-one');
+                const secondPart = node.querySelector('.layer-part-two');
+                firstPart.textContent = first;
+                secondPart.textContent = second;
+                [firstPart, secondPart].forEach((part, partIndex) => {
+                    part.style.color = layer.fillMode === 'split'
+                        ? (partIndex === 0 ? layer.color1 : layer.color2)
+                        : layer.fillColor;
+                    part.classList.toggle('layer-fill-gradient', layer.fillMode === 'gradient');
+                    part.style.backgroundImage = layer.fillMode === 'gradient'
+                        ? `linear-gradient(90deg, ${layer.fillColor}, ${layer.gradientEnd})`
+                        : '';
+                });
+            }
+
+            node.style.left = `${layer.x}%`;
+            node.style.top = `${layer.y}%`;
+            node.style.zIndex = String(index + 1);
+            node.style.fontSize = `${layer.fontSize}px`;
+            node.style.fontFamily = layer.fontFamily;
+            node.style.letterSpacing = `${layer.letterSpacing}px`;
+            node.querySelectorAll('span').forEach((part) => {
+                part.style.fontFamily = layer.fontFamily;
+            });
+            node.style.opacity = String(layer.opacity);
+            node.style.webkitTextStroke = layer.strokeWidth > 0
+                ? `${layer.strokeWidth}px ${layer.strokeColor}`
+                : '0 transparent';
+            node.style.textShadow = layer.shadowEnabled
+                ? `0 2px ${layer.shadowBlur}px rgba(0, 0, 0, 0.72)`
+                : 'none';
+            node.classList.toggle('is-selected', layer.id === selectedLayerId);
+            node.setAttribute('aria-pressed', String(layer.id === selectedLayerId));
+            node.hidden = !layer.text && layer.type === 'subtitle';
+        }
+
+        function renderLayerList() {
+            layerList.replaceChildren();
+            textLayers.forEach((layer, index) => {
+                const item = document.createElement('div');
+                item.className = 'layer-list-item';
+                const select = document.createElement('button');
+                select.className = 'layer-select';
+                select.type = 'button';
+                select.textContent = `${layer.name}${layer.text ? ` — ${layer.text}` : ' (empty)'}`;
+                select.setAttribute('aria-pressed', String(layer.id === selectedLayerId));
+                select.addEventListener('click', () => selectTextLayer(layer.id));
+                item.appendChild(select);
+                const moveUp = document.createElement('button');
+                moveUp.className = 'layer-action';
+                moveUp.type = 'button';
+                moveUp.title = 'Move layer forward';
+                moveUp.setAttribute('aria-label', `Move ${layer.name} forward`);
+                moveUp.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+                moveUp.disabled = index === textLayers.length - 1;
+                moveUp.addEventListener('click', () => moveTextLayer(layer.id, 1));
+                const moveDown = document.createElement('button');
+                moveDown.className = 'layer-action';
+                moveDown.type = 'button';
+                moveDown.title = 'Move layer backward';
+                moveDown.setAttribute('aria-label', `Move ${layer.name} backward`);
+                moveDown.innerHTML = '<i class="fas fa-arrow-down" aria-hidden="true"></i>';
+                moveDown.disabled = index === 0;
+                moveDown.addEventListener('click', () => moveTextLayer(layer.id, -1));
+                item.append(moveUp, moveDown);
+                layerList.appendChild(item);
+            });
+        }
+
+        function syncLayerControls() {
+            const layer = getSelectedLayer();
+            if (!layer) {
+                return;
+            }
+            currentText = layer.text;
+            color1 = layer.color1;
+            color2 = layer.color2;
+            textInput.value = layer.text;
+            textInput.maxLength = layer.type === 'subtitle' ? 60 : 60;
+            textSizeSlider.value = String(Math.max(Number(textSizeSlider.min), Math.min(Number(textSizeSlider.max), layer.fontSize)));
+            textOpacitySlider.value = String(Math.round(layer.opacity * 100));
+            fontFamilyInput.value = layer.fontFamily;
+            layerPositionXInput.value = String(layer.x);
+            layerPositionYInput.value = String(layer.y);
+            layerPositionXSlider.value = String(layer.x);
+            layerPositionYSlider.value = String(layer.y);
+            layerFillModeInput.value = layer.fillMode;
+            layerFillColorInput.value = layer.fillColor;
+            layerGradientEndInput.value = layer.gradientEnd;
+            layerStrokeColorInput.value = layer.strokeColor;
+            layerStrokeWidthInput.value = String(layer.strokeWidth);
+            layerStrokeWidthValue.textContent = `${layer.strokeWidth}px`;
+            layerShadowToggle.checked = layer.shadowEnabled;
+            layerShadowBlurInput.value = String(layer.shadowBlur);
+            layerShadowBlurValue.textContent = `${layer.shadowBlur}px`;
+            layerLetterSpacingInput.value = String(layer.letterSpacing);
+            layerLetterSpacingValue.textContent = `${layer.letterSpacing}px`;
+            color1HexInput.value = layer.color1;
+            color2HexInput.value = layer.color2;
+            color1Preview.style.backgroundColor = layer.color1;
+            color2Preview.style.backgroundColor = layer.color2;
+            opacityValue.textContent = `${Math.round(layer.opacity * 100)}%`;
+            sizeValue.textContent = `${layer.fontSize}px`;
+            updateColorGroupLabels();
+            renderLayerList();
+            const layerIndex = textLayers.indexOf(layer);
+            deleteLayerBtn.disabled = layer.type === 'title';
+            moveLayerDownBtn.disabled = layerIndex === 0;
+            moveLayerUpBtn.disabled = layerIndex === textLayers.length - 1;
+        }
+
+        function renderTextLayers() {
+            textLayers.forEach((layer, index) => {
+                if (layer.type !== 'title' && layer.type !== 'subtitle' && !getLayerElement(layer)) {
+                    textLayersSurface.appendChild(makeLayerNode(layer));
+                }
+                applyLayerStyles(layer, index);
+            });
+            Array.from(textLayersSurface.querySelectorAll('.extra-text-layer')).forEach((node) => {
+                if (!textLayers.some((layer) => layer.id === node.dataset.layerId)) {
+                    node.remove();
+                }
+            });
+            renderLayerList();
+        }
+
+        function selectTextLayer(layerId) {
+            if (!textLayers.some((layer) => layer.id === layerId)) {
+                return;
+            }
+            selectedLayerId = layerId;
+            syncLayerControls();
+            renderTextLayers();
+        }
+
+        function createTextLayer(type, text) {
+            flushHistoryCapture();
+            if (textLayers.length >= 20) {
+                setEditorStatus('A design can contain up to 20 text layers.', true);
+                return;
+            }
+            const selected = getSelectedLayer();
+            const layer = Object.assign({}, selected, {
+                id: `layer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                name: type === 'subtitle' ? 'Subtitle' : 'Text',
+                type: 'text',
+                text: text,
+                x: Math.max(-100, Math.min(200, selected.x + 3)),
+                y: Math.max(-100, Math.min(200, selected.y + 3))
+            });
+            if (type === 'subtitle') {
+                layer.name = 'Subtitle';
+                layer.text = text || 'Your subtitle';
+                layer.fontSize = Math.min(48, Math.max(24, selected.fontSize * 0.35));
+                layer.fillMode = 'solid';
+                layer.fillColor = '#FFFFFF';
+                layer.letterSpacing = 1;
+            } else {
+                layer.text = text || 'New text';
+                layer.fillMode = 'solid';
+            }
+            textLayers.push(layer);
+            selectedLayerId = layer.id;
+            syncLayerControls();
+            renderTextLayers();
+            fitTextToCanvas();
+            recordHistoryState();
+        }
+
+        function duplicateSelectedLayer() {
+            flushHistoryCapture();
+            const selected = getSelectedLayer();
+            if (!selected || textLayers.length >= 20) {
+                if (textLayers.length >= 20) {
+                    setEditorStatus('A design can contain up to 20 text layers.', true);
+                }
+                return;
+            }
+            const duplicate = Object.assign({}, selected, {
+                id: `layer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                name: `${selected.name} copy`,
+                x: Math.max(-100, Math.min(200, selected.x + 4)),
+                y: Math.max(-100, Math.min(200, selected.y + 4)),
+                type: 'text'
+            });
+            textLayers.push(duplicate);
+            selectedLayerId = duplicate.id;
+            syncLayerControls();
+            renderTextLayers();
+            recordHistoryState();
+        }
+
+        function moveTextLayer(layerId, direction) {
+            flushHistoryCapture();
+            const index = textLayers.findIndex((layer) => layer.id === layerId);
+            const nextIndex = index + direction;
+            if (index < 0 || nextIndex < 0 || nextIndex >= textLayers.length) {
+                return;
+            }
+            [textLayers[index], textLayers[nextIndex]] = [textLayers[nextIndex], textLayers[index]];
+            syncLayerControls();
+            renderTextLayers();
+            recordHistoryState();
+        }
+
+        function deleteSelectedLayer() {
+            flushHistoryCapture();
+            const layer = getSelectedLayer();
+            if (!layer || layer.type === 'title') {
+                setEditorStatus('The main title layer cannot be deleted.', true);
+                return;
+            }
+            textLayers = textLayers.filter((item) => item.id !== layer.id);
+            selectedLayerId = textLayers[Math.max(0, textLayers.findIndex((item) => item.type === 'title'))].id;
+            syncLayerControls();
+            renderTextLayers();
+            recordHistoryState();
+        }
+
+        function updateSelectedLayerPosition() {
+            const layer = getSelectedLayer();
+            const x = Number(layerPositionXInput.value);
+            const y = Number(layerPositionYInput.value);
+            if (!Number.isFinite(x) || !Number.isFinite(y)) {
+                return;
+            }
+            layer.x = Math.max(-100, Math.min(200, x));
+            layer.y = Math.max(-100, Math.min(200, y));
+            layerPositionXInput.value = String(layer.x);
+            layerPositionYInput.value = String(layer.y);
+            layerPositionXSlider.value = String(layer.x);
+            layerPositionYSlider.value = String(layer.y);
+            renderTextLayers();
+        }
+
+        function getLayerSizePercent(layer) {
+            const node = getLayerElement(layer);
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const bounds = range.getBoundingClientRect();
+            return {
+                width: (bounds.width / screenshotContainer.clientWidth) * 100,
+                height: (bounds.height / screenshotContainer.clientHeight) * 100
+            };
+        }
+
         function updateCanvasBackground() {
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
             screenshotContainer.dataset.background = background;
             screenshotContainer.style.setProperty('--design-background', backgroundColorInput.value);
-            screenshotContainer.style.setProperty('--design-color-one', color1);
-            screenshotContainer.style.setProperty('--design-color-two', color2);
+            screenshotContainer.style.setProperty('--design-color-one', getTitleLayer().color1);
+            screenshotContainer.style.setProperty('--design-color-two', getTitleLayer().color2);
             if (currentMode === 'banner' && background === 'transparent') {
                 backgroundModeInput.value = 'gradient';
                 screenshotContainer.dataset.background = 'gradient';
@@ -1735,28 +2461,34 @@
             };
             previewLabel.textContent = labels[mode].title;
             canvasDimensions.textContent = labels[mode].dimensions;
-            designSubtitle.hidden = mode !== 'banner' || !taglineInput.value.trim();
+            safeAreaGuide.hidden = mode !== 'banner' || !showSafeArea;
             updateCanvasBackground();
-            updateTextSize();
+            renderTextLayers();
             setEditorStatus('');
         }
 
         function captureEditorState() {
             const activePreset = document.querySelector('.design-preset.active');
+            const title = getTitleLayer();
+            const subtitle = getSubtitleLayer();
             return {
                 mode: currentMode,
                 imageSource: uploadedImage.getAttribute('src'),
                 sampleIndex: Array.from(sampleImages).findIndex((image) => image.classList.contains('active')),
-                text: currentText,
-                color1: color1,
-                color2: color2,
-                textSize: textSizeSlider.value,
-                textOpacity: textOpacitySlider.value,
+                text: title.text,
+                color1: title.color1,
+                color2: title.color2,
+                textSize: String(title.fontSize),
+                textOpacity: String(Math.round(title.opacity * 100)),
                 blendMode: blendModeSlider.value,
-                fontFamily: fontFamilyInput.value,
+                fontFamily: title.fontFamily,
                 backgroundMode: backgroundModeInput.value,
                 backgroundColor: backgroundColorInput.value,
-                tagline: taglineInput.value,
+                tagline: subtitle ? subtitle.text : '',
+                layers: textLayers.map((layer) => Object.assign({}, layer)),
+                selectedLayerId: selectedLayerId,
+                snapToGrid: snapToGrid,
+                showSafeArea: showSafeArea,
                 imagePositionX: imagePositionXInput.value,
                 imagePositionY: imagePositionYInput.value,
                 imageZoom: imageZoomInput.value,
@@ -1796,6 +2528,12 @@
             editorFuture.length = 0;
             updateHistoryButtons();
             pruneHistoryImageObjectUrls();
+            scheduleAutosave();
+        }
+
+        function flushHistoryCapture() {
+            window.clearTimeout(historyCaptureTimer);
+            recordHistoryState();
         }
 
         function scheduleHistoryCapture(event) {
@@ -1821,31 +2559,45 @@
                 if (uploadedImage.getAttribute('src') !== state.imageSource) {
                     await setImageSource(state.imageSource);
                 }
-                currentText = state.text;
-                textInput.value = state.text;
-                color1 = state.color1;
-                color2 = state.color2;
-                textSizeSlider.value = state.textSize;
-                textOpacitySlider.value = state.textOpacity;
+                if (Array.isArray(state.layers) && state.layers.length) {
+                    textLayers = state.layers.map((layer) => Object.assign({}, layer));
+                } else {
+                    textLayers = [
+                        Object.assign({}, textLayers[0], {
+                            text: state.text,
+                            color1: state.color1,
+                            color2: state.color2,
+                            fontSize: Number(state.textSize),
+                            opacity: Number(state.textOpacity) / 100,
+                            fontFamily: state.fontFamily
+                        }),
+                        Object.assign({}, textLayers[1], { text: state.tagline || '' })
+                    ];
+                }
+                selectedLayerId = textLayers.some((layer) => layer.id === state.selectedLayerId)
+                    ? state.selectedLayerId
+                    : getTitleLayer().id;
+                snapToGrid = state.snapToGrid !== false;
+                showSafeArea = state.showSafeArea !== false;
+                snapToggle.checked = snapToGrid;
+                safeAreaToggle.checked = showSafeArea;
+                currentText = getTitleLayer().text;
+                color1 = getTitleLayer().color1;
+                color2 = getTitleLayer().color2;
                 blendModeSlider.value = state.blendMode;
-                fontFamilyInput.value = state.fontFamily;
                 backgroundModeInput.value = state.backgroundMode;
                 backgroundColorInput.value = state.backgroundColor;
-                taglineInput.value = state.tagline;
                 imagePositionXInput.value = state.imagePositionX;
                 imagePositionYInput.value = state.imagePositionY;
                 imageZoomInput.value = state.imageZoom;
 
                 setEditorMode(state.mode);
-                updateDesignFontFamily();
-                updateTextBehind();
-                updateTextOpacity();
+                syncLayerControls();
+                renderTextLayers();
                 updateBlendMode();
                 updateCanvasBackground();
                 updateImageFraming();
-                designSubtitle.textContent = taglineInput.value.trim();
-                designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
-                presetBtns.forEach((button) => button.classList.toggle('active', button.dataset.text === currentText));
+                presetBtns.forEach((button) => button.classList.toggle('active', button.dataset.text === getTitleLayer().text));
                 designPresetBtns.forEach((button) => button.classList.toggle('active', button.dataset.preset === state.designPreset));
                 setSampleImageActive(state.sampleIndex);
             } finally {
@@ -1871,6 +2623,7 @@
                 editorFuture.push(currentState);
                 updateHistoryButtons();
                 pruneHistoryImageObjectUrls();
+                scheduleAutosave();
                 setEditorStatus('Undid the last change.');
             } catch (error) {
                 setEditorStatus(`Could not restore the previous image: ${error.message}`, true);
@@ -1893,14 +2646,15 @@
                 editorHistory.push(nextState);
                 updateHistoryButtons();
                 pruneHistoryImageObjectUrls();
+                scheduleAutosave();
                 setEditorStatus('Redid the change.');
             } catch (error) {
                 setEditorStatus(`Could not restore the image: ${error.message}`, true);
             }
         }
 
-        function getSplitTitleParts() {
-            const characters = Array.from(currentText);
+        function getSplitTitleParts(text) {
+            const characters = Array.from(text === undefined ? currentText : text);
             const letterCount = characters.filter((character) => !/\s/.test(character)).length;
             const firstPartLetterCount = letterCount <= 4 ? Math.ceil(letterCount / 2) : 4;
             let seenLetters = 0;
@@ -1918,7 +2672,8 @@
         }
 
         function updateColorGroupLabels() {
-            const [firstPart, secondPart] = getSplitTitleParts();
+            const layer = getSelectedLayer();
+            const [firstPart, secondPart] = getSplitTitleParts(layer.text);
             const firstCount = Array.from(firstPart).filter((character) => !/\s/.test(character)).length;
             const secondCount = Array.from(secondPart).filter((character) => !/\s/.test(character)).length;
             color1Label.textContent = `First ${firstCount} letter${firstCount === 1 ? '' : 's'}`;
@@ -1931,19 +2686,19 @@
         }
 
         function updateDesignFontFamily() {
-            textBehind.style.fontFamily = fontFamilyInput.value;
-            textPart1.style.fontFamily = fontFamilyInput.value;
-            textPart2.style.fontFamily = fontFamilyInput.value;
+            const layer = getSelectedLayer();
+            layer.fontFamily = fontFamilyInput.value;
+            renderTextLayers();
         }
         
         // Initialize
-        function init() {
-            updateTextBehind();
+        async function init() {
+            renderTextLayers();
+            syncLayerControls();
             setSampleImageActive(0);
             const requestedMode = new URLSearchParams(window.location.search).get('mode');
             const initialMode = ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
             setEditorMode(initialMode);
-            updateDesignFontFamily();
             fitTextToCanvas();
             generatePresetColors();
             drawColorPicker();
@@ -1982,6 +2737,157 @@
                 });
             });
 
+            textLayersSurface.addEventListener('pointerdown', (event) => {
+                const node = event.target.closest('.text-layer');
+                if (!node || !textLayersSurface.contains(node)) {
+                    return;
+                }
+                const layer = textLayers.find((item) => item.id === node.dataset.layerId);
+                if (!layer) {
+                    return;
+                }
+                selectTextLayer(layer.id);
+                draggingLayerId = layer.id;
+                const rect = screenshotContainer.getBoundingClientRect();
+                dragOffsetX = rect.left + (layer.x / 100) * rect.width - event.clientX;
+                dragOffsetY = rect.top + (layer.y / 100) * rect.height - event.clientY;
+                node.setPointerCapture(event.pointerId);
+                textLayersSurface.classList.add('is-dragging');
+                event.preventDefault();
+            });
+            textLayersSurface.addEventListener('pointermove', (event) => {
+                if (!draggingLayerId) {
+                    return;
+                }
+                const layer = textLayers.find((item) => item.id === draggingLayerId);
+                if (!layer) {
+                    return;
+                }
+                const rect = screenshotContainer.getBoundingClientRect();
+                let x = ((event.clientX + dragOffsetX - rect.left) / rect.width) * 100;
+                let y = ((event.clientY + dragOffsetY - rect.top) / rect.height) * 100;
+                if (snapToGrid) {
+                    x = Math.abs(x - 50) <= 2 ? 50 : Math.round(x / 5) * 5;
+                    y = Math.abs(y - 50) <= 2 ? 50 : Math.round(y / 5) * 5;
+                }
+                layer.x = Math.max(-100, Math.min(200, x));
+                layer.y = Math.max(-100, Math.min(200, y));
+                applyLayerStyles(layer, textLayers.indexOf(layer));
+                if (selectedLayerId === layer.id) {
+                    layerPositionXInput.value = String(Number(layer.x.toFixed(1)));
+                    layerPositionYInput.value = String(Number(layer.y.toFixed(1)));
+                    layerPositionXSlider.value = layerPositionXInput.value;
+                    layerPositionYSlider.value = layerPositionYInput.value;
+                }
+            });
+            textLayersSurface.addEventListener('pointerup', () => {
+                if (draggingLayerId) {
+                    draggingLayerId = null;
+                    textLayersSurface.classList.remove('is-dragging');
+                    renderLayerList();
+                    recordHistoryState();
+                }
+            });
+            textLayersSurface.addEventListener('keydown', (event) => {
+                const node = event.target.closest('.text-layer');
+                if (!node || (event.key !== 'Enter' && event.key !== ' ')) {
+                    return;
+                }
+                event.preventDefault();
+                selectTextLayer(node.dataset.layerId);
+            });
+            textLayersSurface.addEventListener('pointercancel', () => {
+                draggingLayerId = null;
+                textLayersSurface.classList.remove('is-dragging');
+            });
+
+            addTextLayerBtn.addEventListener('click', () => createTextLayer('text', 'New text'));
+            addSubtitleLayerBtn.addEventListener('click', () => createTextLayer('subtitle', 'Your subtitle'));
+            duplicateLayerBtn.addEventListener('click', duplicateSelectedLayer);
+            deleteLayerBtn.addEventListener('click', deleteSelectedLayer);
+            moveLayerUpBtn.addEventListener('click', () => moveTextLayer(selectedLayerId, 1));
+            moveLayerDownBtn.addEventListener('click', () => moveTextLayer(selectedLayerId, -1));
+            layerPositionXInput.addEventListener('input', updateSelectedLayerPosition);
+            layerPositionYInput.addEventListener('input', updateSelectedLayerPosition);
+            layerPositionXSlider.addEventListener('input', (event) => {
+                layerPositionXInput.value = event.currentTarget.value;
+                updateSelectedLayerPosition();
+            });
+            layerPositionYSlider.addEventListener('input', (event) => {
+                layerPositionYInput.value = event.currentTarget.value;
+                updateSelectedLayerPosition();
+            });
+            document.querySelectorAll('[data-align-x], [data-align-y]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    flushHistoryCapture();
+                    const layer = getSelectedLayer();
+                    if (button.hasAttribute('data-align-x')) {
+                        const halfWidth = getLayerSizePercent(layer).width / 2;
+                        layer.x = button.dataset.alignX === 'left'
+                            ? halfWidth
+                            : button.dataset.alignX === 'right'
+                                ? 100 - halfWidth
+                                : 50;
+                        layerPositionXInput.value = String(layer.x);
+                        layerPositionXSlider.value = String(layer.x);
+                    }
+                    if (button.hasAttribute('data-align-y')) {
+                        const halfHeight = getLayerSizePercent(layer).height / 2;
+                        layer.y = button.dataset.alignY === 'top'
+                            ? halfHeight
+                            : button.dataset.alignY === 'bottom'
+                                ? 100 - halfHeight
+                                : 50;
+                        layerPositionYInput.value = String(layer.y);
+                        layerPositionYSlider.value = String(layer.y);
+                    }
+                    renderTextLayers();
+                    recordHistoryState();
+                });
+            });
+            snapToggle.addEventListener('change', () => {
+                snapToGrid = snapToggle.checked;
+            });
+            safeAreaToggle.addEventListener('change', () => {
+                showSafeArea = safeAreaToggle.checked;
+                safeAreaGuide.hidden = currentMode !== 'banner' || !showSafeArea;
+            });
+            layerFillModeInput.addEventListener('change', () => {
+                getSelectedLayer().fillMode = layerFillModeInput.value;
+                updateTextBehind();
+            });
+            layerFillColorInput.addEventListener('input', () => {
+                getSelectedLayer().fillColor = layerFillColorInput.value.toUpperCase();
+                updateTextBehind();
+            });
+            layerGradientEndInput.addEventListener('input', () => {
+                getSelectedLayer().gradientEnd = layerGradientEndInput.value.toUpperCase();
+                updateTextBehind();
+            });
+            layerStrokeColorInput.addEventListener('input', () => {
+                getSelectedLayer().strokeColor = layerStrokeColorInput.value.toUpperCase();
+                updateTextBehind();
+            });
+            layerStrokeWidthInput.addEventListener('input', () => {
+                getSelectedLayer().strokeWidth = Number(layerStrokeWidthInput.value);
+                layerStrokeWidthValue.textContent = `${layerStrokeWidthInput.value}px`;
+                renderTextLayers();
+            });
+            layerShadowToggle.addEventListener('change', () => {
+                getSelectedLayer().shadowEnabled = layerShadowToggle.checked;
+                renderTextLayers();
+            });
+            layerShadowBlurInput.addEventListener('input', () => {
+                getSelectedLayer().shadowBlur = Number(layerShadowBlurInput.value);
+                layerShadowBlurValue.textContent = `${layerShadowBlurInput.value}px`;
+                renderTextLayers();
+            });
+            layerLetterSpacingInput.addEventListener('input', () => {
+                getSelectedLayer().letterSpacing = Number(layerLetterSpacingInput.value);
+                layerLetterSpacingValue.textContent = `${layerLetterSpacingInput.value}px`;
+                renderTextLayers();
+            });
+
             const designPresets = {
                 sunset: { first: '#FF7A59', second: '#FBBF24', background: '#29132E', mode: 'gradient', font: 'Impact, Haettenschweiler, sans-serif' },
                 ocean: { first: '#67E8F9', second: '#A5B4FC', background: '#172554', mode: 'gradient', font: 'Arial, sans-serif' },
@@ -1993,13 +2899,16 @@
             };
             designPresetBtns.forEach((button) => {
                 button.addEventListener('click', () => {
+                    flushHistoryCapture();
                     const preset = designPresets[button.dataset.preset];
-                    color1 = preset.first;
-                    color2 = preset.second;
+                    const titleLayer = getTitleLayer();
+                    titleLayer.color1 = preset.first;
+                    titleLayer.color2 = preset.second;
+                    titleLayer.fillMode = 'split';
+                    titleLayer.fontFamily = preset.font;
                     backgroundColorInput.value = preset.background;
                     backgroundModeInput.value = preset.mode;
-                    fontFamilyInput.value = preset.font;
-                    updateDesignFontFamily();
+                    selectTextLayer(titleLayer.id);
                     updateTextBehind();
                     updateCanvasBackground();
                     designPresetBtns.forEach((item) => item.classList.toggle('active', item === button));
@@ -2051,14 +2960,43 @@
                 imageZoomInput.value = '1';
                 updateImageFraming();
             });
-            taglineInput.addEventListener('input', () => {
-                designSubtitle.textContent = taglineInput.value.trim();
-                designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
-            });
             fontFamilyInput.addEventListener('change', () => {
                 updateDesignFontFamily();
                 updateTextSize();
             });
+            exportFormatInput.addEventListener('change', async () => {
+                if (isExporting) {
+                    return;
+                }
+                isExporting = true;
+                finalDownloadBtn.disabled = true;
+                try {
+                    await generateManualExport();
+                } catch (error) {
+                    setEditorStatus(error.message || 'The selected export format could not be generated.', true);
+                } finally {
+                    isExporting = false;
+                }
+            });
+
+            try {
+                const savedDraft = await loadAutosaveDraft();
+                if (savedDraft) {
+                    const validatedDraft = validateProjectFile(savedDraft);
+                    if (validatedDraft.state.sampleIndex < 0 && savedDraft.image.dataUrl) {
+                        autosaveCachedImageSource = validatedDraft.state.imageSource;
+                        autosaveCachedImage = savedDraft.image;
+                    }
+                    await restoreEditorState(validatedDraft.state);
+                    setEditorStatus('Recovered your most recent autosaved design.');
+                }
+            } catch (error) {
+                setEditorStatus(`The autosaved draft could not be restored: ${error.message}`, true);
+            }
+            updateTextOpacity();
+            updateBlendMode();
+            updateImageFraming();
+            initializeHistory();
         }
         
         // Close color picker modal
@@ -2152,71 +3090,53 @@
         
         // Update the text behind the image
         function updateTextBehind() {
-            const [part1, part2] = getSplitTitleParts();
-            textPart1.textContent = part1;
-            textPart2.textContent = part2;
-            
-            textPart1.style.color = color1;
-            textPart2.style.color = color2;
-            
-            // Update color previews
-            color1Preview.style.backgroundColor = color1;
-            color2Preview.style.backgroundColor = color2;
-            screenshotContainer.style.setProperty('--design-color-one', color1);
-            screenshotContainer.style.setProperty('--design-color-two', color2);
-            
-            // Update hex inputs
-            color1HexInput.value = color1.toUpperCase();
-            color2HexInput.value = color2.toUpperCase();
-            updateColorGroupLabels();
-            updateTextSize();
+            const layer = getSelectedLayer();
+            if (!layer) {
+                return;
+            }
+            layer.text = currentText;
+            layer.color1 = color1;
+            layer.color2 = color2;
+            currentText = layer.text;
+            renderTextLayers();
+            syncLayerControls();
+            updateCanvasBackground();
         }
         
         function setTextLetterSpacing(fontSize) {
-            const letterCount = Array.from(currentText).filter((character) => !/\s/.test(character)).length;
-            if (letterCount > 6) {
-                textBehind.style.letterSpacing = "-3px";
-            } else if (fontSize > 150) {
-                textBehind.style.letterSpacing = "-8px";
-            } else if (fontSize > 100) {
-                textBehind.style.letterSpacing = "-5px";
-            } else {
-                textBehind.style.letterSpacing = "-2px";
-            }
+            const layer = getSelectedLayer();
+            layer.fontSize = fontSize;
         }
 
         function updateTextSize() {
             const fontSize = Number(textSizeSlider.value);
             setTextLetterSpacing(fontSize);
-            textBehind.style.fontSize = `${fontSize}px`;
+            applyLayerStyles(getSelectedLayer(), textLayers.indexOf(getSelectedLayer()));
             sizeValue.textContent = `${fontSize}px`;
         }
 
-        function getTextDimensions() {
-            const parts = Array.from(textBehind.querySelectorAll('span'));
-            const width = parts.reduce((total, part) => {
-                const range = document.createRange();
-                range.selectNodeContents(part);
-                return total + range.getBoundingClientRect().width;
-            }, 0);
-            const height = parts.reduce((maximum, part) => Math.max(maximum, part.getBoundingClientRect().height), 0);
-            return { width, height };
+        function getTextDimensions(layer) {
+            const node = getLayerElement(layer);
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const rect = range.getBoundingClientRect();
+            return { width: rect.width, height: rect.height };
         }
 
         function fitTextToCanvas() {
+            const layer = getSelectedLayer();
             const minimumSize = Number(textSizeSlider.min);
             let low = minimumSize;
-            let high = Number(textSizeSlider.value);
+            let high = Math.min(Number(textSizeSlider.max), Math.max(minimumSize, layer.fontSize));
             let fittedSize = minimumSize;
-            const textStyle = getComputedStyle(textBehind);
-            const availableWidth = Math.max(1, textBehind.clientWidth - parseFloat(textStyle.paddingLeft) - parseFloat(textStyle.paddingRight));
-            const availableHeight = Math.max(1, textBehind.clientHeight - parseFloat(textStyle.paddingTop) - parseFloat(textStyle.paddingBottom));
+            const availableWidth = Math.max(1, screenshotContainer.clientWidth * 0.9);
+            const availableHeight = Math.max(1, screenshotContainer.clientHeight * 0.7);
 
             while (low <= high) {
                 const candidateSize = Math.floor((low + high) / 2);
-                setTextLetterSpacing(candidateSize);
-                textBehind.style.fontSize = `${candidateSize}px`;
-                const textDimensions = getTextDimensions();
+                layer.fontSize = candidateSize;
+                applyLayerStyles(layer, textLayers.indexOf(layer));
+                const textDimensions = getTextDimensions(layer);
                 if (textDimensions.width <= availableWidth && textDimensions.height <= availableHeight) {
                     fittedSize = candidateSize;
                     low = candidateSize + 1;
@@ -2225,8 +3145,10 @@
                 }
             }
 
+            layer.fontSize = fittedSize;
             textSizeSlider.value = String(fittedSize);
             updateTextSize();
+            syncLayerControls();
         }
         
         function loadImageCandidate(source) {
@@ -2325,7 +3247,9 @@
         function updateTextOpacity() {
             const opacity = textOpacitySlider.value;
             opacityValue.textContent = `${opacity}%`;
-            textBehind.style.opacity = `${opacity / 100}`;
+            const layer = getSelectedLayer();
+            layer.opacity = Number(opacity) / 100;
+            applyLayerStyles(layer, textLayers.indexOf(layer));
         }
 
         function updateBlendMode() {
@@ -2340,6 +3264,90 @@
                 reader.onload = () => resolve(reader.result);
                 reader.onerror = () => reject(new Error('The image could not be added to the project file.'));
                 reader.readAsDataURL(blob);
+            });
+        }
+
+        function openAutosaveDatabase() {
+            if (!('indexedDB' in window)) {
+                return Promise.reject(new Error('This browser does not support local draft recovery.'));
+            }
+            if (!autosaveDatabasePromise) {
+                autosaveDatabasePromise = new Promise((resolve, reject) => {
+                    const request = indexedDB.open('textbi-editor-drafts', 1);
+                    request.onupgradeneeded = () => {
+                        const database = request.result;
+                        if (!database.objectStoreNames.contains('drafts')) {
+                            database.createObjectStore('drafts');
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(new Error('The local draft database could not be opened.'));
+                });
+            }
+            return autosaveDatabasePromise;
+        }
+
+        async function createAutosaveProject() {
+            const state = captureEditorState();
+            const projectState = Object.assign({}, state);
+            delete projectState.imageSource;
+            let image;
+            if (state.sampleIndex >= 0) {
+                image = { sampleIndex: state.sampleIndex };
+            } else if (state.imageSource === autosaveCachedImageSource && autosaveCachedImage) {
+                image = autosaveCachedImage;
+            } else {
+                const response = await fetch(state.imageSource);
+                if (!response.ok) {
+                    throw new Error('The current background could not be stored for recovery.');
+                }
+                const blob = await response.blob();
+                if (blob.size > 20 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(blob.type)) {
+                    throw new Error('The background is too large for local recovery.');
+                }
+                image = { dataUrl: await readBlobAsDataUrl(blob) };
+                autosaveCachedImageSource = state.imageSource;
+                autosaveCachedImage = image;
+            }
+            return { format: 'textbi-project', version: 2, state: projectState, image: image };
+        }
+
+        async function persistAutosaveDraft(revision) {
+            const draft = await createAutosaveProject();
+            if (revision !== autosaveRevision) {
+                return;
+            }
+            const database = await openAutosaveDatabase();
+            await new Promise((resolve, reject) => {
+                const transaction = database.transaction('drafts', 'readwrite');
+                transaction.objectStore('drafts').put(draft, 'latest');
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(new Error('The latest design could not be saved in this browser.'));
+                transaction.onabort = () => reject(new Error('The latest design could not be saved in this browser.'));
+            });
+        }
+
+        function scheduleAutosave() {
+            if (isRestoringHistory) {
+                return;
+            }
+            autosaveRevision += 1;
+            const revision = autosaveRevision;
+            window.clearTimeout(autosaveTimer);
+            autosaveTimer = window.setTimeout(() => {
+                persistAutosaveDraft(revision).catch((error) => {
+                    setEditorStatus(`Local autosave failed: ${error.message}`, true);
+                });
+            }, 650);
+        }
+
+        async function loadAutosaveDraft() {
+            const database = await openAutosaveDatabase();
+            return new Promise((resolve, reject) => {
+                const transaction = database.transaction('drafts', 'readonly');
+                const request = transaction.objectStore('drafts').get('latest');
+                request.onsuccess = () => resolve(request.result || null);
+                request.onerror = () => reject(new Error('The saved browser draft could not be read.'));
             });
         }
 
@@ -2365,7 +3373,7 @@
 
             const project = {
                 format: 'textbi-project',
-                version: 1,
+                version: 2,
                 state: projectState,
                 image: image
             };
@@ -2383,7 +3391,7 @@
         }
 
         function validateProjectFile(project) {
-            if (!project || typeof project !== 'object' || project.format !== 'textbi-project' || project.version !== 1) {
+            if (!project || typeof project !== 'object' || project.format !== 'textbi-project' || ![1, 2].includes(project.version)) {
                 throw new Error('This is not a supported TextBI project file.');
             }
             const state = project.state;
@@ -2394,8 +3402,8 @@
             if (!['behind', 'logo', 'banner'].includes(state.mode)) {
                 throw new Error('The project contains an unsupported design mode.');
             }
-            if (typeof state.text !== 'string' || !state.text.trim() || state.text.length > 20) {
-                throw new Error('The project title must contain 1 to 20 characters.');
+            if (typeof state.text !== 'string' || !state.text.trim() || state.text.length > 60) {
+                throw new Error('The project title must contain 1 to 60 characters.');
             }
             if (typeof state.tagline !== 'string' || state.tagline.length > 60) {
                 throw new Error('The project subtitle is invalid.');
@@ -2414,6 +3422,76 @@
             }
             if (!Array.from(fontFamilyInput.options).some((option) => option.value === state.fontFamily)) {
                 throw new Error('The project contains an unsupported font.');
+            }
+
+            let validatedLayers;
+            if (state.layers === undefined) {
+                const defaults = createDefaultTextLayers();
+                defaults[0] = Object.assign(defaults[0], {
+                    text: state.text.toUpperCase(),
+                    color1: firstColor,
+                    color2: secondColor,
+                    fontSize: Number(state.textSize),
+                    opacity: Number(state.textOpacity) / 100,
+                    fontFamily: state.fontFamily
+                });
+                defaults[1].text = state.tagline;
+                validatedLayers = defaults;
+            } else {
+                if (!Array.isArray(state.layers) || state.layers.length < 1 || state.layers.length > 20) {
+                    throw new Error('A project must contain between 1 and 20 text layers.');
+                }
+                const ids = new Set();
+                validatedLayers = state.layers.map((layer) => {
+                    if (!layer || typeof layer !== 'object' ||
+                        typeof layer.id !== 'string' || !/^[a-z0-9-]{1,60}$/i.test(layer.id) ||
+                        ids.has(layer.id) ||
+                        !['title', 'subtitle', 'text'].includes(layer.type) ||
+                        (layer.type === 'title' && layer.id !== 'title') ||
+                        typeof layer.name !== 'string' || layer.name.length > 40 ||
+                        typeof layer.text !== 'string' || layer.text.length > 60 ||
+                        !['split', 'solid', 'gradient'].includes(layer.fillMode)) {
+                        throw new Error('The project contains an invalid text layer.');
+                    }
+                    ids.add(layer.id);
+                    const colors = ['color1', 'color2', 'fillColor', 'gradientEnd', 'strokeColor']
+                        .map((key) => validateHexColor(layer[key]));
+                    if (colors.some((color) => !color)) {
+                        throw new Error('A text layer contains an invalid color.');
+                    }
+                    const numeric = ['x', 'y', 'fontSize', 'opacity', 'letterSpacing', 'strokeWidth', 'shadowBlur']
+                        .map((key) => Number(layer[key]));
+                    if (numeric.some((value) => !Number.isFinite(value)) ||
+                        numeric[0] < -100 || numeric[0] > 200 ||
+                        numeric[1] < -100 || numeric[1] > 200 ||
+                        numeric[2] < 12 || numeric[2] > 200 ||
+                        numeric[3] < 0 || numeric[3] > 1 ||
+                        numeric[4] < -12 || numeric[4] > 32 ||
+                        numeric[5] < 0 || numeric[5] > 12 ||
+                        numeric[6] < 0 || numeric[6] > 32 ||
+                        typeof layer.shadowEnabled !== 'boolean' ||
+                        !Array.from(fontFamilyInput.options).some((option) => option.value === layer.fontFamily)) {
+                        throw new Error('A text layer contains an invalid position or effect setting.');
+                    }
+                    return Object.assign({}, layer, {
+                        color1: colors[0],
+                        color2: colors[1],
+                        fillColor: colors[2],
+                        gradientEnd: colors[3],
+                        strokeColor: colors[4],
+                        x: numeric[0],
+                        y: numeric[1],
+                        fontSize: numeric[2],
+                        opacity: numeric[3],
+                        letterSpacing: numeric[4],
+                        strokeWidth: numeric[5],
+                        shadowBlur: numeric[6],
+                        text: layer.type === 'title' ? layer.text.toUpperCase() : layer.text
+                    });
+                });
+                if (validatedLayers.filter((layer) => layer.type === 'title').length !== 1) {
+                    throw new Error('A project must contain exactly one main title layer.');
+                }
             }
 
             const numericFields = [
@@ -2450,7 +3528,13 @@
                     color2: secondColor,
                     backgroundColor: backgroundColor,
                     sampleIndex: Number.isInteger(sampleIndex) ? sampleIndex : -1,
-                    imageSource: imageSource
+                    imageSource: imageSource,
+                    layers: validatedLayers,
+                    selectedLayerId: validatedLayers.some((layer) => layer.id === state.selectedLayerId)
+                        ? state.selectedLayerId
+                        : validatedLayers.find((layer) => layer.type === 'title').id,
+                    snapToGrid: state.snapToGrid !== false,
+                    showSafeArea: state.showSafeArea !== false
                 })
             };
         }
@@ -2479,7 +3563,10 @@
                 const project = JSON.parse(await file.text());
                 const validatedProject = validateProjectFile(project);
                 await restoreEditorState(validatedProject.state);
-                fitTextToCanvas();
+                if (!validatedProject.state.layers || project.version === 1) {
+                    selectTextLayer(getTitleLayer().id);
+                    fitTextToCanvas();
+                }
                 recordHistoryState();
                 setEditorStatus('Project opened. Your design is ready to edit.');
             } catch (error) {
@@ -2505,14 +3592,16 @@
         // Handle text input
         applyTextBtn.addEventListener('click', () => {
             if (textInput.value.trim() !== "") {
-                currentText = textInput.value.toUpperCase();
+                flushHistoryCapture();
+                const layer = getSelectedLayer();
+                currentText = layer.type === 'title' ? textInput.value.toUpperCase() : textInput.value.trim();
                 textInput.value = currentText;
                 updateTextBehind();
                 fitTextToCanvas();
                 
                 // Update active preset button
                 presetBtns.forEach(btn => {
-                    if (btn.dataset.text === currentText) {
+                    if (btn.dataset.text === getTitleLayer().text) {
                         btn.classList.add('active');
                     } else {
                         btn.classList.remove('active');
@@ -2523,13 +3612,15 @@
 
         textInput.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
-                applyTextBtn.click();
+                applyTextBtn.click();   
             }
         });
         
         // Handle preset text buttons
         presetBtns.forEach(btn => {
             btn.addEventListener('click', () => {
+                flushHistoryCapture();
+                selectTextLayer(getTitleLayer().id);
                 currentText = btn.dataset.text;
                 textInput.value = currentText;
                 updateTextBehind();
@@ -2546,6 +3637,8 @@
             const hex = validateHexColor(color1HexInput.value);
             if (hex) {
                 color1 = hex;
+                getSelectedLayer().color1 = hex;
+                getSelectedLayer().fillMode = 'split';
                 updateTextBehind();
             } else {
                 color1HexInput.value = color1;
@@ -2556,6 +3649,8 @@
             const hex = validateHexColor(color2HexInput.value);
             if (hex) {
                 color2 = hex;
+                getSelectedLayer().color2 = hex;
+                getSelectedLayer().fillMode = 'split';
                 updateTextBehind();
             } else {
                 color2HexInput.value = color2;
@@ -2606,6 +3701,9 @@
             const tempColor = color1;
             color1 = color2;
             color2 = tempColor;
+            getSelectedLayer().color1 = color1;
+            getSelectedLayer().color2 = color2;
+            getSelectedLayer().fillMode = 'split';
             updateTextBehind();
         });
         
@@ -2620,10 +3718,12 @@
             
             if (currentColorPart === 1) {
                 color1 = hexColor;
+                getSelectedLayer().color1 = hexColor;
             } else {
                 color2 = hexColor;
+                getSelectedLayer().color2 = hexColor;
             }
-            
+            getSelectedLayer().fillMode = 'split';
             updateTextBehind();
             closeColorPickerModal();
         });
@@ -2880,123 +3980,111 @@
             context.restore();
         }
 
-        function applyTextShadow(context, shadow) {
-            if (!shadow || shadow === 'none') {
-                context.shadowColor = 'transparent';
-                context.shadowBlur = 0;
-                context.shadowOffsetX = 0;
-                context.shadowOffsetY = 0;
-                return;
-            }
-
-            const match = shadow.match(/(rgba?\([^)]*\)|#[\da-f]{3,8}|[a-z]+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/i);
-            if (match) {
-                context.shadowColor = match[1];
-                context.shadowOffsetX = Number(match[2]);
-                context.shadowOffsetY = Number(match[3]);
-                context.shadowBlur = Number(match[4] || 0);
-            }
-        }
-
-        function drawStyledText(context, element, containerRect, opacity) {
+        function drawStyledText(context, element, containerRect, layer, color) {
             const text = element.textContent;
             if (!text) {
                 return;
             }
-
-            const style = getComputedStyle(element);
-            if (!element.firstChild || element.firstChild.nodeType !== Node.TEXT_NODE) {
-                return;
-            }
             const range = document.createRange();
             range.selectNodeContents(element);
-            const textRect = range.getBoundingClientRect();
-
-            const isSubtitle = element === designSubtitle;
-            const supportsLetterSpacing = 'letterSpacing' in context;
+            const rect = range.getBoundingClientRect();
+            if (!rect.width || !rect.height) {
+                return;
+            }
+            const style = getComputedStyle(element);
+            const fontSize = parseFloat(style.fontSize) || layer.fontSize;
+            const x = rect.left - containerRect.left + rect.width / 2;
+            const y = rect.top - containerRect.top + rect.height / 2 + fontSize / 8;
             context.save();
-            context.globalAlpha = opacity;
-            context.fillStyle = style.color;
+            context.globalAlpha = layer.opacity;
             context.font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-            context.textAlign = isSubtitle ? 'center' : 'left';
+            context.textAlign = 'center';
             context.textBaseline = 'middle';
-            if (supportsLetterSpacing) {
-                context.letterSpacing = style.letterSpacing;
+            context.lineWidth = layer.strokeWidth;
+            context.strokeStyle = layer.strokeColor;
+            if (layer.fillMode === 'gradient') {
+                const left = rect.left - containerRect.left;
+                const top = rect.top - containerRect.top;
+                const gradient = context.createLinearGradient(left, top, left + Math.max(1, rect.width), top);
+                gradient.addColorStop(0, layer.fillColor);
+                gradient.addColorStop(1, layer.gradientEnd);
+                context.fillStyle = gradient;
+            } else {
+                context.fillStyle = color;
             }
-            applyTextShadow(context, style.textShadow);
-            const elementRect = element.getBoundingClientRect();
-            const lineHeight = style.lineHeight === 'normal'
-                ? parseFloat(style.fontSize) * 1.2
-                : parseFloat(style.lineHeight);
-            const baselineOffset = parseFloat(style.fontSize) / 8;
-            const lines = [text];
-            if (isSubtitle) {
-                const wrapped = [];
-                let line = '';
-                text.split(/\s+/).forEach((word) => {
-                    const candidate = line ? `${line} ${word}` : word;
-                    if (line && context.measureText(candidate).width > elementRect.width) {
-                        wrapped.push(line);
-                        line = word;
-                    } else {
-                        line = candidate;
+            if (layer.shadowEnabled) {
+                context.shadowColor = 'rgba(0, 0, 0, 0.72)';
+                context.shadowBlur = layer.shadowBlur;
+                context.shadowOffsetX = 0;
+                context.shadowOffsetY = 2;
+            }
+            const spacing = layer.letterSpacing;
+            if ('letterSpacing' in context) {
+                context.letterSpacing = `${spacing}px`;
+                if (layer.strokeWidth) {
+                    context.strokeText(text, x, y);
+                }
+                context.fillText(text, x, y);
+            } else if (spacing === 0) {
+                if (layer.strokeWidth) {
+                    context.strokeText(text, x, y);
+                }
+                context.fillText(text, x, y);
+            } else {
+                const characters = Array.from(text);
+                const width = characters.reduce((total, character) => total + context.measureText(character).width, 0) +
+                    spacing * Math.max(0, characters.length - 1);
+                let cursor = x - width / 2;
+                context.textAlign = 'left';
+                characters.forEach((character) => {
+                    if (layer.strokeWidth) {
+                        context.strokeText(character, cursor, y);
                     }
+                    context.fillText(character, cursor, y);
+                    cursor += context.measureText(character).width + spacing;
                 });
-                if (line) {
-                    wrapped.push(line);
-                }
-                lines.splice(0, lines.length, ...wrapped);
             }
-
-            lines.forEach((line, index) => {
-                const x = isSubtitle
-                    ? elementRect.left - containerRect.left + elementRect.width / 2
-                    : textRect.left - containerRect.left;
-                const y = isSubtitle
-                    ? elementRect.top - containerRect.top + (index + 0.5) * lineHeight + baselineOffset
-                    : textRect.top - containerRect.top + textRect.height / 2 + baselineOffset;
-                if (isSubtitle) {
-                    context.fillText(line, x, y, elementRect.width);
-                } else {
-                    const spacing = parseFloat(style.letterSpacing) || 0;
-                    const targetWidth = context.measureText(line).width + spacing * Math.max(0, Array.from(line).length - 1);
-                    if (!supportsLetterSpacing && spacing) {
-                        context.fillText(line, x, y, Math.max(1, targetWidth));
-                    } else {
-                        context.fillText(line, x, y);
-                    }
-                }
-            });
             context.restore();
         }
 
-        function drawTitleGroup(context, containerRect, previewWidth, previewHeight) {
-            const titleLayer = document.createElement('canvas');
-            titleLayer.width = hiddenCanvas.width;
-            titleLayer.height = hiddenCanvas.height;
-            const titleContext = titleLayer.getContext('2d');
-            titleContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.width / previewWidth);
-            const titleRect = textBehind.getBoundingClientRect();
+        function drawTextLayers(context, containerRect, previewWidth, previewHeight) {
+            const titleCanvas = document.createElement('canvas');
+            titleCanvas.width = hiddenCanvas.width;
+            titleCanvas.height = hiddenCanvas.height;
+            const titleContext = titleCanvas.getContext('2d');
+            titleContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.height / previewHeight);
             titleContext.beginPath();
-            titleContext.rect(
-                titleRect.left - containerRect.left,
-                titleRect.top - containerRect.top,
-                titleRect.width,
-                titleRect.height
-            );
+            titleContext.rect(0, 0, previewWidth, previewHeight);
             titleContext.clip();
-            textBehind.querySelectorAll('span').forEach((part) => {
-                drawStyledText(titleContext, part, containerRect, 1);
+
+            textLayers.forEach((layer) => {
+                const node = getLayerElement(layer);
+                if (!node || node.hidden || !layer.text) {
+                    return;
+                }
+                const parts = layer.type === 'title'
+                    ? [textPart1, textPart2]
+                    : layer.type === 'subtitle'
+                        ? Array.from(node.querySelectorAll('span'))
+                        : Array.from(node.querySelectorAll('.layer-part-one, .layer-part-two'));
+                parts.forEach((part, index) => {
+                    if (!part.textContent) {
+                        return;
+                    }
+                    const partColor = layer.fillMode === 'split'
+                        ? (index === 0 ? layer.color1 : layer.color2)
+                        : layer.fillColor;
+                    drawStyledText(titleContext, part, containerRect, layer, partColor);
+                });
             });
 
             context.save();
             context.setTransform(1, 0, 0, 1, 0, 0);
-            context.globalAlpha = Number(getComputedStyle(textBehind).opacity);
-            context.drawImage(titleLayer, 0, 0);
+            context.drawImage(titleCanvas, 0, 0);
             context.restore();
         }
 
-        function drawExportDesign(width, height) {
+        function drawExportDesign(width, height, format) {
             const containerRect = screenshotContainer.getBoundingClientRect();
             const previewWidth = Math.max(1, containerRect.width);
             const previewHeight = Math.max(1, containerRect.height);
@@ -3008,7 +4096,10 @@
             hiddenCtx.scale(scale, scale);
             hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
 
-            if (currentMode === 'behind') {
+            if (format === 'image/jpeg' && background === 'transparent') {
+                hiddenCtx.fillStyle = '#FFFFFF';
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (currentMode === 'behind') {
                 hiddenCtx.fillStyle = containerStyle.backgroundColor;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (background === 'solid') {
@@ -3016,8 +4107,8 @@
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (background === 'gradient') {
                 const gradient = hiddenCtx.createLinearGradient(0, 0, previewWidth, previewHeight);
-                gradient.addColorStop(0, color1);
-                gradient.addColorStop(1, color2);
+                gradient.addColorStop(0, getTitleLayer().color1);
+                gradient.addColorStop(1, getTitleLayer().color2);
                 hiddenCtx.fillStyle = gradient;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (background !== 'image' && background !== 'transparent') {
@@ -3026,7 +4117,7 @@
             }
 
             if (currentMode === 'behind') {
-                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
+                drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = blendModes[parseInt(blendModeSlider.value, 10) - 1];
                 drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = 'source-over';
@@ -3035,10 +4126,7 @@
             }
 
             if (currentMode !== 'behind') {
-                drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
-                if (currentMode === 'banner' && !designSubtitle.hidden) {
-                    drawStyledText(hiddenCtx, designSubtitle, containerRect, 1);
-                }
+                drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
             }
 
             hiddenCtx.restore();
@@ -3060,16 +4148,16 @@
             hiddenCanvas.height = height;
             hiddenCtx.imageSmoothingEnabled = true;
             hiddenCtx.imageSmoothingQuality = 'high';
-            drawExportDesign(width, height);
+            drawExportDesign(width, height, exportFormatInput.value);
 
             const blob = await new Promise((resolve, reject) => {
                 hiddenCanvas.toBlob((result) => {
-                    if (result) {
+                    if (result && result.type === exportFormatInput.value) {
                         resolve(result);
                     } else {
-                        reject(new Error('Your browser could not create the PNG. Try a smaller image or another browser.'));
+                        reject(new Error('Your browser could not create the selected image format. Choose PNG or try another browser.'));
                     }
-                }, 'image/png');
+                }, exportFormatInput.value, exportFormatInput.value === 'image/jpeg' ? 0.92 : undefined);
             });
             if (exportPreviewUrl) {
                 URL.revokeObjectURL(exportPreviewUrl);
@@ -3077,39 +4165,47 @@
             exportBlob = blob;
             exportPreviewUrl = URL.createObjectURL(blob);
             exportPreview.src = exportPreviewUrl;
+            const formatLabel = exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG';
+            const transparencyNote = currentMode === 'logo' && backgroundModeInput.value === 'transparent'
+                ? (formatLabel === 'PNG' ? ' · transparent background' : ' · white background for JPEG')
+                : '';
+            exportDescription.textContent = `${formatLabel} · ${width.toLocaleString()} × ${height.toLocaleString()} px${transparencyNote} · ${(blob.size / 1024).toFixed(1)} KB`;
+            finalDownloadBtn.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> Download ${formatLabel}`;
             finalDownloadBtn.disabled = false;
         }
 
         downloadBtn.addEventListener('click', async () => {
             downloadBtn.disabled = true;
-            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Generating PNG…';
-            setEditorStatus('Preparing your full-size PNG…');
+            isExporting = true;
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Preparing…';
+            setEditorStatus(`Preparing your full-size ${exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG'}…`);
             try {
                 await generateManualExport();
                 exportOverlay.classList.add('active');
-                setEditorStatus(`PNG preview ready at ${hiddenCanvas.width} × ${hiddenCanvas.height} pixels.`);
+                setEditorStatus(`${exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG'} preview ready at ${hiddenCanvas.width} × ${hiddenCanvas.height} pixels.`);
                 finalDownloadBtn.focus();
             } catch (error) {
-                console.error('Error generating PNG:', error);
-                setEditorStatus(error.message || 'The PNG could not be generated. Try a different image.', true);
+                console.error('Error generating image:', error);
+                setEditorStatus(error.message || 'The image could not be generated. Try a different format or image.', true);
             } finally {
-                downloadBtn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Export PNG';
+                isExporting = false;
+                downloadBtn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> Export Image';
                 downloadBtn.disabled = false;
             }
         });
 
         finalDownloadBtn.addEventListener('click', () => {
             if (!exportBlob) {
-                setEditorStatus('Generate a PNG preview before downloading.', true);
+                setEditorStatus('Generate an image preview before downloading.', true);
                 return;
             }
 
             const downloadUrl = URL.createObjectURL(exportBlob);
             const link = document.createElement('a');
-            const safeTitle = currentText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
+            const safeTitle = getTitleLayer().text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
             const modeName = currentMode === 'behind' ? 'text-design' : currentMode === 'banner' ? 'youtube-banner' : 'logo';
             link.href = downloadUrl;
-            link.download = `textbi-${modeName}-${safeTitle}.png`;
+            link.download = `textbi-${modeName}-${safeTitle}.${exportFormatInput.value === 'image/png' ? 'png' : 'jpg'}`;
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -3128,10 +4224,6 @@
         document.addEventListener('change', scheduleHistoryCapture);
         document.addEventListener('click', scheduleHistoryCapture);
         init();
-        updateTextOpacity();
-        updateBlendMode();
-        updateImageFraming();
-        initializeHistory();
         
     </script>
 </body>
