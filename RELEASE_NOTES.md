@@ -36,6 +36,7 @@
 - Darkened Logo and YouTube Banner sample or uploaded image backgrounds consistently in preview and export while preserving the Text Behind Image treatment.
 - Added the exact TextBİ and Text Bı brand spellings to page titles, descriptions, structured data, and crawlable copy for better brand-query discovery.
 - Added explicit WebSite and organization entity metadata, language/accessibility details, and documented Google/Bing sitemap submission steps.
+- Added sitemap autodiscovery, verified last-modified dates, and main WebPage entities for all four indexable pages.
 - Made the primary headings explicitly include the feature names: free logo maker, YouTube banner maker, and text-behind-image maker.
 
 ## Improved
