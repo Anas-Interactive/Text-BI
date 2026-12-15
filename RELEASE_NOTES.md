@@ -32,6 +32,7 @@
 - Preserved the current autosaved project until a fresh editor state has been restored successfully.
 - Matched the YouTube banner safe-area guide to the exact 1546 × 423 px central area and clarified which content should stay inside it.
 - Pointed canonical, Open Graph, structured-data, and sitemap URLs to the Anas Interactive deployment.
+- Kept Logo and YouTube Banner background blending at Normal in both preview and export instead of allowing the text-behind-image blend setting to override the mode.
 
 ## Improved
 

@@ -2495,6 +2495,7 @@
             canvasDimensions.textContent = labels[mode].dimensions;
             safeAreaGuide.hidden = mode !== 'banner' || !showSafeArea;
             updateCanvasBackground();
+            updateBlendMode();
             renderTextLayers();
             setEditorStatus('');
         }
@@ -3290,7 +3291,13 @@
         function updateBlendMode() {
             const blendIndex = parseInt(blendModeSlider.value, 10) - 1;
             blendValue.textContent = blendLabels[blendIndex];
-            uploadedImage.style.mixBlendMode = blendModes[blendIndex];
+            uploadedImage.style.mixBlendMode = getActiveBlendMode();
+        }
+
+        function getActiveBlendMode() {
+            return currentMode === 'behind'
+                ? blendModes[parseInt(blendModeSlider.value, 10) - 1]
+                : 'normal';
         }
 
         function readBlobAsDataUrl(blob) {
@@ -4232,7 +4239,7 @@
 
             if (currentMode === 'behind') {
                 drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
-                hiddenCtx.globalCompositeOperation = blendModes[parseInt(blendModeSlider.value, 10) - 1];
+                hiddenCtx.globalCompositeOperation = getActiveBlendMode();
                 drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = 'source-over';
             } else if (background === 'image') {
