@@ -1,0 +1,48 @@
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the IndexNow key to be published
+        run: |
+          for attempt in $(seq 1 36); do
+            if curl --fail --silent --show-error \
+              "https://anasjdev.github.io/TEXTBI/f5e6e87c3f9345a18b44ebb5aaddd870.txt" \
+              | grep -Fxq "f5e6e87c3f9345a18b44ebb5aaddd870"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "IndexNow key was not published in time." >&2
+          exit 1
+
+      - name: Submit canonical URLs
+        run: |
+          curl --fail --show-error --silent \
+            --request POST \
+            --header "Content-Type: application/json; charset=utf-8" \
+            --data '{
+              "host": "anasjdev.github.io",
+              "key": "f5e6e87c3f9345a18b44ebb5aaddd870",
+              "keyLocation": "https://anasjdev.github.io/TEXTBI/f5e6e87c3f9345a18b44ebb5aaddd870.txt",
+              "urlList": [
+                "https://anasjdev.github.io/TEXTBI/",
+                "https://anasjdev.github.io/TEXTBI/youtube-banner-maker/",
+                "https://anasjdev.github.io/TEXTBI/logo-maker/",
+                "https://anasjdev.github.io/TEXTBI/text-behind-image/",
+                "https://anasjdev.github.io/TEXTBI/guides/",
+                "https://anasjdev.github.io/TEXTBI/guides/youtube-banner-size/",
+                "https://anasjdev.github.io/TEXTBI/guides/transparent-logo/",
+                "https://anasjdev.github.io/TEXTBI/guides/text-behind-image/"
+              ]
+            }' \
+            "https://api.indexnow.org/indexnow"

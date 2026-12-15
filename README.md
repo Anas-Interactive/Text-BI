@@ -34,7 +34,7 @@ Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional s
 
 TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, in addition to the editor. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=banner` and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
 
-After publishing SEO changes, submit the sitemap to Google Search Console and Bing Webmaster Tools, request indexing for the canonical home page and landing pages, and verify the pages in URL Inspection or Bing's URL Inspection tool. Search engines decide indexing and ranking independently; no sitemap submission or metadata change guarantees inclusion or a position.
+After publishing SEO changes, submit the sitemap to Google Search Console and Bing Webmaster Tools, request indexing for the canonical home page and landing pages, and verify the pages in URL Inspection or Bing's URL Inspection tool. TextBİ also publishes an IndexNow key and submits canonical URLs when this repository is updated. Search engines decide indexing and ranking independently; no sitemap submission, IndexNow notification, or metadata change guarantees inclusion or a position.
 
 The site includes Google Search Console verification metadata, social preview metadata, structured data, and a sitemap. Its canonical URLs use:
 
