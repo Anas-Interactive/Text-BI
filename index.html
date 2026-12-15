@@ -225,6 +225,7 @@
         .image-container[data-mode="banner"] .uploaded-image {
             z-index: 1;
             mix-blend-mode: normal;
+            opacity: 0.72;
         }
 
         .image-container[data-mode="logo"] .text-behind,
@@ -4077,6 +4078,7 @@
             context.beginPath();
             context.rect(0, 0, width, height);
             context.clip();
+            context.globalAlpha = currentMode === 'behind' ? 1 : 0.72;
             const zoom = Number(imageZoomInput.value);
             const scale = zoom * 1.04;
             const overscan = scale - 1;
@@ -4220,6 +4222,9 @@
                 hiddenCtx.fillStyle = '#FFFFFF';
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (currentMode === 'behind') {
+                hiddenCtx.fillStyle = containerStyle.backgroundColor;
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (background === 'image') {
                 hiddenCtx.fillStyle = containerStyle.backgroundColor;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (background === 'solid') {
