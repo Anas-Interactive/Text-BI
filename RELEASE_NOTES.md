@@ -37,6 +37,7 @@
 - Added the exact TextBİ and Text Bı brand spellings to page titles, descriptions, structured data, and crawlable copy for better brand-query discovery.
 - Added explicit WebSite and organization entity metadata, language/accessibility details, and documented Google/Bing sitemap submission steps.
 - Added sitemap autodiscovery, verified last-modified dates, and main WebPage entities for all four indexable pages.
+- Added a focused design-guide cluster for YouTube banner dimensions, transparent logos, and text-behind-image tips, with concise metadata and internal links.
 - Made the primary headings explicitly include the feature names: free logo maker, YouTube banner maker, and text-behind-image maker.
 
 ## Improved
