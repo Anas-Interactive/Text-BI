@@ -29,6 +29,7 @@
 - Matched export font families, text baseline, opacity, and image blend mode to the live preview, and corrected gradient direction.
 - Updated the export preview and downloaded file to use the same rendered canvas.
 - Matched exported outline width and color to the selected layer's computed text-stroke style.
+- Preserved the current autosaved project until a fresh editor state has been restored successfully.
 
 ## Improved
 

@@ -3475,7 +3475,6 @@
             window.clearTimeout(autosaveTimer);
             const revision = ++autosaveRevision;
             try {
-                await clearAutosaveDraft();
                 await restoreEditorState(createFreshEditorState());
                 fitTextToCanvas();
                 imageUpload.value = '';
@@ -3493,6 +3492,7 @@
             }
 
             try {
+                await clearAutosaveDraft();
                 await persistAutosaveDraft(revision);
                 setEditorStatus('New project started. Undo and redo history have been cleared.');
             } catch (error) {
