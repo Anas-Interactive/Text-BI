@@ -10,7 +10,7 @@ Free YouTube banner maker and logo maker. Design channel art online and export h
 - **Text Behind Image:** Keep the original layered text effect and image-blend controls.
 - **Logo:** Create a 1024 × 1024 px design, including transparent PNG backgrounds.
 - **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
-- **Responsive editing:** Titles automatically fit the preview on mobile and desktop; short names use balanced color groups, and a one-character title clearly disables the unused second group.
+- **Responsive editing:** Keep the preview visible beside the scrollable desktop controls. New and imported titles fit the canvas automatically; manual resizing can extend beyond the canvas without wrapping or distorting the color groups. Short names use balanced color groups.
 - **Custom designs:** Choose sample or local backgrounds; adjust title, typeface, colors, and banner subtitle.
 - **Image framing:** Reposition and zoom/crop image backgrounds; exports match the preview.
 - **Undo and redo:** Reverse recent editor changes with the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Y shortcuts.
