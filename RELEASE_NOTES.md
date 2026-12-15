@@ -39,6 +39,7 @@
 - Added sitemap autodiscovery, verified last-modified dates, and main WebPage entities for all four indexable pages.
 - Added IndexNow verification and canonical URL submission support for faster Bing discovery.
 - Added a focused design-guide cluster for YouTube banner dimensions, transparent logos, and text-behind-image tips, with concise metadata and internal links.
+- Matched the dedicated page titles, H1s, descriptions, and structured data to high-intent generic searches for banner size, transparent logos, and text-behind-image tools.
 - Made the primary headings explicitly include the feature names: free logo maker, YouTube banner maker, and text-behind-image maker.
 
 ## Improved
