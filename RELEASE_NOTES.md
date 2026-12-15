@@ -30,6 +30,7 @@
 - Matched export font families, text baseline, opacity, and image blend mode to the live preview, and corrected gradient direction.
 - Updated the export preview and downloaded file to use the same rendered canvas.
 - Matched exported outline width and color to the selected layer's computed text-stroke style.
+- Scaled text shadow blur and offset with the export canvas so shadow softness matches the live preview at every wallpaper or design resolution.
 - Preserved the current autosaved project until a fresh editor state has been restored successfully.
 - Matched the YouTube banner safe-area guide to the exact 1546 × 423 px central area and clarified which content should stay inside it.
 - Restored Image Blend control behavior in Logo and YouTube Banner while keeping preview and export compositing identical.
