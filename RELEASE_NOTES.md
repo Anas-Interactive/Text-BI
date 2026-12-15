@@ -14,6 +14,7 @@
 - Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
 - Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
+- Replaced the first editor tab with Wallpaper mode, which detects the device's physical screen resolution and exports at that size.
 - Added a branded SVG favicon linked from the editor and all three SEO landing pages.
 - Added horizontal and vertical text-position sliders alongside precise numeric controls, improved pointer dragging with a clear grab/grabbing cursor, and grouped the editor controls into responsive cards.
 - Added a 1024 × 1024 px logo canvas with transparent PNG background support.
