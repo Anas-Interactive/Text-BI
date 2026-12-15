@@ -24,7 +24,7 @@
 
 ## Improved
 
-- Kept the desktop preview visible beside independently scrollable controls, and fit new or imported titles to their canvas while preserving intentional manual overflow without text reflow.
+- Kept the desktop preview pinned beside the full-height controls while scrolling, and fit new or imported titles to their canvas while preserving intentional manual overflow without text reflow.
 - Expanded page descriptions and structured application features to accurately cover all three editor modes, and documented Search Console follow-up and GitHub Pages robots.txt constraints.
 - Updated page metadata and WebApplication structured data to describe the banner-maker and logo-maker features clearly.
 - Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.

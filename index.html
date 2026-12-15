@@ -143,17 +143,15 @@
         .workspace-grid {
             display: grid;
             grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-            grid-template-rows: minmax(0, 1fr);
-            align-items: stretch;
+            align-items: start;
             gap: 24px;
-            height: calc(100vh - 370px);
-            min-height: 320px;
-            max-height: 900px;
         }
 
         .preview-column {
             min-width: 0;
-            min-height: 0;
+            position: sticky;
+            top: 16px;
+            align-self: start;
         }
 
         .canvas-caption {
@@ -212,9 +210,9 @@
             margin-inline: auto;
         }
 
-        @media (min-width: 841px) and (min-height: 700px) {
+        @media (min-width: 841px) and (max-height: 700px) {
             .image-container[data-mode="logo"] {
-                width: min(100%, 620px, calc(100vh - 430px));
+                width: min(100%, calc(100vh - 140px));
             }
         }
 
@@ -350,14 +348,9 @@
             backdrop-filter: blur(10px);
             border-radius: 15px;
             padding: 20px;
-            margin-bottom: 0;
+            margin-bottom: 25px;
             width: 100%;
-            height: 100%;
-            min-height: 0;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            scrollbar-gutter: stable;
         }
 
         .editor-toolbar {
@@ -1128,24 +1121,13 @@
         @media (max-width: 840px) {
             .workspace-grid {
                 grid-template-columns: minmax(0, 1fr);
-                grid-template-rows: auto;
-                height: auto;
-                min-height: 0;
-                max-height: none;
             }
 
             .preview-column {
                 max-width: 680px;
                 width: 100%;
                 margin: 0 auto;
-            }
-
-            .controls {
-                height: auto;
-                max-height: none;
-                margin-bottom: 25px;
-                overflow: visible;
-                scrollbar-gutter: auto;
+                position: static;
             }
         }
 
