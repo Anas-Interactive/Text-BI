@@ -12,12 +12,17 @@ Free YouTube banner maker and logo maker. Design channel art online and export h
 - **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
 - **Responsive editing:** Titles automatically fit the preview on mobile and desktop; short names use balanced color groups, and a one-character title clearly disables the unused second group.
 - **Custom designs:** Choose sample or local backgrounds; adjust title, typeface, colors, and banner subtitle.
+- **Image framing:** Reposition and zoom/crop image backgrounds; exports match the preview.
+- **Undo and redo:** Reverse recent editor changes with the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Y shortcuts.
+- **Project files:** Save a portable JSON project and reopen it later, including uploaded image data.
+- **Design styles:** Choose seven customizable color, background, and font presets.
+- **Mobile editing:** Use the sticky, two-column project toolbar and touch-friendly image controls on narrow screens.
 - **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
 - **PNG export:** Each mode exports at its intended pixel dimensions with the selected font, text opacity, blend mode, and design styling.
 
 ## Use TextBI
 
-Open the published app, choose a design mode, edit the title and style, and select **Export PNG**. For a logo, choose **Transparent PNG** under Canvas Background when you need a transparent canvas. For YouTube art, keep important text inside the safe-area guide.
+Open the published app, choose a design mode, edit the title and style, and select **Export PNG**. Use **Undo** and **Redo** or the keyboard shortcuts to step through changes. Select **Save project** to download a JSON project file; use **Open project** to restore it later. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with the Image framing controls when an image background is active. For a logo, choose **Transparent PNG** under Canvas Background when you need a transparent canvas. For YouTube art, keep important text inside the safe-area guide.
 
 Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional sample photos are loaded from Unsplash.
 

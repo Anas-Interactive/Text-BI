@@ -4,6 +4,8 @@
 
 ## Added
 
+- Added bounded undo/redo history with keyboard shortcuts, image positioning and zoom/crop controls matched in PNG exports, and importable/exportable project JSON files.
+- Added four customizable design presets while preserving the original sample images, plus a sticky mobile project toolbar and larger touch targets.
 - Added focused landing pages for YouTube banners, text logos, and text-behind-image designs, plus a mapped set of candidate search queries.
 - Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
