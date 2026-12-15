@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TextBİ (also written TextBI or Text Bı) creates YouTube banners, custom text logos, and text-behind-image designs in your browser. Export PNGs for free.">
+    <meta name="description" content="TextBİ creates device-size wallpapers, YouTube banners, and custom text logos in your browser. Export PNGs for free.">
     <meta name="google-site-verification" content="xigjG8XC_NCQru3L5mfsyYNw-wSPyeRuJW32YJaR3wE" />
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#111827">
@@ -12,21 +12,21 @@
     <link rel="canonical" href="https://anasjdev.github.io/TEXTBI/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TextBİ">
-    <meta property="og:title" content="TextBİ — Free Online Logo, YouTube Banner &amp; Text-Image Maker">
-    <meta property="og:description" content="TextBİ (also written TextBI or Text Bı) creates YouTube banners, custom text logos, and text-behind-image designs in your browser. Export PNGs for free.">
+    <meta property="og:title" content="TextBİ — Free Wallpaper, Logo, and YouTube Banner Maker">
+    <meta property="og:description" content="TextBİ creates device-size wallpapers, YouTube banners, and custom text logos in your browser. Export PNGs for free.">
     <meta property="og:url" content="https://anasjdev.github.io/TEXTBI/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="TextBİ — Free Online Logo, YouTube Banner &amp; Text-Image Maker">
-    <meta name="twitter:description" content="TextBİ (also written TextBI or Text Bı) creates YouTube banners, custom text logos, and text-behind-image designs in your browser. Export PNGs for free.">
+    <meta name="twitter:title" content="TextBİ — Free Wallpaper, Logo, and YouTube Banner Maker">
+    <meta name="twitter:description" content="TextBİ creates device-size wallpapers, YouTube banners, and custom text logos in your browser. Export PNGs for free.">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <title>TextBİ — Free Online Logo, YouTube Banner &amp; Text-Image Maker</title>
+    <title>TextBİ — Free Wallpaper, Logo, and YouTube Banner Maker</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "TextBİ — Free Online Logo, YouTube Banner and Text-Image Maker",
-      "description": "A free browser-based design tool for YouTube banners, text logos, and text-behind-image artwork.",
+      "name": "TextBİ — Free Wallpaper, Logo, and YouTube Banner Maker",
+      "description": "A free browser-based design tool for device wallpapers, YouTube banners, and text logos.",
       "url": "https://anasjdev.github.io/TEXTBI/",
       "inLanguage": "en",
       "isPartOf": {
@@ -46,7 +46,7 @@
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
-      "description": "A free browser-based design tool for YouTube banners, text logos, and text-behind-image artwork, with PNG export.",
+      "description": "A free browser-based design tool for device wallpapers, YouTube banners, and text logos, with PNG export.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any",
       "publisher": {
@@ -58,7 +58,7 @@
       "featureList": [
         "YouTube banner maker with a 2560 by 1440 pixel canvas",
         "Text logo maker with a 1024 by 1024 pixel canvas and transparent PNG export",
-        "Text-behind-image editor with a 1200 by 720 pixel canvas",
+        "Wallpaper maker using the current device's physical screen resolution",
         "Custom fonts, colors, and image backgrounds",
         "Browser-based editing with local image uploads"
       ],
@@ -223,7 +223,7 @@
         .image-container {
             position: relative;
             width: 100%;
-            aspect-ratio: 5 / 3;
+            aspect-ratio: var(--canvas-aspect, 5 / 3);
             height: auto;
             margin-bottom: 25px;
             border-radius: 18px;
@@ -1544,12 +1544,12 @@
                 <span class="logo-text-yellow">TEXT</span>
                 <span class="logo-text-blue">Bİ</span>
             </div>
-            <h1>TextBİ — Free Online Logo, YouTube Banner, and Text-Image Maker</h1>
+            <h1>TextBİ — Free Wallpaper, Logo, and YouTube Banner Maker</h1>
             <p class="subtitle">Your free all-in-one creator studio—design and export, right in your browser.</p>
         </header>
 
         <nav class="mode-switch" role="tablist" aria-label="Choose a design type">
-            <button class="mode-tab" id="modeBehind" type="button" role="tab" aria-selected="true" aria-controls="screenshotContainer" data-mode="behind">Text in Image</button>
+            <button class="mode-tab" id="modeBehind" type="button" role="tab" aria-selected="true" aria-controls="screenshotContainer" data-mode="behind">Wallpaper</button>
             <button class="mode-tab" id="modeLogo" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="logo">Logo</button>
             <button class="mode-tab" id="modeBanner" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="banner">YouTube Banner</button>
         </nav>
@@ -1570,8 +1570,8 @@
         <div class="workspace-grid" id="workspaceGrid" data-mode="behind">
             <section class="preview-column" aria-label="Live design preview">
                 <p class="canvas-caption">
-                    <span><strong id="previewLabel">Text-behind-image preview</strong></span>
-                    <span id="canvasDimensions">1200 × 720 px</span>
+                    <span><strong id="previewLabel">Wallpaper preview</strong></span>
+                    <span id="canvasDimensions">Detecting device resolution…</span>
                 </p>
         <div class="image-container" id="screenshotContainer" data-mode="behind" data-background="image" role="img" aria-label="Live design preview">
             <div class="text-layer-surface" id="textLayersSurface">
@@ -1921,15 +1921,17 @@
         </div>
 
         <section class="seo-copy" aria-labelledby="aboutTextbi">
-            <h2 id="aboutTextbi">TextBİ — create YouTube channel art and logos online</h2>
-            <p>TextBİ (also written TextBI or Text Bı) is a free YouTube banner maker and logo maker that runs in your browser. Make channel graphics without installing design software: choose a sample or your own image, customize your text, colors, and font, then export a PNG.</p>
+            <h2 id="aboutTextbi">TextBİ — create wallpapers, YouTube channel art, and logos online</h2>
+            <p>TextBİ (also written TextBI or Text Bı) is a free wallpaper, YouTube banner, and logo maker that runs in your browser. Make device wallpapers and channel graphics without installing design software: choose a sample or your own image, customize your text, colors, and font, then export a PNG.</p>
+            <h3>Free wallpaper maker</h3>
+            <p>Wallpaper mode detects your device's screen resolution and creates a matching canvas. On high-density displays, it uses the physical pixel size when available. The preview scales to fit your browser while the downloaded PNG keeps the detected dimensions.</p>
             <h3>Free YouTube banner maker</h3>
             <p>Design YouTube channel art on a 2560 × 1440 pixel canvas. Add a title and optional subtitle, choose an image or color background, and use the safe-area guide to keep important details visible across devices. Preview your banner and export it as a full-size PNG.</p>
             <h3>Free logo maker</h3>
             <p>Create a square logo with custom text, font, and colors, then export a 1024 × 1024 PNG. Choose a transparent background when you need a logo that can sit over other images or video.</p>
-            <h3>How to make a YouTube banner or logo</h3>
+            <h3>How to make a wallpaper, YouTube banner, or logo</h3>
             <ul>
-                <li>Select the YouTube Banner or Logo design tab above.</li>
+                <li>Select Wallpaper, YouTube Banner, or Logo above.</li>
                 <li>Choose a background, enter your title, and adjust the font and colors.</li>
                 <li>Check the live preview, then select Export PNG to create your image.</li>
             </ul>
@@ -1945,8 +1947,8 @@
         </section>
 
         <footer class="footer">
-            <p>TextBI — a free, browser-based logo, banner, and image-text editor.</p>
-            <p>Canvas dimensions: logo 1024 × 1024 · YouTube banner 2560 × 1440 · text-behind-image 1200 × 720.</p>
+            <p>TextBI — a free, browser-based wallpaper, logo, and banner editor.</p>
+            <p>Canvas dimensions: wallpaper uses your device resolution · logo 1024 × 1024 · YouTube banner 2560 × 1440.</p>
         </footer>
     </main>
 
@@ -2125,6 +2127,8 @@
         let blendModes = ["normal", "screen", "overlay", "multiply", "hard-light"];
         let blendLabels = ["Normal", "Screen", "Overlay", "Multiply", "Hard Light"];
         let currentMode = "behind";
+        const maximumWallpaperDimension = 8192;
+        let wallpaperSize = getDeviceWallpaperSize();
         let exportPreviewUrl = null;
         let exportBlob = null;
         const editorHistory = [];
@@ -2169,6 +2173,39 @@
             imagePositionXValue.textContent = `${horizontal}%`;
             imagePositionYValue.textContent = `${vertical}%`;
             imageZoomValue.textContent = `${zoom.toFixed(1)}×`;
+        }
+
+        function getDeviceWallpaperSize() {
+            const screenWidth = Number(window.screen && window.screen.width);
+            const screenHeight = Number(window.screen && window.screen.height);
+            const pixelRatio = Math.max(1, Number(window.devicePixelRatio) || 1);
+            if (!Number.isFinite(screenWidth) || !Number.isFinite(screenHeight) || screenWidth < 1 || screenHeight < 1) {
+                return { width: 1920, height: 1080 };
+            }
+
+            let width = Math.round(screenWidth * pixelRatio);
+            let height = Math.round(screenHeight * pixelRatio);
+            const largestDimension = Math.max(width, height);
+            if (largestDimension > maximumWallpaperDimension) {
+                const scale = maximumWallpaperDimension / largestDimension;
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+            }
+            return { width, height };
+        }
+
+        function updateWallpaperCanvas() {
+            screenshotContainer.style.setProperty('--canvas-aspect', `${wallpaperSize.width} / ${wallpaperSize.height}`);
+            canvasDimensions.textContent = `${wallpaperSize.width.toLocaleString()} × ${wallpaperSize.height.toLocaleString()} px · Device`;
+        }
+
+        function refreshWallpaperSize() {
+            if (currentMode !== 'behind' || isRestoringHistory) {
+                return;
+            }
+            wallpaperSize = getDeviceWallpaperSize();
+            updateWallpaperCanvas();
+            renderTextLayers();
         }
 
         function getSelectedLayer() {
@@ -2530,12 +2567,16 @@
             });
 
             const labels = {
-                behind: { title: 'Text-behind-image preview', dimensions: '1200 × 720 px' },
+                behind: { title: 'Wallpaper preview', dimensions: '' },
                 logo: { title: 'Logo preview', dimensions: '1024 × 1024 px' },
                 banner: { title: 'YouTube banner preview', dimensions: '2560 × 1440 px' }
             };
             previewLabel.textContent = labels[mode].title;
-            canvasDimensions.textContent = labels[mode].dimensions;
+            if (mode === 'behind') {
+                updateWallpaperCanvas();
+            } else {
+                canvasDimensions.textContent = labels[mode].dimensions;
+            }
             safeAreaGuide.hidden = mode !== 'banner' || !showSafeArea;
             updateCanvasBackground();
             updateBlendMode();
@@ -2568,6 +2609,8 @@
                 imagePositionX: imagePositionXInput.value,
                 imagePositionY: imagePositionYInput.value,
                 imageZoom: imageZoomInput.value,
+                wallpaperWidth: wallpaperSize.width,
+                wallpaperHeight: wallpaperSize.height,
                 designPreset: activePreset ? activePreset.dataset.preset : ''
             };
         }
@@ -2666,6 +2709,10 @@
                 imagePositionXInput.value = state.imagePositionX;
                 imagePositionYInput.value = state.imagePositionY;
                 imageZoomInput.value = state.imageZoom;
+                wallpaperSize = {
+                    width: Number(state.wallpaperWidth) || getDeviceWallpaperSize().width,
+                    height: Number(state.wallpaperHeight) || getDeviceWallpaperSize().height
+                };
 
                 setEditorMode(state.mode);
                 syncLayerControls();
@@ -2773,7 +2820,9 @@
             syncLayerControls();
             setSampleImageActive(0);
             const requestedMode = new URLSearchParams(window.location.search).get('mode');
-            const initialMode = ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
+            const initialMode = requestedMode === 'wallpaper'
+                ? 'behind'
+                : ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
             setEditorMode(initialMode);
             fitTextToCanvas();
             generatePresetColors();
@@ -2784,6 +2833,10 @@
                 setEditorStatus('That background could not be loaded. Try another sample or upload an image from your device.', true);
             });
             uploadedImage.addEventListener('load', updateImageFraming);
+            window.addEventListener('resize', refreshWallpaperSize);
+            if (window.screen && window.screen.orientation) {
+                window.screen.orientation.addEventListener('change', refreshWallpaperSize);
+            }
             
             // Close color picker when clicking outside
             customColorPicker.addEventListener('click', (e) => {
@@ -3498,6 +3551,8 @@
                 imagePositionX: imagePositionXInput.defaultValue,
                 imagePositionY: imagePositionYInput.defaultValue,
                 imageZoom: imageZoomInput.defaultValue,
+                wallpaperWidth: wallpaperSize.width,
+                wallpaperHeight: wallpaperSize.height,
                 designPreset: ''
             };
         }
@@ -3670,6 +3725,14 @@
                 }
             });
 
+            const wallpaperWidth = state.wallpaperWidth === undefined ? getDeviceWallpaperSize().width : Number(state.wallpaperWidth);
+            const wallpaperHeight = state.wallpaperHeight === undefined ? getDeviceWallpaperSize().height : Number(state.wallpaperHeight);
+            if (!Number.isInteger(wallpaperWidth) || !Number.isInteger(wallpaperHeight) ||
+                wallpaperWidth < 1 || wallpaperWidth > maximumWallpaperDimension ||
+                wallpaperHeight < 1 || wallpaperHeight > maximumWallpaperDimension) {
+                throw new Error('The project contains an invalid wallpaper resolution.');
+            }
+
             const sampleIndex = image.sampleIndex;
             let imageSource;
             if (Number.isInteger(sampleIndex) && sampleIndex >= 0 && sampleIndex < sampleImages.length) {
@@ -3695,7 +3758,9 @@
                         ? state.selectedLayerId
                         : validatedLayers.find((layer) => layer.type === 'title').id,
                     snapToGrid: state.snapToGrid !== false,
-                    showSafeArea: state.showSafeArea !== false
+                    showSafeArea: state.showSafeArea !== false,
+                    wallpaperWidth,
+                    wallpaperHeight
                 })
             };
         }
@@ -4301,12 +4366,11 @@
         }
 
         async function generateManualExport() {
-            const sizes = {
-                behind: [1200, 720],
-                logo: [1024, 1024],
-                banner: [2560, 1440]
-            };
-            const [width, height] = sizes[currentMode];
+            const [width, height] = currentMode === 'behind'
+                ? [wallpaperSize.width, wallpaperSize.height]
+                : currentMode === 'logo'
+                    ? [1024, 1024]
+                    : [2560, 1440];
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
             if (background === 'image') {
                 await waitForUploadedImage();
@@ -4371,7 +4435,7 @@
             const downloadUrl = URL.createObjectURL(exportBlob);
             const link = document.createElement('a');
             const safeTitle = getTitleLayer().text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
-            const modeName = currentMode === 'behind' ? 'text-design' : currentMode === 'banner' ? 'youtube-banner' : 'logo';
+            const modeName = currentMode === 'behind' ? 'wallpaper' : currentMode === 'banner' ? 'youtube-banner' : 'logo';
             link.href = downloadUrl;
             link.download = `textbi-${modeName}-${safeTitle}.${exportFormatInput.value === 'image/png' ? 'png' : 'jpg'}`;
             document.body.appendChild(link);

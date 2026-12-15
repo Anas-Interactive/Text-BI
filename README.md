@@ -1,13 +1,13 @@
 # TextBI
 
-TextBI is a free, browser-based design studio for creating custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
+TextBI is a free, browser-based design studio for creating device wallpapers, custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
 
 **Suggested GitHub repository description:**
-Free YouTube banner maker and logo maker. Design channel art online and export high-resolution PNGs.
+Free wallpaper, YouTube banner, and logo maker. Design device artwork online and export high-resolution PNGs.
 
 ## Features
 
-- **Text Behind Image:** Keep the original layered text effect and image-blend controls.
+- **Wallpaper:** Use the current device's physical screen resolution automatically, with a safe 8192 px limit for unusually large displays.
 - **Logo:** Create a 1024 × 1024 px design, including transparent PNG backgrounds.
 - **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
 - **Responsive editing:** Keep the desktop preview pinned beside the controls while scrolling through settings. New and imported titles fit the canvas automatically; manual resizing can extend beyond the canvas without wrapping or distorting the color groups. Short names use balanced color groups.
@@ -26,7 +26,7 @@ Free YouTube banner maker and logo maker. Design channel art online and export h
 
 ## Use TextBI
 
-Open the published app, choose a design mode, edit the title and style, and select **Export Image**. The export preview is scaled to fit; the listed pixel dimensions are retained in the downloaded image. Use the icon-only **Undo** and **Redo** buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y to step through changes. Add, duplicate, reorder, drag, or use the position sliders for text layers; the editor arranges related controls in responsive cards beside the sticky preview on wide screens. The editor autosaves a local draft and attempts to recover it when reopened. Select **Save** to download a portable JSON project file; use **Open** to restore it on another visit or device. Select **New** to clear the current design and its undo/redo history; save first if you want to keep a copy. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with Image framing controls when an image background is active; a small base crop keeps both axes usable and zoom adds more room for precise framing. For a logo, choose **Transparent PNG** under Canvas Background when you need transparency. For YouTube art, keep important text inside the optional safe-area guide.
+Open the published app, choose a design mode, edit the title and style, and select **Export Image**. The export preview is scaled to fit; the listed pixel dimensions are retained in the downloaded image. Wallpaper mode detects the device's physical screen resolution and updates for orientation or display changes. Use the icon-only **Undo** and **Redo** buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y to step through changes. Add, duplicate, reorder, drag, or use the position sliders for text layers; the editor arranges related controls in responsive cards beside the sticky preview on wide screens. The editor autosaves a local draft and attempts to recover it when reopened. Select **Save** to download a portable JSON project file; use **Open** to restore it on another visit or device. Select **New** to clear the current design and its undo/redo history; save first if you want to keep a copy. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with Image framing controls when an image background is active; a small base crop keeps both axes usable and zoom adds more room for precise framing. For a logo, choose **Transparent PNG** under Canvas Background when you need transparency. For YouTube art, keep important text inside the optional safe-area guide.
 
 Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional sample photos are loaded from Unsplash.
 
