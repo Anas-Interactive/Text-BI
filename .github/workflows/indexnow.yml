@@ -16,7 +16,7 @@ jobs:
         run: |
           for attempt in $(seq 1 36); do
             if curl --fail --silent --show-error \
-              "https://anas-interactive.github.io/Text-BI/f5e6e87c3f9345a18b44ebb5aaddd870.txt" \
+              "https://anasjdev.github.io/TEXTBI/f5e6e87c3f9345a18b44ebb5aaddd870.txt" \
               | grep -Fxq "f5e6e87c3f9345a18b44ebb5aaddd870"; then
               exit 0
             fi
@@ -31,18 +31,18 @@ jobs:
             --request POST \
             --header "Content-Type: application/json; charset=utf-8" \
             --data '{
-              "host": "anas-interactive.github.io",
+              "host": "anasjdev.github.io",
               "key": "f5e6e87c3f9345a18b44ebb5aaddd870",
-              "keyLocation": "https://anas-interactive.github.io/Text-BI/f5e6e87c3f9345a18b44ebb5aaddd870.txt",
+              "keyLocation": "https://anasjdev.github.io/TEXTBI/f5e6e87c3f9345a18b44ebb5aaddd870.txt",
               "urlList": [
-                "https://anas-interactive.github.io/Text-BI/",
-                "https://anas-interactive.github.io/Text-BI/youtube-banner-maker/",
-                "https://anas-interactive.github.io/Text-BI/logo-maker/",
-                "https://anas-interactive.github.io/Text-BI/text-behind-image/",
-                "https://anas-interactive.github.io/Text-BI/guides/",
-                "https://anas-interactive.github.io/Text-BI/guides/youtube-banner-size/",
-                "https://anas-interactive.github.io/Text-BI/guides/transparent-logo/",
-                "https://anas-interactive.github.io/Text-BI/guides/text-behind-image/"
+                "https://anasjdev.github.io/TEXTBI/",
+                "https://anasjdev.github.io/TEXTBI/youtube-banner-maker/",
+                "https://anasjdev.github.io/TEXTBI/logo-maker/",
+                "https://anasjdev.github.io/TEXTBI/text-behind-image/",
+                "https://anasjdev.github.io/TEXTBI/guides/",
+                "https://anasjdev.github.io/TEXTBI/guides/youtube-banner-size/",
+                "https://anasjdev.github.io/TEXTBI/guides/transparent-logo/",
+                "https://anasjdev.github.io/TEXTBI/guides/text-behind-image/"
               ]
             }' \
             "https://api.indexnow.org/indexnow"

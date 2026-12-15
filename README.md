@@ -38,7 +38,7 @@ After publishing SEO changes, submit the sitemap to Google Search Console and Bi
 
 The site includes Google Search Console verification metadata, social preview metadata, structured data, and a sitemap. Its canonical URLs use:
 
-`https://anas-interactive.github.io/Text-BI/`
+`https://anasjdev.github.io/TEXTBI/`
 
 The editor and landing pages also link to a branded SVG favicon. After publishing content changes, verify ownership in Google Search Console, submit `sitemap.xml`, and use URL Inspection to request a recrawl of changed pages. Google chooses when or whether to display a favicon in search results. GitHub Pages project sites share the host-root `robots.txt` at `https://anasjdev.github.io/robots.txt`; this project repository cannot publish its own host-root robots file. Manage that file from the account's root Pages site if crawl directives are needed. Search engines decide crawling, indexing, and ranking independently; metadata and keyword targeting cannot guarantee inclusion or a position. No live rank tracker, search-volume data, or analytics integration is included.
 
