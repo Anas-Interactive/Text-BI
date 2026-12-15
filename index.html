@@ -191,10 +191,13 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: var(--image-position-x, 50%) var(--image-position-y, 50%);
             display: block;
             position: relative;
             z-index: 2;
             mix-blend-mode: multiply;
+            transform: scale(var(--image-zoom, 1));
+            transform-origin: center;
         }
 
         .image-container[data-mode="logo"] {
@@ -335,6 +338,42 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        .editor-toolbar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto 12px;
+        }
+
+        .editor-toolbar .btn {
+            width: auto;
+            min-width: 0;
+            min-height: 44px;
+            padding: 10px 8px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+
+        .editor-toolbar .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .editor-toolbar .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .editor-toolbar .btn-secondary:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .project-file-input {
+            display: none;
+        }
+
         .controls h2 {
             color: #FDE68A;
         }
@@ -385,6 +424,33 @@
             margin-bottom: 20px;
         }
         
+        .image-framing-controls[hidden] {
+            display: none;
+        }
+
+        .image-position-row {
+            margin-bottom: 16px;
+        }
+
+        .image-position-row:last-of-type {
+            margin-bottom: 12px;
+        }
+
+        .framing-reset {
+            min-height: 44px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .framing-reset:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
         .control-group:last-child {
             margin-bottom: 0;
         }
@@ -1058,6 +1124,25 @@
                 max-width: 100%;
             }
 
+            .editor-toolbar {
+                position: sticky;
+                top: 8px;
+                z-index: 30;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 14px;
+                background: rgba(17, 24, 39, 0.96);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+                backdrop-filter: blur(12px);
+            }
+
+            .editor-toolbar .btn {
+                min-height: 46px;
+                padding: 9px 6px;
+                font-size: 0.88rem;
+            }
+
             .logo {
                 font-size: 2.2rem;
             }
@@ -1178,6 +1263,13 @@
             <button class="mode-tab" id="modeLogo" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="logo">Logo</button>
             <button class="mode-tab" id="modeBanner" type="button" role="tab" aria-selected="false" aria-controls="screenshotContainer" data-mode="banner">YouTube Banner</button>
         </nav>
+        <div class="editor-toolbar" role="group" aria-label="Project actions">
+            <button class="btn btn-secondary" id="undoBtn" type="button" aria-label="Undo" disabled><i class="fas fa-undo" aria-hidden="true"></i> Undo</button>
+            <button class="btn btn-secondary" id="redoBtn" type="button" aria-label="Redo" disabled><i class="fas fa-redo" aria-hidden="true"></i> Redo</button>
+            <button class="btn btn-secondary" id="saveProjectBtn" type="button"><i class="fas fa-save" aria-hidden="true"></i> Save project</button>
+            <button class="btn btn-secondary" id="openProjectBtn" type="button"><i class="fas fa-folder-open" aria-hidden="true"></i> Open project</button>
+        </div>
+        <input class="project-file-input" id="projectFileInput" type="file" accept=".json,application/json">
         <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
 
         <div class="workspace-grid" id="workspaceGrid" data-mode="behind">
@@ -1216,6 +1308,24 @@
                 </div>
             </div>
 
+            <div class="control-group image-framing-controls" id="imageFramingControls">
+                <h2><i class="fas fa-crop-alt" aria-hidden="true"></i> Image framing</h2>
+                <div class="image-position-row">
+                    <div class="slider-label"><label for="imagePositionX">Horizontal position</label><span id="imagePositionXValue">50%</span></div>
+                    <input class="slider" id="imagePositionX" type="range" min="0" max="100" value="50" aria-label="Horizontal image position">
+                </div>
+                <div class="image-position-row">
+                    <div class="slider-label"><label for="imagePositionY">Vertical position</label><span id="imagePositionYValue">50%</span></div>
+                    <input class="slider" id="imagePositionY" type="range" min="0" max="100" value="50" aria-label="Vertical image position">
+                </div>
+                <div class="image-position-row">
+                    <div class="slider-label"><label for="imageZoom">Zoom and crop</label><span id="imageZoomValue">1.0×</span></div>
+                    <input class="slider" id="imageZoom" type="range" min="1" max="3" step="0.1" value="1" aria-label="Image zoom and crop">
+                </div>
+                <button class="framing-reset" id="resetImageFraming" type="button">Reset framing</button>
+                <p class="helper-text">Frame the selected photo in the preview. PNG export uses the same crop.</p>
+            </div>
+
             <div class="control-group creative-controls logo-controls banner-controls">
                 <h2><i class="fas fa-fill-drip"></i> Canvas Background</h2>
                 <label class="field-label" for="backgroundMode">Background style</label>
@@ -1236,6 +1346,10 @@
                     <button class="preset-btn design-preset" type="button" data-preset="sunset">Sunset Glow</button>
                     <button class="preset-btn design-preset" type="button" data-preset="ocean">Ocean Creator</button>
                     <button class="preset-btn design-preset" type="button" data-preset="mono">Studio Mono</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="neon">Neon Pulse</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="rose">Rose Quartz</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="forest">Forest Light</button>
+                    <button class="preset-btn design-preset" type="button" data-preset="midnight">Midnight Gold</button>
                 </div>
             </div>
 
@@ -1517,6 +1631,19 @@
         const taglineInput = document.getElementById('taglineInput');
         const designSubtitle = document.getElementById('designSubtitle');
         const fontFamilyInput = document.getElementById('fontFamily');
+        const undoBtn = document.getElementById('undoBtn');
+        const redoBtn = document.getElementById('redoBtn');
+        const saveProjectBtn = document.getElementById('saveProjectBtn');
+        const openProjectBtn = document.getElementById('openProjectBtn');
+        const projectFileInput = document.getElementById('projectFileInput');
+        const imageFramingControls = document.getElementById('imageFramingControls');
+        const imagePositionXInput = document.getElementById('imagePositionX');
+        const imagePositionYInput = document.getElementById('imagePositionY');
+        const imageZoomInput = document.getElementById('imageZoom');
+        const imagePositionXValue = document.getElementById('imagePositionXValue');
+        const imagePositionYValue = document.getElementById('imagePositionYValue');
+        const imageZoomValue = document.getElementById('imageZoomValue');
+        const resetImageFramingBtn = document.getElementById('resetImageFraming');
         
         // Hidden canvas for manual export
         const hiddenCanvas = document.getElementById('hiddenCanvas');
@@ -1532,9 +1659,14 @@
         let blendModes = ["normal", "screen", "overlay", "multiply", "hard-light"];
         let blendLabels = ["Normal", "Screen", "Overlay", "Multiply", "Hard Light"];
         let currentMode = "behind";
-        let activeImageObjectUrl = null;
         let exportPreviewUrl = null;
         let exportBlob = null;
+        const editorHistory = [];
+        const editorFuture = [];
+        const historyImageObjectUrls = new Set();
+        let historyCaptureTimer = null;
+        let isRestoringHistory = false;
+        const maximumHistoryEntries = 60;
         
         // Color picker state
         let currentColorPart = 1; // 1 for first part, 2 for second part
@@ -1547,6 +1679,18 @@
             editorStatus.classList.toggle('error', Boolean(isError));
         }
 
+        function updateImageFraming() {
+            const horizontal = Number(imagePositionXInput.value);
+            const vertical = Number(imagePositionYInput.value);
+            const zoom = Number(imageZoomInput.value);
+            screenshotContainer.style.setProperty('--image-position-x', `${horizontal}%`);
+            screenshotContainer.style.setProperty('--image-position-y', `${vertical}%`);
+            screenshotContainer.style.setProperty('--image-zoom', zoom);
+            imagePositionXValue.textContent = `${horizontal}%`;
+            imagePositionYValue.textContent = `${vertical}%`;
+            imageZoomValue.textContent = `${zoom.toFixed(1)}×`;
+        }
+
         function updateCanvasBackground() {
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
             screenshotContainer.dataset.background = background;
@@ -1557,6 +1701,7 @@
                 backgroundModeInput.value = 'gradient';
                 screenshotContainer.dataset.background = 'gradient';
             }
+            imageFramingControls.hidden = screenshotContainer.dataset.background !== 'image';
         }
 
         function setEditorMode(mode) {
@@ -1578,6 +1723,164 @@
             updateCanvasBackground();
             autoAdjustTextSize();
             setEditorStatus('');
+        }
+
+        function captureEditorState() {
+            const activePreset = document.querySelector('.design-preset.active');
+            return {
+                mode: currentMode,
+                imageSource: uploadedImage.getAttribute('src'),
+                sampleIndex: Array.from(sampleImages).findIndex((image) => image.classList.contains('active')),
+                text: currentText,
+                color1: color1,
+                color2: color2,
+                textSize: textSizeSlider.value,
+                textOpacity: textOpacitySlider.value,
+                blendMode: blendModeSlider.value,
+                fontFamily: fontFamilyInput.value,
+                backgroundMode: backgroundModeInput.value,
+                backgroundColor: backgroundColorInput.value,
+                tagline: taglineInput.value,
+                imagePositionX: imagePositionXInput.value,
+                imagePositionY: imagePositionYInput.value,
+                imageZoom: imageZoomInput.value,
+                designPreset: activePreset ? activePreset.dataset.preset : ''
+            };
+        }
+
+        function updateHistoryButtons() {
+            undoBtn.disabled = isRestoringHistory || editorHistory.length <= 1;
+            redoBtn.disabled = isRestoringHistory || editorFuture.length === 0;
+        }
+
+        function pruneHistoryImageObjectUrls() {
+            const retainedSources = new Set([uploadedImage.getAttribute('src')]);
+            editorHistory.concat(editorFuture).forEach((state) => retainedSources.add(state.imageSource));
+            historyImageObjectUrls.forEach((source) => {
+                if (!retainedSources.has(source)) {
+                    URL.revokeObjectURL(source);
+                    historyImageObjectUrls.delete(source);
+                }
+            });
+        }
+
+        function recordHistoryState() {
+            if (isRestoringHistory) {
+                return;
+            }
+            const state = captureEditorState();
+            const previousState = editorHistory[editorHistory.length - 1];
+            if (previousState && JSON.stringify(previousState) === JSON.stringify(state)) {
+                return;
+            }
+            editorHistory.push(state);
+            if (editorHistory.length > maximumHistoryEntries) {
+                editorHistory.shift();
+            }
+            editorFuture.length = 0;
+            updateHistoryButtons();
+            pruneHistoryImageObjectUrls();
+        }
+
+        function scheduleHistoryCapture(event) {
+            if (isRestoringHistory) {
+                return;
+            }
+            if (event && event.type === 'click' && event.target.closest('#undoBtn, #redoBtn')) {
+                return;
+            }
+            window.clearTimeout(historyCaptureTimer);
+            historyCaptureTimer = window.setTimeout(recordHistoryState, 180);
+        }
+
+        function initializeHistory() {
+            editorHistory.push(captureEditorState());
+            updateHistoryButtons();
+        }
+
+        async function restoreEditorState(state) {
+            isRestoringHistory = true;
+            updateHistoryButtons();
+            try {
+                if (uploadedImage.getAttribute('src') !== state.imageSource) {
+                    await setImageSource(state.imageSource);
+                }
+                currentText = state.text;
+                textInput.value = state.text;
+                color1 = state.color1;
+                color2 = state.color2;
+                textSizeSlider.value = state.textSize;
+                textOpacitySlider.value = state.textOpacity;
+                blendModeSlider.value = state.blendMode;
+                fontFamilyInput.value = state.fontFamily;
+                backgroundModeInput.value = state.backgroundMode;
+                backgroundColorInput.value = state.backgroundColor;
+                taglineInput.value = state.tagline;
+                imagePositionXInput.value = state.imagePositionX;
+                imagePositionYInput.value = state.imagePositionY;
+                imageZoomInput.value = state.imageZoom;
+
+                setEditorMode(state.mode);
+                updateDesignFontFamily();
+                updateTextBehind();
+                updateTextOpacity();
+                updateBlendMode();
+                updateCanvasBackground();
+                updateImageFraming();
+                designSubtitle.textContent = taglineInput.value.trim();
+                designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
+                presetBtns.forEach((button) => button.classList.toggle('active', button.dataset.text === currentText));
+                designPresetBtns.forEach((button) => button.classList.toggle('active', button.dataset.preset === state.designPreset));
+                setSampleImageActive(state.sampleIndex);
+            } finally {
+                isRestoringHistory = false;
+                updateHistoryButtons();
+            }
+        }
+
+        async function undoEditorChange() {
+            if (isRestoringHistory) {
+                return;
+            }
+            window.clearTimeout(historyCaptureTimer);
+            recordHistoryState();
+            if (editorHistory.length <= 1) {
+                return;
+            }
+            const currentState = editorHistory[editorHistory.length - 1];
+            const previousState = editorHistory[editorHistory.length - 2];
+            try {
+                await restoreEditorState(previousState);
+                editorHistory.pop();
+                editorFuture.push(currentState);
+                updateHistoryButtons();
+                pruneHistoryImageObjectUrls();
+                setEditorStatus('Undid the last change.');
+            } catch (error) {
+                setEditorStatus(`Could not restore the previous image: ${error.message}`, true);
+            }
+        }
+
+        async function redoEditorChange() {
+            if (isRestoringHistory) {
+                return;
+            }
+            window.clearTimeout(historyCaptureTimer);
+            recordHistoryState();
+            if (!editorFuture.length) {
+                return;
+            }
+            const nextState = editorFuture[editorFuture.length - 1];
+            try {
+                await restoreEditorState(nextState);
+                editorFuture.pop();
+                editorHistory.push(nextState);
+                updateHistoryButtons();
+                pruneHistoryImageObjectUrls();
+                setEditorStatus('Redid the change.');
+            } catch (error) {
+                setEditorStatus(`Could not restore the image: ${error.message}`, true);
+            }
         }
 
         function getSplitTitleParts() {
@@ -1658,13 +1961,18 @@
                     const nextIndex = (Array.from(modeTabs).indexOf(tab) + direction + modeTabs.length) % modeTabs.length;
                     modeTabs[nextIndex].focus();
                     setEditorMode(modeTabs[nextIndex].dataset.mode);
+                    recordHistoryState();
                 });
             });
 
             const designPresets = {
                 sunset: { first: '#FF7A59', second: '#FBBF24', background: '#29132E', mode: 'gradient', font: 'Impact, Haettenschweiler, sans-serif' },
                 ocean: { first: '#67E8F9', second: '#A5B4FC', background: '#172554', mode: 'gradient', font: 'Arial, sans-serif' },
-                mono: { first: '#FFFFFF', second: '#CBD5E1', background: '#111827', mode: 'solid', font: 'Georgia, serif' }
+                mono: { first: '#FFFFFF', second: '#CBD5E1', background: '#111827', mode: 'solid', font: 'Georgia, serif' },
+                neon: { first: '#F0ABFC', second: '#67E8F9', background: '#17112E', mode: 'gradient', font: 'Impact, Haettenschweiler, sans-serif' },
+                rose: { first: '#F9A8D4', second: '#FDE68A', background: '#3B1832', mode: 'gradient', font: 'Georgia, serif' },
+                forest: { first: '#BBF7D0', second: '#FDE68A', background: '#12352D', mode: 'gradient', font: "'Trebuchet MS', sans-serif" },
+                midnight: { first: '#FDE68A', second: '#FFFFFF', background: '#111827', mode: 'solid', font: 'Arial, sans-serif' }
             };
             designPresetBtns.forEach((button) => {
                 button.addEventListener('click', () => {
@@ -1682,6 +1990,28 @@
             });
 
             document.addEventListener('keydown', (event) => {
+                const target = event.target;
+                const isTextEntry = target instanceof HTMLElement && (
+                    target.matches('input:not([type="range"]):not([type="color"]), textarea, select') ||
+                    target.isContentEditable
+                );
+                if ((event.ctrlKey || event.metaKey) && !isTextEntry) {
+                    const key = event.key.toLowerCase();
+                    if (key === 'z') {
+                        event.preventDefault();
+                        if (event.shiftKey) {
+                            redoEditorChange();
+                        } else {
+                            undoEditorChange();
+                        }
+                        return;
+                    }
+                    if (key === 'y') {
+                        event.preventDefault();
+                        redoEditorChange();
+                        return;
+                    }
+                }
                 if (event.key === 'Escape') {
                     if (exportOverlay.classList.contains('active')) {
                         closeExportModal();
@@ -1695,6 +2025,15 @@
 
             backgroundModeInput.addEventListener('change', updateCanvasBackground);
             backgroundColorInput.addEventListener('input', updateCanvasBackground);
+            imagePositionXInput.addEventListener('input', updateImageFraming);
+            imagePositionYInput.addEventListener('input', updateImageFraming);
+            imageZoomInput.addEventListener('input', updateImageFraming);
+            resetImageFramingBtn.addEventListener('click', () => {
+                imagePositionXInput.value = '50';
+                imagePositionYInput.value = '50';
+                imageZoomInput.value = '1';
+                updateImageFraming();
+            });
             taglineInput.addEventListener('input', () => {
                 designSubtitle.textContent = taglineInput.value.trim();
                 designSubtitle.hidden = currentMode !== 'banner' || !taglineInput.value.trim();
@@ -1866,13 +2205,12 @@
 
         async function setImageSource(source) {
             await loadImageCandidate(source);
-            const previousObjectUrl = activeImageObjectUrl;
             uploadedImage.crossOrigin = 'anonymous';
             uploadedImage.src = source;
-            activeImageObjectUrl = source.startsWith('blob:') ? source : null;
-            if (previousObjectUrl && previousObjectUrl !== source) {
-                URL.revokeObjectURL(previousObjectUrl);
+            if (source.startsWith('blob:')) {
+                historyImageObjectUrls.add(source);
             }
+            updateImageFraming();
             setEditorStatus('Background image ready.');
         }
 
@@ -1901,8 +2239,11 @@
             try {
                 await setImageSource(objectUrl);
                 sampleImages.forEach(img => img.classList.remove('active'));
+                sampleImages.forEach(img => img.setAttribute('aria-pressed', 'false'));
+                recordHistoryState();
             } catch (error) {
                 URL.revokeObjectURL(objectUrl);
+                historyImageObjectUrls.delete(objectUrl);
                 setEditorStatus(error.message, true);
             } finally {
                 imageUpload.value = '';
@@ -1918,6 +2259,7 @@
                 try {
                     await setImageSource(img.dataset.src);
                     setSampleImageActive(index);
+                    recordHistoryState();
                 } catch (error) {
                     setEditorStatus('This sample image cannot be exported from its current source. Choose another sample or upload your own image.', true);
                 }
@@ -1940,22 +2282,187 @@
                 img.setAttribute('aria-pressed', String(i === index));
             });
         }
+
+        undoBtn.addEventListener('click', undoEditorChange);
+        redoBtn.addEventListener('click', redoEditorChange);
+
+        function updateTextOpacity() {
+            const opacity = textOpacitySlider.value;
+            opacityValue.textContent = `${opacity}%`;
+            textBehind.style.opacity = `${opacity / 100}`;
+        }
+
+        function updateBlendMode() {
+            const blendIndex = parseInt(blendModeSlider.value, 10) - 1;
+            blendValue.textContent = blendLabels[blendIndex];
+            uploadedImage.style.mixBlendMode = blendModes[blendIndex];
+        }
+
+        function readBlobAsDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('The image could not be added to the project file.'));
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function saveProjectFile() {
+            const state = captureEditorState();
+            const projectState = Object.assign({}, state);
+            delete projectState.imageSource;
+
+            let image;
+            if (state.sampleIndex >= 0) {
+                image = { sampleIndex: state.sampleIndex };
+            } else {
+                const response = await fetch(state.imageSource);
+                if (!response.ok) {
+                    throw new Error('The selected image could not be read for saving.');
+                }
+                const blob = await response.blob();
+                if (blob.size > 20 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(blob.type)) {
+                    throw new Error('Project images must be PNG, JPEG, WebP, or GIF files no larger than 20 MB.');
+                }
+                image = { dataUrl: await readBlobAsDataUrl(blob) };
+            }
+
+            const project = {
+                format: 'textbi-project',
+                version: 1,
+                state: projectState,
+                image: image
+            };
+            const projectBlob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
+            const downloadUrl = URL.createObjectURL(projectBlob);
+            const link = document.createElement('a');
+            const safeTitle = state.text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
+            link.href = downloadUrl;
+            link.download = `textbi-project-${safeTitle}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+            setEditorStatus('Project saved as a JSON file on your device.');
+        }
+
+        function validateProjectFile(project) {
+            if (!project || typeof project !== 'object' || project.format !== 'textbi-project' || project.version !== 1) {
+                throw new Error('This is not a supported TextBI project file.');
+            }
+            const state = project.state;
+            const image = project.image;
+            if (!state || typeof state !== 'object' || !image || typeof image !== 'object') {
+                throw new Error('The project file is missing its design or image data.');
+            }
+            if (!['behind', 'logo', 'banner'].includes(state.mode)) {
+                throw new Error('The project contains an unsupported design mode.');
+            }
+            if (typeof state.text !== 'string' || !state.text.trim() || state.text.length > 20) {
+                throw new Error('The project title must contain 1 to 20 characters.');
+            }
+            if (typeof state.tagline !== 'string' || state.tagline.length > 60) {
+                throw new Error('The project subtitle is invalid.');
+            }
+            if ([state.color1, state.color2, state.backgroundColor].some((value) => typeof value !== 'string')) {
+                throw new Error('The project contains an invalid color.');
+            }
+            const firstColor = validateHexColor(state.color1);
+            const secondColor = validateHexColor(state.color2);
+            const backgroundColor = validateHexColor(state.backgroundColor);
+            if (!firstColor || !secondColor || !backgroundColor) {
+                throw new Error('The project contains an invalid color.');
+            }
+            if (!['image', 'gradient', 'solid', 'transparent'].includes(state.backgroundMode)) {
+                throw new Error('The project contains an unsupported background style.');
+            }
+            if (!Array.from(fontFamilyInput.options).some((option) => option.value === state.fontFamily)) {
+                throw new Error('The project contains an unsupported font.');
+            }
+
+            const numericFields = [
+                { key: 'textSize', input: textSizeSlider },
+                { key: 'textOpacity', input: textOpacitySlider },
+                { key: 'blendMode', input: blendModeSlider },
+                { key: 'imagePositionX', input: imagePositionXInput },
+                { key: 'imagePositionY', input: imagePositionYInput },
+                { key: 'imageZoom', input: imageZoomInput }
+            ];
+            numericFields.forEach(({ key, input }) => {
+                const value = Number(state[key]);
+                if (!Number.isFinite(value) || value < Number(input.min) || value > Number(input.max)) {
+                    throw new Error(`The project contains an invalid ${key} setting.`);
+                }
+            });
+
+            const sampleIndex = image.sampleIndex;
+            let imageSource;
+            if (Number.isInteger(sampleIndex) && sampleIndex >= 0 && sampleIndex < sampleImages.length) {
+                imageSource = sampleImages[sampleIndex].dataset.src;
+            } else if (typeof image.dataUrl === 'string' &&
+                /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(image.dataUrl) &&
+                image.dataUrl.length <= 28 * 1024 * 1024) {
+                imageSource = image.dataUrl;
+            } else {
+                throw new Error('The project image is invalid or too large.');
+            }
+
+            return {
+                state: Object.assign({}, state, {
+                    text: state.text.toUpperCase(),
+                    color1: firstColor,
+                    color2: secondColor,
+                    backgroundColor: backgroundColor,
+                    sampleIndex: Number.isInteger(sampleIndex) ? sampleIndex : -1,
+                    imageSource: imageSource
+                })
+            };
+        }
+
+        saveProjectBtn.addEventListener('click', async () => {
+            saveProjectBtn.disabled = true;
+            try {
+                await saveProjectFile();
+            } catch (error) {
+                setEditorStatus(error.message || 'The project could not be saved.', true);
+            } finally {
+                saveProjectBtn.disabled = false;
+            }
+        });
+
+        openProjectBtn.addEventListener('click', () => projectFileInput.click());
+        projectFileInput.addEventListener('change', async () => {
+            const file = projectFileInput.files[0];
+            if (!file) {
+                return;
+            }
+            try {
+                if (file.size > 30 * 1024 * 1024) {
+                    throw new Error('Project files must be no larger than 30 MB.');
+                }
+                const project = JSON.parse(await file.text());
+                const validatedProject = validateProjectFile(project);
+                await restoreEditorState(validatedProject.state);
+                recordHistoryState();
+                setEditorStatus('Project opened. Your design is ready to edit.');
+            } catch (error) {
+                setEditorStatus(error.message || 'The project file could not be opened.', true);
+            } finally {
+                projectFileInput.value = '';
+            }
+        });
         
         // Handle text size change
         textSizeSlider.addEventListener('input', autoAdjustTextSize);
         
         // Handle text opacity change
         textOpacitySlider.addEventListener('input', () => {
-            const opacity = textOpacitySlider.value;
-            opacityValue.textContent = `${opacity}%`;
-            textBehind.style.opacity = `${opacity/100}`;
+            updateTextOpacity();
         });
         
         // Handle blend mode change
         blendModeSlider.addEventListener('input', () => {
-            const blendIndex = parseInt(blendModeSlider.value) - 1;
-            blendValue.textContent = blendLabels[blendIndex];
-            uploadedImage.style.mixBlendMode = blendModes[blendIndex];
+            updateBlendMode();
         });
         
         // Handle text input
@@ -2310,7 +2817,28 @@
             const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
             const drawWidth = image.naturalWidth * scale;
             const drawHeight = image.naturalHeight * scale;
-            context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+            const horizontalPosition = Number(imagePositionXInput.value) / 100;
+            const verticalPosition = Number(imagePositionYInput.value) / 100;
+            context.drawImage(
+                image,
+                (width - drawWidth) * horizontalPosition,
+                (height - drawHeight) * verticalPosition,
+                drawWidth,
+                drawHeight
+            );
+        }
+
+        function drawFramedImage(context, image, width, height) {
+            context.save();
+            context.beginPath();
+            context.rect(0, 0, width, height);
+            context.clip();
+            const zoom = Number(imageZoomInput.value);
+            context.translate(width / 2, height / 2);
+            context.scale(zoom, zoom);
+            context.translate(-width / 2, -height / 2);
+            drawImageCover(context, image, width, height);
+            context.restore();
         }
 
         function applyTextShadow(context, shadow) {
@@ -2461,10 +2989,10 @@
             if (currentMode === 'behind') {
                 drawTitleGroup(hiddenCtx, containerRect, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = blendModes[parseInt(blendModeSlider.value, 10) - 1];
-                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+                drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = 'source-over';
             } else if (background === 'image') {
-                drawImageCover(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+                drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
             }
 
             if (currentMode !== 'behind') {
@@ -2557,7 +3085,14 @@
         });
         
         // Initialize the app
+        document.addEventListener('input', scheduleHistoryCapture);
+        document.addEventListener('change', scheduleHistoryCapture);
+        document.addEventListener('click', scheduleHistoryCapture);
         init();
+        updateTextOpacity();
+        updateBlendMode();
+        updateImageFraming();
+        initializeHistory();
         
         // Auto-adjust text on load
         autoAdjustTextSize();
