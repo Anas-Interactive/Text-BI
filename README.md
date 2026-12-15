@@ -2,8 +2,6 @@
 
 TextBI is a free, browser-based design studio for creating device wallpapers, custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
 
-**Suggested GitHub repository description:**
-Free wallpaper, YouTube banner, and logo maker. Design device artwork online and export high-resolution PNGs.
 
 ## Features
 
