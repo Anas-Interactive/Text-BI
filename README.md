@@ -12,20 +12,20 @@ Free YouTube banner maker and logo maker. Design channel art online and export h
 - **YouTube Banner:** Design at 2560 × 1440 px with a preview guide for YouTube's central safe area.
 - **Responsive editing:** Keep the desktop preview pinned beside the controls while scrolling through settings. New and imported titles fit the canvas automatically; manual resizing can extend beyond the canvas without wrapping or distorting the color groups. Short names use balanced color groups.
 - **Custom designs:** Choose sample or local backgrounds; adjust title, typeface, colors, and banner subtitle.
-- **Image framing:** Reposition and zoom/crop image backgrounds; exports match the preview.
+- **Image framing:** Reposition and zoom/crop image backgrounds; a small base crop keeps both position sliders useful, and zoom adds more crop room.
 - **Undo and redo:** Reverse recent editor changes with the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Y shortcuts.
 - **Text layers:** Add, duplicate, delete, reorder, and independently position titles and subtitles. Drag layers in the preview with the grab cursor, or use exact coordinates and position sliders.
-- **Layout and effects:** Align text, snap dragged layers to the center or a 5% grid, toggle the YouTube safe-area guide, and customize fills, outlines, shadows, and letter spacing.
-- **Project files:** Save a portable JSON project and reopen it later, including uploaded image data.
+- **Layout and effects:** Align text, snap dragged layers to the center or a 5% grid, toggle the YouTube safe-area guide, and customize fills, outlines, shadows, and letter spacing. Two-color split paints separate letter groups; Gradient blends colors smoothly.
+- **Project files:** Save a portable JSON project and reopen it later, including uploaded image data. Start a new project to reset the canvas and clear its undo/redo history; save first if you want to keep a copy.
 - **Autosave and recovery:** The latest draft is stored locally in the browser and restored when you return to the editor.
 - **Design styles:** Choose seven customizable color, background, and font presets.
 - **Mobile editing:** Use the sticky, two-column project toolbar and touch-friendly image controls on narrow screens.
 - **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
-- **PNG and JPEG export:** Review the full-size preview, pixel dimensions, and file size before downloading. Transparent logo backgrounds are preserved in PNG; JPEG uses a white background instead.
+- **PNG and JPEG export:** Review an enlarged preview of the full-size render, pixel dimensions, and file size before downloading. Transparent logo backgrounds are preserved in PNG; JPEG uses a white background instead.
 
 ## Use TextBI
 
-Open the published app, choose a design mode, edit the title and style, and select **Export Image**. Use the icon-only **Undo** and **Redo** buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y to step through changes. Add, duplicate, reorder, drag, or use the position sliders for text layers; the editor arranges related controls in responsive cards beside the sticky preview on wide screens. The editor autosaves a local draft and attempts to recover it when reopened. Select **Save** to download a portable JSON project file; use **Open** to restore it on another visit or device. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with Image framing controls when an image background is active. For a logo, choose **Transparent PNG** under Canvas Background when you need transparency. For YouTube art, keep important text inside the optional safe-area guide.
+Open the published app, choose a design mode, edit the title and style, and select **Export Image**. The export preview is scaled to fit; the listed pixel dimensions are retained in the downloaded image. Use the icon-only **Undo** and **Redo** buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y to step through changes. Add, duplicate, reorder, drag, or use the position sliders for text layers; the editor arranges related controls in responsive cards beside the sticky preview on wide screens. The editor autosaves a local draft and attempts to recover it when reopened. Select **Save** to download a portable JSON project file; use **Open** to restore it on another visit or device. Select **New** to clear the current design and its undo/redo history; save first if you want to keep a copy. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with Image framing controls when an image background is active; a small base crop keeps both axes usable and zoom adds more room for precise framing. For a logo, choose **Transparent PNG** under Canvas Background when you need transparency. For YouTube art, keep important text inside the optional safe-area guide.
 
 Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional sample photos are loaded from Unsplash.
 

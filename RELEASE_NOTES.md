@@ -5,6 +5,7 @@
 ## Added
 
 - Added editable text layers with add, duplicate, delete, reorder, drag-to-position, numeric coordinates, alignment, grid snapping, and per-layer fill, outline, shadow, opacity, font, and letter-spacing settings.
+- Added a New project action that optionally prompts users to save first and resets the canvas, autosave draft, and undo/redo history.
 - Added local browser draft autosave and recovery, plus PNG/JPEG export previews with actual pixel dimensions, file size, and transparent-logo handling.
 - Replaced the visible Undo/Redo labels with icon-only controls while retaining accessible names and keyboard shortcuts.
 - Added bounded undo/redo history with keyboard shortcuts, image positioning and zoom/crop controls matched in PNG exports, and importable/exportable project JSON files.
@@ -27,6 +28,7 @@
 - Added cross-origin image loading for sample photos and high-resolution, correctly sized canvas exports.
 - Matched export font families, text baseline, opacity, and image blend mode to the live preview, and corrected gradient direction.
 - Updated the export preview and downloaded file to use the same rendered canvas.
+- Matched exported outline width and color to the selected layer's computed text-stroke style.
 
 ## Improved
 
@@ -35,4 +37,7 @@
 - Updated page metadata and WebApplication structured data to describe the banner-maker and logo-maker features clearly.
 - Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.
 - Balanced color groups for short titles and disabled the unused second group for one-character titles.
+- Explained the difference between letter-group split colors and smooth gradients, and clarified how image positioning and zoom framing work.
+- Kept image position sliders usable in both directions with a small base crop and matching export framing.
+- Enlarged the export preview so text effects are easier to compare with the editor canvas.
 - Kept uploaded images local to the browser and reject unsupported or oversized uploads with a visible message.

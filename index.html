@@ -192,17 +192,17 @@
         }
         
         .uploaded-image {
-            width: 100%;
-            height: 100%;
+            width: 104%;
+            height: 104%;
             object-fit: cover;
             object-position: var(--image-position-x, 50%) var(--image-position-y, 50%);
             display: block;
-            position: relative;
+            position: absolute;
+            left: -2%;
+            top: -2%;
             z-index: 2;
             pointer-events: none;
             mix-blend-mode: multiply;
-            transform: scale(var(--image-zoom, 1));
-            transform-origin: center;
         }
 
         .image-container[data-mode="logo"] {
@@ -1261,7 +1261,9 @@
             border-radius: 20px;
             padding: 30px;
             width: 90%;
-            max-width: 400px;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -1279,13 +1281,14 @@
         }
         
         .export-preview {
-            width: 100%;
-            max-height: 200px;
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: min(55vh, 420px);
+            margin: 0 auto 25px;
             border-radius: 10px;
-            margin-bottom: 25px;
             border: 2px solid rgba(255, 255, 255, 0.2);
-            object-fit: contain;
-            background-color: #0d1525;
         }
         
         .export-buttons {
@@ -1449,6 +1452,14 @@
                 flex-direction: column;
             }
 
+            .export-popup {
+                padding: 20px;
+            }
+
+            .export-preview {
+                max-height: 45vh;
+            }
+
             .mode-tab {
                 padding: 10px 11px;
                 font-size: 0.85rem;
@@ -1507,6 +1518,7 @@
             <div class="toolbar-group toolbar-group--project" role="group" aria-label="Project files">
                 <button class="btn btn-secondary" id="saveProjectBtn" type="button"><i class="fas fa-save" aria-hidden="true"></i> Save</button>
                 <button class="btn btn-secondary" id="openProjectBtn" type="button"><i class="fas fa-folder-open" aria-hidden="true"></i> Open</button>
+                <button class="btn btn-secondary" id="newProjectBtn" type="button" aria-label="Start a new project" title="Start a new project"><i class="fas fa-file" aria-hidden="true"></i> New</button>
             </div>
         </div>
         <input class="project-file-input" id="projectFileInput" type="file" accept=".json,application/json">
@@ -1554,18 +1566,18 @@
                 <h2><i class="fas fa-crop-alt" aria-hidden="true"></i> Image framing</h2>
                 <div class="image-position-row">
                     <div class="slider-label"><label for="imagePositionX">Horizontal position</label><span id="imagePositionXValue">50%</span></div>
-                    <input class="slider" id="imagePositionX" type="range" min="0" max="100" value="50" aria-label="Horizontal image position">
+                    <input class="slider" id="imagePositionX" type="range" min="0" max="100" value="50" aria-label="Horizontal image position" aria-describedby="imageFramingHelp">
                 </div>
                 <div class="image-position-row">
                     <div class="slider-label"><label for="imagePositionY">Vertical position</label><span id="imagePositionYValue">50%</span></div>
-                    <input class="slider" id="imagePositionY" type="range" min="0" max="100" value="50" aria-label="Vertical image position">
+                    <input class="slider" id="imagePositionY" type="range" min="0" max="100" value="50" aria-label="Vertical image position" aria-describedby="imageFramingHelp">
                 </div>
                 <div class="image-position-row">
                     <div class="slider-label"><label for="imageZoom">Zoom and crop</label><span id="imageZoomValue">1.0×</span></div>
                     <input class="slider" id="imageZoom" type="range" min="1" max="3" step="0.1" value="1" aria-label="Image zoom and crop">
                 </div>
                 <button class="framing-reset" id="resetImageFraming" type="button">Reset framing</button>
-                <p class="helper-text">Frame the selected photo in the preview. Image exports use the same crop.</p>
+                <p class="helper-text" id="imageFramingHelp">Move the image with either position slider. Zoom adds more crop room for precise framing.</p>
             </div>
 
             <div class="control-group creative-controls logo-controls banner-controls">
@@ -1699,10 +1711,11 @@
                 <h2><i class="fas fa-magic"></i> Selected layer effects</h2>
                 <label class="field-label" for="layerFillMode">Text fill</label>
                 <select class="field-select" id="layerFillMode">
-                    <option value="split">Two-color split</option>
+                    <option value="split">Two-color split (by letters)</option>
                     <option value="solid">Solid color</option>
                     <option value="gradient">Gradient</option>
                 </select>
+                <p class="helper-text" id="layerFillHelp">Two-color split applies the first color to the first group of letters and the second color to the rest. Choose Gradient for a smooth blend.</p>
                 <div class="position-fields" style="margin-top: 12px;">
                     <div>
                         <label class="field-label" for="layerFillColor">Solid / gradient start</label>
@@ -1850,8 +1863,9 @@
                     <option value="image/png">PNG — best quality</option>
                     <option value="image/jpeg">JPEG — smaller file</option>
                 </select>
-                <p id="exportDescription">PNG preview at the selected canvas dimensions:</p>
+                <p id="exportDescription">Full-size export preview, scaled to fit:</p>
                 <img id="exportPreview" class="export-preview" alt="Preview of the exported design">
+                <p class="helper-text">The download keeps the listed pixel dimensions; this preview is scaled to fit your screen.</p>
                 <div class="export-buttons">
                     <button class="export-btn export-download" id="finalDownloadBtn" type="button" disabled>
                         <i class="fas fa-download"></i> Download Image
@@ -1919,6 +1933,7 @@
         const safeAreaToggle = document.getElementById('safeAreaToggle');
         const safeAreaGuide = document.getElementById('safeAreaGuide');
         const layerFillModeInput = document.getElementById('layerFillMode');
+        const layerFillHelp = document.getElementById('layerFillHelp');
         const layerFillColorInput = document.getElementById('layerFillColor');
         const layerGradientEndInput = document.getElementById('layerGradientEnd');
         const layerStrokeColorInput = document.getElementById('layerStrokeColor');
@@ -1991,6 +2006,7 @@
         const redoBtn = document.getElementById('redoBtn');
         const saveProjectBtn = document.getElementById('saveProjectBtn');
         const openProjectBtn = document.getElementById('openProjectBtn');
+        const newProjectBtn = document.getElementById('newProjectBtn');
         const projectFileInput = document.getElementById('projectFileInput');
         const imageFramingControls = document.getElementById('imageFramingControls');
         const imagePositionXInput = document.getElementById('imagePositionX');
@@ -2100,7 +2116,12 @@
             const zoom = Number(imageZoomInput.value);
             screenshotContainer.style.setProperty('--image-position-x', `${horizontal}%`);
             screenshotContainer.style.setProperty('--image-position-y', `${vertical}%`);
-            screenshotContainer.style.setProperty('--image-zoom', zoom);
+            const scale = zoom * 1.04;
+            const overscan = scale - 1;
+            uploadedImage.style.width = `${scale * 100}%`;
+            uploadedImage.style.height = `${scale * 100}%`;
+            uploadedImage.style.left = `${overscan * -horizontal}%`;
+            uploadedImage.style.top = `${overscan * -vertical}%`;
             imagePositionXValue.textContent = `${horizontal}%`;
             imagePositionYValue.textContent = `${vertical}%`;
             imageZoomValue.textContent = `${zoom.toFixed(1)}×`;
@@ -2290,12 +2311,22 @@
             color2Preview.style.backgroundColor = layer.color2;
             opacityValue.textContent = `${Math.round(layer.opacity * 100)}%`;
             sizeValue.textContent = `${layer.fontSize}px`;
+            updateLayerFillHelp();
             updateColorGroupLabels();
             renderLayerList();
             const layerIndex = textLayers.indexOf(layer);
             deleteLayerBtn.disabled = layer.type === 'title';
             moveLayerDownBtn.disabled = layerIndex === 0;
             moveLayerUpBtn.disabled = layerIndex === textLayers.length - 1;
+        }
+
+        function updateLayerFillHelp() {
+            const descriptions = {
+                split: 'Two-color split applies the first color to the first group of letters and the second color to the rest. Choose Gradient for a smooth blend.',
+                solid: 'Solid color applies one color to the whole selected text layer.',
+                gradient: 'Gradient smoothly blends the start and end colors across the selected text layer.'
+            };
+            layerFillHelp.textContent = descriptions[layerFillModeInput.value];
         }
 
         function renderTextLayers() {
@@ -2540,7 +2571,7 @@
             if (isRestoringHistory) {
                 return;
             }
-            if (event && event.type === 'click' && event.target.closest('#undoBtn, #redoBtn')) {
+            if (event && event.type === 'click' && event.target.closest('#undoBtn, #redoBtn, #newProjectBtn')) {
                 return;
             }
             window.clearTimeout(historyCaptureTimer);
@@ -2707,6 +2738,7 @@
             uploadedImage.addEventListener('error', () => {
                 setEditorStatus('That background could not be loaded. Try another sample or upload an image from your device.', true);
             });
+            uploadedImage.addEventListener('load', updateImageFraming);
             
             // Close color picker when clicking outside
             customColorPicker.addEventListener('click', (e) => {
@@ -2972,6 +3004,8 @@
                 finalDownloadBtn.disabled = true;
                 try {
                     await generateManualExport();
+                    const formatLabel = exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG';
+                    setEditorStatus(`${formatLabel} preview ready at ${hiddenCanvas.width} × ${hiddenCanvas.height} pixels.`);
                 } catch (error) {
                     setEditorStatus(error.message || 'The selected export format could not be generated.', true);
                 } finally {
@@ -3390,6 +3424,84 @@
             setEditorStatus('Project saved as a JSON file on your device.');
         }
 
+        function createFreshEditorState() {
+            const layers = createDefaultTextLayers();
+            const title = layers.find((layer) => layer.type === 'title');
+            const subtitle = layers.find((layer) => layer.type === 'subtitle');
+            return {
+                mode: 'behind',
+                imageSource: sampleImages[0].dataset.src,
+                sampleIndex: 0,
+                text: title.text,
+                color1: title.color1,
+                color2: title.color2,
+                textSize: String(title.fontSize),
+                textOpacity: String(Math.round(title.opacity * 100)),
+                blendMode: blendModeSlider.defaultValue,
+                fontFamily: title.fontFamily,
+                backgroundMode: backgroundModeInput.options[0].value,
+                backgroundColor: backgroundColorInput.defaultValue,
+                tagline: subtitle.text,
+                layers: layers,
+                selectedLayerId: title.id,
+                snapToGrid: true,
+                showSafeArea: true,
+                imagePositionX: imagePositionXInput.defaultValue,
+                imagePositionY: imagePositionYInput.defaultValue,
+                imageZoom: imageZoomInput.defaultValue,
+                designPreset: ''
+            };
+        }
+
+        async function clearAutosaveDraft() {
+            const database = await openAutosaveDatabase();
+            await new Promise((resolve, reject) => {
+                const transaction = database.transaction('drafts', 'readwrite');
+                transaction.objectStore('drafts').delete('latest');
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(new Error('The previous autosaved project could not be cleared.'));
+                transaction.onabort = () => reject(new Error('The previous autosaved project could not be cleared.'));
+            });
+        }
+
+        async function startNewProject() {
+            if (!window.confirm('Start a new project? To keep this design, choose Cancel and select Save first. Starting fresh clears the current design and undo/redo history.')) {
+                return;
+            }
+
+            newProjectBtn.disabled = true;
+            setEditorStatus('Starting a new project…');
+            window.clearTimeout(historyCaptureTimer);
+            window.clearTimeout(autosaveTimer);
+            const revision = ++autosaveRevision;
+            try {
+                await clearAutosaveDraft();
+                await restoreEditorState(createFreshEditorState());
+                fitTextToCanvas();
+                imageUpload.value = '';
+                projectFileInput.value = '';
+                autosaveCachedImageSource = null;
+                autosaveCachedImage = null;
+                editorHistory.length = 0;
+                editorFuture.length = 0;
+                initializeHistory();
+                pruneHistoryImageObjectUrls();
+            } catch (error) {
+                setEditorStatus(`Could not start a new project: ${error.message}`, true);
+                newProjectBtn.disabled = false;
+                return;
+            }
+
+            try {
+                await persistAutosaveDraft(revision);
+                setEditorStatus('New project started. Undo and redo history have been cleared.');
+            } catch (error) {
+                setEditorStatus(`New project started, but local recovery could not be updated: ${error.message}`, true);
+            } finally {
+                newProjectBtn.disabled = false;
+            }
+        }
+
         function validateProjectFile(project) {
             if (!project || typeof project !== 'object' || project.format !== 'textbi-project' || ![1, 2].includes(project.version)) {
                 throw new Error('This is not a supported TextBI project file.');
@@ -3550,6 +3662,7 @@
             }
         });
 
+        newProjectBtn.addEventListener('click', startNewProject);
         openProjectBtn.addEventListener('click', () => projectFileInput.click());
         projectFileInput.addEventListener('change', async () => {
             const file = projectFileInput.files[0];
@@ -3952,31 +4065,30 @@
             });
         }
 
-        function drawImageCover(context, image, width, height) {
-            const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-            const drawWidth = image.naturalWidth * scale;
-            const drawHeight = image.naturalHeight * scale;
-            const horizontalPosition = Number(imagePositionXInput.value) / 100;
-            const verticalPosition = Number(imagePositionYInput.value) / 100;
-            context.drawImage(
-                image,
-                (width - drawWidth) * horizontalPosition,
-                (height - drawHeight) * verticalPosition,
-                drawWidth,
-                drawHeight
-            );
-        }
-
         function drawFramedImage(context, image, width, height) {
             context.save();
             context.beginPath();
             context.rect(0, 0, width, height);
             context.clip();
             const zoom = Number(imageZoomInput.value);
-            context.translate(width / 2, height / 2);
-            context.scale(zoom, zoom);
-            context.translate(-width / 2, -height / 2);
-            drawImageCover(context, image, width, height);
+            const scale = zoom * 1.04;
+            const overscan = scale - 1;
+            const horizontal = Number(imagePositionXInput.value) / 100;
+            const vertical = Number(imagePositionYInput.value) / 100;
+            const elementWidth = width * scale;
+            const elementHeight = height * scale;
+            const elementLeft = -overscan * width * horizontal;
+            const elementTop = -overscan * height * vertical;
+            const coverScale = Math.max(elementWidth / image.naturalWidth, elementHeight / image.naturalHeight);
+            const drawWidth = image.naturalWidth * coverScale;
+            const drawHeight = image.naturalHeight * coverScale;
+            context.drawImage(
+                image,
+                elementLeft + (elementWidth - drawWidth) * horizontal,
+                elementTop + (elementHeight - drawHeight) * vertical,
+                drawWidth,
+                drawHeight
+            );
             context.restore();
         }
 
@@ -3995,13 +4107,14 @@
             const fontSize = parseFloat(style.fontSize) || layer.fontSize;
             const x = rect.left - containerRect.left + rect.width / 2;
             const y = rect.top - containerRect.top + rect.height / 2 + fontSize / 8;
+            const computedStrokeWidth = parseFloat(style.webkitTextStrokeWidth);
             context.save();
             context.globalAlpha = layer.opacity;
             context.font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
             context.textAlign = 'center';
             context.textBaseline = 'middle';
-            context.lineWidth = layer.strokeWidth;
-            context.strokeStyle = layer.strokeColor;
+            context.lineWidth = Number.isFinite(computedStrokeWidth) ? computedStrokeWidth : layer.strokeWidth;
+            context.strokeStyle = style.webkitTextStrokeColor || layer.strokeColor;
             if (layer.fillMode === 'gradient') {
                 const left = rect.left - containerRect.left;
                 const top = rect.top - containerRect.top;
