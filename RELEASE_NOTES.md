@@ -33,6 +33,7 @@
 - Matched the YouTube banner safe-area guide to the exact 1546 × 423 px central area and clarified which content should stay inside it.
 - Restored Image Blend control behavior in Logo and YouTube Banner while keeping preview and export compositing identical.
 - Darkened Logo and YouTube Banner sample or uploaded image backgrounds consistently in preview and export while preserving the Text Behind Image treatment.
+- Added the exact TextBİ and Text Bı brand spellings to page titles, descriptions, structured data, and crawlable copy for better brand-query discovery.
 
 ## Improved
 
