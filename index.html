@@ -143,12 +143,17 @@
         .workspace-grid {
             display: grid;
             grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-            align-items: start;
+            grid-template-rows: minmax(0, 1fr);
+            align-items: stretch;
             gap: 24px;
+            height: calc(100vh - 370px);
+            min-height: 320px;
+            max-height: 900px;
         }
 
         .preview-column {
             min-width: 0;
+            min-height: 0;
         }
 
         .canvas-caption {
@@ -205,6 +210,12 @@
             aspect-ratio: 1;
             max-width: 620px;
             margin-inline: auto;
+        }
+
+        @media (min-width: 841px) and (min-height: 700px) {
+            .image-container[data-mode="logo"] {
+                width: min(100%, 620px, calc(100vh - 430px));
+            }
         }
 
         .image-container[data-mode="banner"] {
@@ -328,15 +339,25 @@
             white-space: nowrap; /* Prevent text wrapping */
             overflow: visible; /* Allow text to overflow container */
         }
+
+        .text-behind > span {
+            flex: 0 0 auto;
+            white-space: pre;
+        }
         
         .controls {
             background-color: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
             border-radius: 15px;
             padding: 20px;
-            margin-bottom: 25px;
+            margin-bottom: 0;
             width: 100%;
+            height: 100%;
+            min-height: 0;
             border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
         }
 
         .editor-toolbar {
@@ -1107,12 +1128,24 @@
         @media (max-width: 840px) {
             .workspace-grid {
                 grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto;
+                height: auto;
+                min-height: 0;
+                max-height: none;
             }
 
             .preview-column {
                 max-width: 680px;
                 width: 100%;
                 margin: 0 auto;
+            }
+
+            .controls {
+                height: auto;
+                max-height: none;
+                margin-bottom: 25px;
+                overflow: visible;
+                scrollbar-gutter: auto;
             }
         }
 
@@ -1369,7 +1402,7 @@
                         <label for="textSize">Text Size</label>
                         <span id="sizeValue">120px</span>
                     </div>
-                    <input type="range" min="30" max="200" value="120" class="slider" id="textSize" aria-label="Text size">
+                    <input type="range" min="12" max="200" value="120" class="slider" id="textSize" aria-label="Text size">
                 </div>
                 
                 <div class="slider-container">
@@ -1723,7 +1756,7 @@
             canvasDimensions.textContent = labels[mode].dimensions;
             designSubtitle.hidden = mode !== 'banner' || !taglineInput.value.trim();
             updateCanvasBackground();
-            autoAdjustTextSize();
+            updateTextSize();
             setEditorStatus('');
         }
 
@@ -1930,6 +1963,7 @@
             const initialMode = ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
             setEditorMode(initialMode);
             updateDesignFontFamily();
+            fitTextToCanvas();
             generatePresetColors();
             drawColorPicker();
             setupColorPickerCanvas();
@@ -2042,12 +2076,7 @@
             });
             fontFamilyInput.addEventListener('change', () => {
                 updateDesignFontFamily();
-                autoAdjustTextSize();
-            });
-            let resizeTimeout;
-            window.addEventListener('resize', () => {
-                window.clearTimeout(resizeTimeout);
-                resizeTimeout = window.setTimeout(autoAdjustTextSize, 100);
+                updateTextSize();
             });
         }
         
@@ -2159,40 +2188,64 @@
             color1HexInput.value = color1.toUpperCase();
             color2HexInput.value = color2.toUpperCase();
             updateColorGroupLabels();
-            autoAdjustTextSize();
+            updateTextSize();
         }
         
-        function autoAdjustTextSize() {
-            const baseSize = parseInt(textSizeSlider.value);
+        function setTextLetterSpacing(fontSize) {
             const letterCount = Array.from(currentText).filter((character) => !/\s/.test(character)).length;
-            let fittedSize = baseSize;
-
             if (letterCount > 6) {
                 textBehind.style.letterSpacing = "-3px";
-            } else if (baseSize > 150) {
+            } else if (fontSize > 150) {
                 textBehind.style.letterSpacing = "-8px";
-            } else if (baseSize > 100) {
+            } else if (fontSize > 100) {
                 textBehind.style.letterSpacing = "-5px";
             } else {
                 textBehind.style.letterSpacing = "-2px";
             }
+        }
 
-            const textStyle = getComputedStyle(textBehind);
-            const availableWidth = Math.max(1, textBehind.clientWidth - parseFloat(textStyle.paddingLeft) - parseFloat(textStyle.paddingRight));
-            const measureTitleWidth = () => Array.from(textBehind.querySelectorAll('span')).reduce((total, part) => {
+        function updateTextSize() {
+            const fontSize = Number(textSizeSlider.value);
+            setTextLetterSpacing(fontSize);
+            textBehind.style.fontSize = `${fontSize}px`;
+            sizeValue.textContent = `${fontSize}px`;
+        }
+
+        function getTextDimensions() {
+            const parts = Array.from(textBehind.querySelectorAll('span'));
+            const width = parts.reduce((total, part) => {
                 const range = document.createRange();
                 range.selectNodeContents(part);
                 return total + range.getBoundingClientRect().width;
             }, 0);
+            const height = parts.reduce((maximum, part) => Math.max(maximum, part.getBoundingClientRect().height), 0);
+            return { width, height };
+        }
 
-            textBehind.style.fontSize = `${fittedSize}px`;
-            let titleWidth = measureTitleWidth();
-            while (titleWidth > availableWidth && fittedSize > 12) {
-                fittedSize = Math.max(12, fittedSize * availableWidth / titleWidth * 0.98);
-                textBehind.style.fontSize = `${fittedSize}px`;
-                titleWidth = measureTitleWidth();
+        function fitTextToCanvas() {
+            const minimumSize = Number(textSizeSlider.min);
+            let low = minimumSize;
+            let high = Number(textSizeSlider.value);
+            let fittedSize = minimumSize;
+            const textStyle = getComputedStyle(textBehind);
+            const availableWidth = Math.max(1, textBehind.clientWidth - parseFloat(textStyle.paddingLeft) - parseFloat(textStyle.paddingRight));
+            const availableHeight = Math.max(1, textBehind.clientHeight - parseFloat(textStyle.paddingTop) - parseFloat(textStyle.paddingBottom));
+
+            while (low <= high) {
+                const candidateSize = Math.floor((low + high) / 2);
+                setTextLetterSpacing(candidateSize);
+                textBehind.style.fontSize = `${candidateSize}px`;
+                const textDimensions = getTextDimensions();
+                if (textDimensions.width <= availableWidth && textDimensions.height <= availableHeight) {
+                    fittedSize = candidateSize;
+                    low = candidateSize + 1;
+                } else {
+                    high = candidateSize - 1;
+                }
             }
-            sizeValue.textContent = `${Math.round(fittedSize)}px`;
+
+            textSizeSlider.value = String(fittedSize);
+            updateTextSize();
         }
         
         function loadImageCandidate(source) {
@@ -2445,6 +2498,7 @@
                 const project = JSON.parse(await file.text());
                 const validatedProject = validateProjectFile(project);
                 await restoreEditorState(validatedProject.state);
+                fitTextToCanvas();
                 recordHistoryState();
                 setEditorStatus('Project opened. Your design is ready to edit.');
             } catch (error) {
@@ -2455,7 +2509,7 @@
         });
         
         // Handle text size change
-        textSizeSlider.addEventListener('input', autoAdjustTextSize);
+        textSizeSlider.addEventListener('input', updateTextSize);
         
         // Handle text opacity change
         textOpacitySlider.addEventListener('input', () => {
@@ -2473,6 +2527,7 @@
                 currentText = textInput.value.toUpperCase();
                 textInput.value = currentText;
                 updateTextBehind();
+                fitTextToCanvas();
                 
                 // Update active preset button
                 presetBtns.forEach(btn => {
@@ -2497,6 +2552,7 @@
                 currentText = btn.dataset.text;
                 textInput.value = currentText;
                 updateTextBehind();
+                fitTextToCanvas();
                 
                 // Update active state
                 presetBtns.forEach(b => b.classList.remove('active'));
@@ -3096,8 +3152,6 @@
         updateImageFraming();
         initializeHistory();
         
-        // Auto-adjust text on load
-        autoAdjustTextSize();
     </script>
 </body>
 </html>
