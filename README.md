@@ -3,7 +3,7 @@
 TextBI is a free, browser-based design studio for creating custom logos, YouTube channel banners, and text-behind-image artwork. Edit titles, colors, fonts, and backgrounds, then export a full-size PNG without installing software.
 
 **Suggested GitHub repository description:**
-Free all-in-one browser studio for custom logos, YouTube channel art, and text-behind-image designs. Create, preview, and export high-resolution PNGs—no install needed.
+Free YouTube banner maker and logo maker. Design channel art online and export high-resolution PNGs.
 
 ## Features
 
@@ -23,11 +23,11 @@ Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional s
 
 ## Search visibility
 
-The page includes a descriptive title and meta description, a canonical URL, Google Search Console verification metadata, social preview metadata, WebApplication structured data, and a sitemap. The canonical URL and sitemap use:
+The page targets relevant searches such as “free YouTube banner maker” and “free logo maker” with matching page titles, descriptions, structured data, and useful instructions for each design type. It also includes a canonical URL, Google Search Console verification metadata, social preview metadata, and a sitemap. The canonical URL and sitemap use:
 
 `https://anasjdev.github.io/TEXTBI/`
 
-The verification tag is in place, but Google Search Console ownership verification must still be completed in Search Console. For GitHub Pages project sites, `robots.txt` is served from the hostname root and must be managed by the root Pages site rather than this project repository. Search engines decide indexing and ranking independently; metadata cannot guarantee a position.
+After publishing content changes, use Google Search Console's URL Inspection to request a recrawl and submit the sitemap. The verification tag is in place, but Google Search Console ownership verification must still be completed in Search Console. For GitHub Pages project sites, `robots.txt` is served from the hostname root and must be managed by the root Pages site rather than this project repository. Search engines decide indexing and ranking independently; metadata cannot guarantee a position.
 
 ## Release notes
 
