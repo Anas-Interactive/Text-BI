@@ -4,6 +4,8 @@
 
 ## Added
 
+- Added focused landing pages for YouTube banners, text logos, and text-behind-image designs, plus a mapped set of candidate search queries.
+- Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
 - Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
 - Added a 1024 × 1024 px logo canvas with transparent PNG background support.
@@ -20,6 +22,7 @@
 
 ## Improved
 
+- Expanded page descriptions and structured application features to accurately cover all three editor modes, and documented Search Console follow-up and GitHub Pages robots.txt constraints.
 - Updated page metadata and WebApplication structured data to describe the banner-maker and logo-maker features clearly.
 - Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.
 - Fit titles to the available preview width on mobile and desktop, balance color groups for short titles, and disable the unused second group for one-character titles.

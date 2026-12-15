@@ -23,11 +23,13 @@ Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional s
 
 ## Search visibility
 
-The page targets relevant searches such as “free YouTube banner maker” and “free logo maker” with matching page titles, descriptions, structured data, and useful instructions for each design type. It also includes a canonical URL, Google Search Console verification metadata, social preview metadata, and a sitemap. The canonical URL and sitemap use:
+TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, in addition to the editor. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=banner` and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
+
+The site includes Google Search Console verification metadata, social preview metadata, structured data, and a sitemap. Its canonical URLs use:
 
 `https://anasjdev.github.io/TEXTBI/`
 
-After publishing content changes, use Google Search Console's URL Inspection to request a recrawl and submit the sitemap. The verification tag is in place, but Google Search Console ownership verification must still be completed in Search Console. For GitHub Pages project sites, `robots.txt` is served from the hostname root and must be managed by the root Pages site rather than this project repository. Search engines decide indexing and ranking independently; metadata cannot guarantee a position.
+After publishing content changes, verify ownership in Google Search Console, submit `sitemap.xml`, and use URL Inspection to request a recrawl of changed pages. GitHub Pages project sites share the host-root `robots.txt` at `https://anasjdev.github.io/robots.txt`; this project repository cannot publish its own host-root robots file. Manage that file from the account's root Pages site if crawl directives are needed. Search engines decide crawling, indexing, and ranking independently; metadata and keyword targeting cannot guarantee inclusion or a position. No live rank tracker, search-volume data, or analytics integration is included.
 
 ## Release notes
 

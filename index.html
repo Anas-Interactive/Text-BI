@@ -3,36 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Use TextBI as a free YouTube banner maker and logo maker online. Design channel art, preview it, and export a high-resolution PNG—no software required.">
+    <meta name="description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
     <meta name="google-site-verification" content="SRDoUBk6adfovfpD_oNQG4BuT_fqkUjoUKlzWg_xtz0">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#111827">
     <link rel="canonical" href="https://anasjdev.github.io/TEXTBI/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TextBI">
-    <meta property="og:title" content="Free YouTube Banner Maker &amp; Logo Maker Online | TextBI">
-    <meta property="og:description" content="Use TextBI as a free YouTube banner maker and logo maker online. Design channel art, preview it, and export a high-resolution PNG—no software required.">
+    <meta property="og:title" content="Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI">
+    <meta property="og:description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
     <meta property="og:url" content="https://anasjdev.github.io/TEXTBI/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Free YouTube Banner Maker &amp; Logo Maker Online | TextBI">
-    <meta name="twitter:description" content="Use TextBI as a free YouTube banner maker and logo maker online. Design channel art, preview it, and export a high-resolution PNG—no software required.">
+    <meta name="twitter:title" content="Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI">
+    <meta name="twitter:description" content="Create YouTube banners, custom text logos, and text-behind-image designs in your browser. Customize images and typography, then export PNGs with TextBI for free.">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <title>Free YouTube Banner Maker &amp; Logo Maker Online | TextBI</title>
+    <title>Free Online Logo, YouTube Banner &amp; Text-Image Maker | TextBI</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "TextBI",
       "url": "https://anasjdev.github.io/TEXTBI/",
-      "description": "A free online YouTube banner maker and logo maker. Design custom channel art in your browser and export high-resolution PNGs.",
+      "description": "A free browser-based design tool for YouTube banners, text logos, and text-behind-image artwork, with PNG export.",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any",
       "featureList": [
         "YouTube banner maker with a 2560 by 1440 pixel canvas",
-        "Logo maker with transparent PNG export",
-        "Text-behind-image editor",
-        "Custom fonts, colors, and image backgrounds"
+        "Text logo maker with a 1024 by 1024 pixel canvas and transparent PNG export",
+        "Text-behind-image editor with a 1200 by 720 pixel canvas",
+        "Custom fonts, colors, and image backgrounds",
+        "Browser-based editing with local image uploads"
       ],
       "offers": {
         "@type": "Offer",
@@ -1168,7 +1169,7 @@
                 <span class="logo-text-yellow">TEXT</span>
                 <span class="logo-text-blue">Bİ</span>
             </div>
-            <h1>Free YouTube Banner Maker and Logo Maker Online</h1>
+            <h1>Free Online Logo, YouTube Banner, and Text-Image Maker</h1>
             <p class="subtitle">Your free all-in-one creator studio—design and export, right in your browser.</p>
         </header>
 
@@ -1434,6 +1435,12 @@
                 <li>Check the live preview, then select Export PNG to create your image.</li>
             </ul>
             <p>TextBI is free to use, works in a modern browser, and does not require an account or software installation. Uploaded images are processed in your browser and are not sent to a TextBI server.</p>
+            <h3>Explore TextBI design tools</h3>
+            <ul>
+                <li><a href="youtube-banner-maker/">Create a YouTube banner online</a></li>
+                <li><a href="logo-maker/">Make a custom text logo</a></li>
+                <li><a href="text-behind-image/">Create a text-behind-image effect</a></li>
+            </ul>
         </section>
 
         <footer class="footer">
@@ -1614,7 +1621,9 @@
         function init() {
             updateTextBehind();
             setSampleImageActive(0);
-            setEditorMode('behind');
+            const requestedMode = new URLSearchParams(window.location.search).get('mode');
+            const initialMode = ['behind', 'logo', 'banner'].includes(requestedMode) ? requestedMode : 'behind';
+            setEditorMode(initialMode);
             updateDesignFontFamily();
             generatePresetColors();
             drawColorPicker();
