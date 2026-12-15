@@ -16,6 +16,7 @@ Free YouTube banner maker and logo maker. Design channel art online and export h
 - **Undo and redo:** Reverse recent editor changes with the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Y shortcuts.
 - **Text layers:** Add, duplicate, delete, reorder, and independently position titles and subtitles. Drag layers in the preview with the grab cursor, or use exact coordinates and position sliders.
 - **Layout and effects:** Align text, snap dragged layers to the center or a 5% grid, toggle the YouTube safe-area guide, and customize fills, outlines, shadows, and letter spacing. Two-color split paints separate letter groups; Gradient blends colors smoothly.
+- **Image blending:** Choose Normal, Screen, Overlay, Multiply, or Hard Light for image backgrounds in every design mode; preview and export use the same blend.
 - **Project files:** Save a portable JSON project and reopen it later, including uploaded image data. Start a new project to reset the canvas and clear its undo/redo history; save first if you want to keep a copy.
 - **Autosave and recovery:** The latest draft is stored locally in the browser and restored when you return to the editor.
 - **Design styles:** Choose seven customizable color, background, and font presets.

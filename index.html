@@ -3295,9 +3295,7 @@
         }
 
         function getActiveBlendMode() {
-            return currentMode === 'behind'
-                ? blendModes[parseInt(blendModeSlider.value, 10) - 1]
-                : 'normal';
+            return blendModes[parseInt(blendModeSlider.value, 10) - 1];
         }
 
         function readBlobAsDataUrl(blob) {
@@ -4247,7 +4245,9 @@
                 drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
                 hiddenCtx.globalCompositeOperation = 'source-over';
             } else if (background === 'image') {
+                hiddenCtx.globalCompositeOperation = getActiveBlendMode();
                 drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+                hiddenCtx.globalCompositeOperation = 'source-over';
             }
 
             if (currentMode !== 'behind') {

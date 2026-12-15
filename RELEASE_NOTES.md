@@ -31,7 +31,7 @@
 - Matched exported outline width and color to the selected layer's computed text-stroke style.
 - Preserved the current autosaved project until a fresh editor state has been restored successfully.
 - Matched the YouTube banner safe-area guide to the exact 1546 × 423 px central area and clarified which content should stay inside it.
-- Kept Logo and YouTube Banner background blending at Normal in both preview and export instead of allowing the text-behind-image blend setting to override the mode.
+- Restored Image Blend control behavior in Logo and YouTube Banner while keeping preview and export compositing identical.
 - Darkened Logo and YouTube Banner sample or uploaded image backgrounds consistently in preview and export while preserving the Text Behind Image treatment.
 
 ## Improved
