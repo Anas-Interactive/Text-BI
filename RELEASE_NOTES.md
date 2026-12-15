@@ -4,12 +4,18 @@
 
 ## Added
 
+- Added editable text layers with add, duplicate, delete, reorder, drag-to-position, numeric coordinates, alignment, grid snapping, and per-layer fill, outline, shadow, opacity, font, and letter-spacing settings.
+- Added a New project action that optionally prompts users to save first and resets the canvas, autosave draft, and undo/redo history.
+- Added local browser draft autosave and recovery, plus PNG/JPEG export previews with actual pixel dimensions, file size, and transparent-logo handling.
+- Replaced the visible Undo/Redo labels with icon-only controls while retaining accessible names and keyboard shortcuts.
 - Added bounded undo/redo history with keyboard shortcuts, image positioning and zoom/crop controls matched in PNG exports, and importable/exportable project JSON files.
 - Added four customizable design presets while preserving the original sample images, plus a sticky mobile project toolbar and larger touch targets.
 - Added focused landing pages for YouTube banners, text logos, and text-behind-image designs, plus a mapped set of candidate search queries.
 - Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
 - Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
+- Added a branded SVG favicon linked from the editor and all three SEO landing pages.
+- Added horizontal and vertical text-position sliders alongside precise numeric controls, improved pointer dragging with a clear grab/grabbing cursor, and grouped the editor controls into responsive cards.
 - Added a 1024 × 1024 px logo canvas with transparent PNG background support.
 - Added a 2560 × 1440 px YouTube banner canvas with a safe-area preview guide and optional subtitle.
 - Added editable font styles, color backgrounds, and mode-aware canvas size labels.
@@ -17,10 +23,13 @@
 
 ## Fixed
 
+- Applied selected fonts to the visible text glyphs, enabled dragging text above background images, and synchronized position sliders with dragging and numeric edits.
 - Made PNG generation wait for valid image data and report load/export failures instead of silently continuing.
 - Added cross-origin image loading for sample photos and high-resolution, correctly sized canvas exports.
 - Matched export font families, text baseline, opacity, and image blend mode to the live preview, and corrected gradient direction.
 - Updated the export preview and downloaded file to use the same rendered canvas.
+- Matched exported outline width and color to the selected layer's computed text-stroke style.
+- Preserved the current autosaved project until a fresh editor state has been restored successfully.
 
 ## Improved
 
@@ -29,4 +38,7 @@
 - Updated page metadata and WebApplication structured data to describe the banner-maker and logo-maker features clearly.
 - Refreshed the responsive editor layout, keyboard access, focus visibility, and reduced-motion behavior.
 - Balanced color groups for short titles and disabled the unused second group for one-character titles.
+- Explained the difference between letter-group split colors and smooth gradients, and clarified how image positioning and zoom framing work.
+- Kept image position sliders usable in both directions with a small base crop and matching export framing.
+- Enlarged the export preview so text effects are easier to compare with the editor canvas.
 - Kept uploaded images local to the browser and reject unsupported or oversized uploads with a visible message.
