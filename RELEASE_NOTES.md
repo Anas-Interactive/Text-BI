@@ -30,6 +30,7 @@
 - Updated the export preview and downloaded file to use the same rendered canvas.
 - Matched exported outline width and color to the selected layer's computed text-stroke style.
 - Preserved the current autosaved project until a fresh editor state has been restored successfully.
+- Matched the YouTube banner safe-area guide to the exact 1546 × 423 px central area and clarified which content should stay inside it.
 
 ## Improved
 
