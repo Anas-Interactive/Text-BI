@@ -5,6 +5,7 @@
 ## Added
 
 - Added editable text layers with add, duplicate, delete, reorder, drag-to-position, numeric coordinates, alignment, grid snapping, and per-layer fill, outline, shadow, opacity, font, and letter-spacing settings.
+- Added an image-filled wallpaper text-mask option with transparent space outside the letters, plus a top-bar shortcut that scrolls to image export.
 - Added a New project action that optionally prompts users to save first and resets the canvas, autosave draft, and undo/redo history.
 - Added local browser draft autosave and recovery, plus PNG/JPEG export previews with actual pixel dimensions, file size, and transparent-logo handling.
 - Replaced the visible Undo/Redo labels with icon-only controls while retaining accessible names and keyboard shortcuts.
