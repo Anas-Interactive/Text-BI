@@ -209,6 +209,10 @@
             color: #fff;
         }
 
+        .canvas-instructions {
+            margin: -4px 0 8px;
+        }
+
         .editor-status {
             min-height: 1.5em;
             margin: 0 0 12px;
@@ -314,30 +318,27 @@
             background-image: linear-gradient(135deg, var(--design-color-one, #FFD700), var(--design-color-two, #00BFFF));
         }
 
-        .image-container[data-mode="behind"][data-text-mask="true"] {
+        .image-container[data-mode="behind"][data-text-mask="true"][data-background="transparent"] {
             background-color: #1e293b;
             background-image: linear-gradient(45deg, #ffffff12 25%, transparent 25%), linear-gradient(-45deg, #ffffff12 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ffffff12 75%), linear-gradient(-45deg, transparent 75%, #ffffff12 75%);
             background-size: 24px 24px;
             background-position: 0 0, 0 12px, 12px -12px, -12px 0;
         }
 
+        .image-container[data-mode="behind"][data-text-mask="true"][data-background="transparent"] .uploaded-image,
+        .image-container[data-mode="behind"][data-text-mask="true"][data-background="solid"] .uploaded-image,
+        .image-container[data-mode="behind"][data-text-mask="true"][data-background="gradient"] .uploaded-image {
+            display: block;
+        }
+
         .image-container[data-mode="behind"][data-text-mask="true"] .uploaded-image {
-            mix-blend-mode: normal;
+            opacity: var(--wallpaper-mask-image-opacity, 1);
             -webkit-mask-repeat: no-repeat;
             -webkit-mask-position: 0 0;
             -webkit-mask-size: 100% 100%;
             mask-repeat: no-repeat;
             mask-position: 0 0;
             mask-size: 100% 100%;
-        }
-
-        .image-container[data-mode="behind"][data-text-mask="true"] .text-layer-surface > *,
-        .image-container[data-mode="behind"][data-text-mask="true"] .text-layer-surface > * > span {
-            color: transparent !important;
-            -webkit-text-fill-color: transparent !important;
-            -webkit-text-stroke-color: transparent !important;
-            text-shadow: none !important;
-            background-image: none !important;
         }
 
         .image-container[data-mode="banner"] .text-behind {
@@ -932,6 +933,12 @@
         
         .btn-apply:hover {
             background-color: #E6C200;
+        }
+
+        .font-upload-btn {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 10px;
         }
         
         .color-controls {
@@ -1626,12 +1633,13 @@
         <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
 
         <div class="workspace-grid" id="workspaceGrid" data-mode="behind">
-            <section class="preview-column" aria-label="Live design preview">
+            <section class="preview-column" aria-label="Interactive design canvas">
                 <p class="canvas-caption">
-                    <span><strong id="previewLabel">Wallpaper preview</strong></span>
+                    <span><strong id="previewLabel">Wallpaper canvas</strong></span>
                     <span id="canvasDimensions">Detecting device resolution…</span>
                 </p>
-        <div class="image-container" id="screenshotContainer" data-mode="behind" data-background="image" role="img" aria-label="Live design preview">
+                <p class="helper-text canvas-instructions">Drag text on the canvas to move it, or select a layer to edit it.</p>
+        <div class="image-container" id="screenshotContainer" data-mode="behind" data-background="image" role="group" aria-label="Editable design canvas">
             <div class="text-layer-surface" id="textLayersSurface">
                 <div class="text-behind text-layer" id="textBehind" data-layer-id="title" role="button" tabindex="0" aria-label="Title text layer">
                     <span class="text-part1" id="textPart1">TEXT</span>
@@ -1687,7 +1695,28 @@
                     <input type="checkbox" id="wallpaperImageTextMask">
                     Show the image only inside the text
                 </label>
-                <p class="helper-text">The image outside your text becomes transparent. PNG keeps transparency; JPEG uses white outside the letters.</p>
+                <div id="wallpaperMaskImageOpacityControl" hidden>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <label for="wallpaperMaskImageOpacity">Image opacity inside text</label>
+                            <span id="wallpaperMaskImageOpacityValue">100%</span>
+                        </div>
+                        <input class="slider" id="wallpaperMaskImageOpacity" type="range" min="0" max="100" value="100" aria-label="Image opacity inside text">
+                    </div>
+                </div>
+                <div id="wallpaperMaskBackgroundControls" hidden>
+                    <label class="field-label" for="wallpaperMaskBackgroundMode">Background outside the text</label>
+                    <select class="field-select" id="wallpaperMaskBackgroundMode">
+                        <option value="transparent">Transparent</option>
+                        <option value="solid">Solid color</option>
+                        <option value="gradient">Text color gradient</option>
+                    </select>
+                    <div id="wallpaperMaskSolidColorControl" hidden>
+                        <label class="field-label" for="wallpaperMaskBackgroundColor" style="margin-top: 14px;">Background color</label>
+                        <input class="field-color" id="wallpaperMaskBackgroundColor" type="color" value="#172554">
+                    </div>
+                </div>
+                <p class="helper-text">Adjust image opacity to blend the photo with your text colors while keeping it clipped inside the letters. Choose a solid or gradient background outside the text, or keep it transparent for PNG.</p>
             </div>
 
             <div class="control-group creative-controls logo-controls banner-controls">
@@ -1760,6 +1789,11 @@
                     <option value="Georgia, serif">Classic serif</option>
                     <option value="'Trebuchet MS', sans-serif">Rounded sans</option>
                 </select>
+                <button class="btn-apply font-upload-btn" id="uploadFontBtn" type="button">
+                    <i class="fas fa-upload" aria-hidden="true"></i> Upload your font
+                </button>
+                <input class="hidden" id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+                <p class="helper-text">Use TTF, OTF, WOFF, or WOFF2 fonts (up to 5 MB each, 10 MB total). Fonts are included when you save a project.</p>
             </div>
             
             <div class="control-group" id="textContentControls">
@@ -2115,6 +2149,8 @@
         const backgroundColorInput = document.getElementById('backgroundColor');
         const designSubtitle = document.getElementById('designSubtitle');
         const fontFamilyInput = document.getElementById('fontFamily');
+        const uploadFontBtn = document.getElementById('uploadFontBtn');
+        const fontUploadInput = document.getElementById('fontUpload');
         const undoBtn = document.getElementById('undoBtn');
         const redoBtn = document.getElementById('redoBtn');
         const saveProjectBtn = document.getElementById('saveProjectBtn');
@@ -2124,6 +2160,13 @@
         const exportJumpBtn = document.getElementById('exportJumpBtn');
         const imageFramingControls = document.getElementById('imageFramingControls');
         const wallpaperImageTextMaskInput = document.getElementById('wallpaperImageTextMask');
+        const wallpaperMaskImageOpacityControl = document.getElementById('wallpaperMaskImageOpacityControl');
+        const wallpaperMaskImageOpacityInput = document.getElementById('wallpaperMaskImageOpacity');
+        const wallpaperMaskImageOpacityValue = document.getElementById('wallpaperMaskImageOpacityValue');
+        const wallpaperMaskBackgroundControls = document.getElementById('wallpaperMaskBackgroundControls');
+        const wallpaperMaskBackgroundModeInput = document.getElementById('wallpaperMaskBackgroundMode');
+        const wallpaperMaskSolidColorControl = document.getElementById('wallpaperMaskSolidColorControl');
+        const wallpaperMaskBackgroundColorInput = document.getElementById('wallpaperMaskBackgroundColor');
         const imagePositionXInput = document.getElementById('imagePositionX');
         const imagePositionYInput = document.getElementById('imagePositionY');
         const imageZoomInput = document.getElementById('imageZoom');
@@ -2143,6 +2186,107 @@
         let currentText = "TEXTBİ";
         let color1 = "#FFD700"; // Yellow for first part
         let color2 = "#00BFFF"; // Blue for second part
+        let customFonts = [];
+        let loadedCustomFontFaces = new Map();
+        let customFontSequence = 0;
+        const maximumCustomFontCount = 5;
+        const maximumCustomFontBytes = 5 * 1024 * 1024;
+        const maximumCustomFontTotalBytes = 10 * 1024 * 1024;
+        const customFontMimeTypes = {
+            ttf: 'font/ttf',
+            otf: 'font/otf',
+            woff: 'font/woff',
+            woff2: 'font/woff2'
+        };
+        function getCustomFontCssFamily(id) {
+            return `"TextBI Custom ${id}"`;
+        }
+
+        function isSupportedFontFamily(fontFamily, fonts) {
+            const builtInFont = Array.from(fontFamilyInput.options).some((option) =>
+                !option.dataset.customFontId && option.value === fontFamily
+            );
+            return builtInFont || fonts.some((font) => getCustomFontCssFamily(font.id) === fontFamily);
+        }
+
+        async function setCustomFonts(fonts) {
+            const nextFaces = new Map();
+            try {
+                for (const font of fonts) {
+                    const face = new FontFace(
+                        `TextBI Custom ${font.id}`,
+                        `url("${font.dataUrl}")`
+                    );
+                    await face.load();
+                    document.fonts.add(face);
+                    nextFaces.set(font.id, face);
+                }
+            } catch (error) {
+                nextFaces.forEach((face) => document.fonts.delete(face));
+                throw new Error(`The font "${fonts[nextFaces.size] ? fonts[nextFaces.size].name : ''}" could not be loaded.`);
+            }
+
+            loadedCustomFontFaces.forEach((face) => document.fonts.delete(face));
+            Array.from(fontFamilyInput.querySelectorAll('option[data-custom-font-id]'))
+                .forEach((option) => option.remove());
+            fonts.forEach((font) => {
+                const option = document.createElement('option');
+                option.value = getCustomFontCssFamily(font.id);
+                option.textContent = `${font.name} (uploaded)`;
+                option.dataset.customFontId = font.id;
+                fontFamilyInput.appendChild(option);
+            });
+            customFonts = fonts.map((font) => Object.assign({}, font));
+            loadedCustomFontFaces = nextFaces;
+        }
+
+        async function uploadCustomFont(file) {
+            const extension = file.name.split('.').pop().toLowerCase();
+            if (!Object.prototype.hasOwnProperty.call(customFontMimeTypes, extension)) {
+                throw new Error('Choose a TTF, OTF, WOFF, or WOFF2 font file.');
+            }
+            if (file.size > maximumCustomFontBytes) {
+                throw new Error('Font files must be no larger than 5 MB.');
+            }
+            if (customFonts.length >= maximumCustomFontCount) {
+                throw new Error('You can upload up to 5 custom fonts in one project.');
+            }
+            const currentTotalBytes = customFonts.reduce((total, font) => total + font.size, 0);
+            if (currentTotalBytes + file.size > maximumCustomFontTotalBytes) {
+                throw new Error('Custom fonts in one project cannot exceed 10 MB total.');
+            }
+
+            const rawDataUrl = await readBlobAsDataUrl(file);
+            const encodedData = rawDataUrl.slice(rawDataUrl.indexOf(',') + 1);
+            const dataUrl = `data:${customFontMimeTypes[extension]};base64,${encodedData}`;
+            const id = `font-${Date.now().toString(36)}-${customFontSequence++}`;
+            const font = {
+                id,
+                name: file.name.slice(0, 120),
+                size: file.size,
+                dataUrl
+            };
+            const face = new FontFace(`TextBI Custom ${id}`, `url("${dataUrl}")`);
+            try {
+                await face.load();
+            } catch (error) {
+                throw new Error('This font file could not be read. Try a valid TTF, OTF, WOFF, or WOFF2 file.');
+            }
+
+            document.fonts.add(face);
+            loadedCustomFontFaces.set(id, face);
+            customFonts.push(font);
+            const option = document.createElement('option');
+            option.value = getCustomFontCssFamily(id);
+            option.textContent = `${font.name} (uploaded)`;
+            option.dataset.customFontId = id;
+            fontFamilyInput.appendChild(option);
+            fontFamilyInput.value = option.value;
+            updateDesignFontFamily();
+            updateTextSize();
+            recordHistoryState();
+            setEditorStatus(`Uploaded "${font.name}". It is ready to use in this project.`);
+        }
         function createDefaultTextLayers() {
             return [
                 {
@@ -2619,21 +2763,35 @@
         }
 
         function updateCanvasBackground() {
-            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
             const textMaskEnabled = currentMode === 'behind' && wallpaperImageTextMaskInput.checked;
+            const background = currentMode === 'behind'
+                ? (textMaskEnabled ? wallpaperMaskBackgroundModeInput.value : 'image')
+                : backgroundModeInput.value;
             screenshotContainer.dataset.background = background;
             screenshotContainer.dataset.textMask = String(textMaskEnabled);
-            screenshotContainer.style.setProperty('--design-background', backgroundColorInput.value);
+            screenshotContainer.style.setProperty(
+                '--design-background',
+                textMaskEnabled ? wallpaperMaskBackgroundColorInput.value : backgroundColorInput.value
+            );
             screenshotContainer.style.setProperty('--design-color-one', getTitleLayer().color1);
             screenshotContainer.style.setProperty('--design-color-two', getTitleLayer().color2);
             if (currentMode === 'banner' && background === 'transparent') {
                 backgroundModeInput.value = 'gradient';
                 screenshotContainer.dataset.background = 'gradient';
             }
-            imageFramingControls.hidden = screenshotContainer.dataset.background !== 'image';
-            blendModeSlider.disabled = textMaskEnabled;
+            imageFramingControls.hidden = screenshotContainer.dataset.background !== 'image' && !textMaskEnabled;
+            wallpaperMaskImageOpacityControl.hidden = !textMaskEnabled;
+            wallpaperMaskBackgroundControls.hidden = !textMaskEnabled;
+            wallpaperMaskSolidColorControl.hidden = !textMaskEnabled || wallpaperMaskBackgroundModeInput.value !== 'solid';
+            updateWallpaperMaskImageOpacity();
             updateBlendMode();
             updateWallpaperTextMaskPreview();
+        }
+
+        function updateWallpaperMaskImageOpacity() {
+            const opacity = Number(wallpaperMaskImageOpacityInput.value);
+            wallpaperMaskImageOpacityValue.textContent = `${opacity}%`;
+            screenshotContainer.style.setProperty('--wallpaper-mask-image-opacity', String(opacity / 100));
         }
 
         function setEditorMode(mode) {
@@ -2645,9 +2803,9 @@
             });
 
             const labels = {
-                behind: { title: 'Wallpaper preview', dimensions: '' },
-                logo: { title: 'Logo preview', dimensions: '1024 × 1024 px' },
-                banner: { title: 'YouTube banner preview', dimensions: '2560 × 1440 px' }
+                behind: { title: 'Wallpaper canvas', dimensions: '' },
+                logo: { title: 'Logo canvas', dimensions: '1024 × 1024 px' },
+                banner: { title: 'YouTube banner canvas', dimensions: '2560 × 1440 px' }
             };
             previewLabel.textContent = labels[mode].title;
             if (mode === 'behind') {
@@ -2677,6 +2835,7 @@
                 textOpacity: String(Math.round(title.opacity * 100)),
                 blendMode: blendModeSlider.value,
                 fontFamily: title.fontFamily,
+                customFonts: customFonts.map((font) => Object.assign({}, font)),
                 backgroundMode: backgroundModeInput.value,
                 backgroundColor: backgroundColorInput.value,
                 tagline: subtitle ? subtitle.text : '',
@@ -2688,6 +2847,9 @@
                 imagePositionY: imagePositionYInput.value,
                 imageZoom: imageZoomInput.value,
                 wallpaperImageTextMask: wallpaperImageTextMaskInput.checked,
+                wallpaperMaskImageOpacity: wallpaperMaskImageOpacityInput.value,
+                wallpaperMaskBackgroundMode: wallpaperMaskBackgroundModeInput.value,
+                wallpaperMaskBackgroundColor: wallpaperMaskBackgroundColorInput.value,
                 wallpaperWidth: wallpaperSize.width,
                 wallpaperHeight: wallpaperSize.height,
                 designPreset: activePreset ? activePreset.dataset.preset : ''
@@ -2754,6 +2916,7 @@
             isRestoringHistory = true;
             updateHistoryButtons();
             try {
+                await setCustomFonts(state.customFonts || []);
                 if (uploadedImage.getAttribute('src') !== state.imageSource) {
                     await setImageSource(state.imageSource);
                 }
@@ -2789,6 +2952,11 @@
                 imagePositionYInput.value = state.imagePositionY;
                 imageZoomInput.value = state.imageZoom;
                 wallpaperImageTextMaskInput.checked = state.wallpaperImageTextMask === true;
+                wallpaperMaskImageOpacityInput.value = state.wallpaperMaskImageOpacity === undefined
+                    ? '100'
+                    : String(state.wallpaperMaskImageOpacity);
+                wallpaperMaskBackgroundModeInput.value = state.wallpaperMaskBackgroundMode || 'transparent';
+                wallpaperMaskBackgroundColorInput.value = state.wallpaperMaskBackgroundColor || '#172554';
                 wallpaperSize = {
                     width: Number(state.wallpaperWidth) || getDeviceWallpaperSize().width,
                     height: Number(state.wallpaperHeight) || getDeviceWallpaperSize().height
@@ -3165,6 +3333,12 @@
                 updateCanvasBackground();
                 recordHistoryState();
             });
+            wallpaperMaskImageOpacityInput.addEventListener('input', updateWallpaperMaskImageOpacity);
+            wallpaperMaskBackgroundModeInput.addEventListener('change', () => {
+                updateCanvasBackground();
+                recordHistoryState();
+            });
+            wallpaperMaskBackgroundColorInput.addEventListener('input', updateCanvasBackground);
             imagePositionXInput.addEventListener('input', updateImageFraming);
             imagePositionYInput.addEventListener('input', updateImageFraming);
             imageZoomInput.addEventListener('input', updateImageFraming);
@@ -3177,6 +3351,22 @@
             fontFamilyInput.addEventListener('change', () => {
                 updateDesignFontFamily();
                 updateTextSize();
+            });
+            uploadFontBtn.addEventListener('click', () => fontUploadInput.click());
+            fontUploadInput.addEventListener('change', async () => {
+                const file = fontUploadInput.files[0];
+                if (!file) {
+                    return;
+                }
+                uploadFontBtn.disabled = true;
+                try {
+                    await uploadCustomFont(file);
+                } catch (error) {
+                    setEditorStatus(error.message || 'The font could not be uploaded.', true);
+                } finally {
+                    uploadFontBtn.disabled = false;
+                    fontUploadInput.value = '';
+                }
             });
             exportFormatInput.addEventListener('change', async () => {
                 if (isExporting) {
@@ -3471,9 +3661,7 @@
         function updateBlendMode() {
             const blendIndex = parseInt(blendModeSlider.value, 10) - 1;
             blendValue.textContent = blendLabels[blendIndex];
-            uploadedImage.style.mixBlendMode = currentMode === 'behind' && wallpaperImageTextMaskInput.checked
-                ? 'normal'
-                : getActiveBlendMode();
+            uploadedImage.style.mixBlendMode = getActiveBlendMode();
         }
 
         function getActiveBlendMode() {
@@ -3484,7 +3672,7 @@
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result);
-                reader.onerror = () => reject(new Error('The image could not be added to the project file.'));
+                reader.onerror = () => reject(new Error('The file could not be added to the project.'));
                 reader.readAsDataURL(blob);
             });
         }
@@ -3600,6 +3788,9 @@
                 image: image
             };
             const projectBlob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
+            if (projectBlob.size > 50 * 1024 * 1024) {
+                throw new Error('This project is larger than the 50 MB save limit. Remove some custom fonts or use a smaller image.');
+            }
             const downloadUrl = URL.createObjectURL(projectBlob);
             const link = document.createElement('a');
             const safeTitle = state.text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design';
@@ -3627,6 +3818,7 @@
                 textOpacity: String(Math.round(title.opacity * 100)),
                 blendMode: blendModeSlider.defaultValue,
                 fontFamily: title.fontFamily,
+                customFonts: [],
                 backgroundMode: backgroundModeInput.options[0].value,
                 backgroundColor: backgroundColorInput.defaultValue,
                 tagline: subtitle.text,
@@ -3637,6 +3829,9 @@
                 imagePositionX: imagePositionXInput.defaultValue,
                 imagePositionY: imagePositionYInput.defaultValue,
                 imageZoom: imageZoomInput.defaultValue,
+                wallpaperMaskImageOpacity: '100',
+                wallpaperMaskBackgroundMode: 'transparent',
+                wallpaperMaskBackgroundColor: wallpaperMaskBackgroundColorInput.defaultValue,
                 wallpaperWidth: wallpaperSize.width,
                 wallpaperHeight: wallpaperSize.height,
                 designPreset: ''
@@ -3722,7 +3917,35 @@
             if (!['image', 'gradient', 'solid', 'transparent'].includes(state.backgroundMode)) {
                 throw new Error('The project contains an unsupported background style.');
             }
-            if (!Array.from(fontFamilyInput.options).some((option) => option.value === state.fontFamily)) {
+            const projectFonts = state.customFonts === undefined ? [] : state.customFonts;
+            if (!Array.isArray(projectFonts) || projectFonts.length > maximumCustomFontCount) {
+                throw new Error('The project contains an invalid custom-font list.');
+            }
+            const fontIds = new Set();
+            let totalFontBytes = 0;
+            projectFonts.forEach((font) => {
+                if (!font || typeof font !== 'object' ||
+                    typeof font.id !== 'string' || !/^font-[a-z0-9-]{1,60}$/i.test(font.id) ||
+                    fontIds.has(font.id) ||
+                    typeof font.name !== 'string' || !font.name.trim() || font.name.length > 120 ||
+                    !Number.isInteger(font.size) || font.size < 1 || font.size > maximumCustomFontBytes ||
+                    typeof font.dataUrl !== 'string' ||
+                    !/^data:font\/(?:ttf|otf|woff|woff2);base64,[A-Za-z0-9+/]+=*$/.test(font.dataUrl)) {
+                    throw new Error('The project contains an invalid custom font.');
+                }
+                const encodedFontData = font.dataUrl.slice(font.dataUrl.indexOf(',') + 1);
+                const paddingLength = encodedFontData.endsWith('==') ? 2 : encodedFontData.endsWith('=') ? 1 : 0;
+                const decodedFontBytes = Math.floor(encodedFontData.length * 3 / 4) - paddingLength;
+                if (decodedFontBytes !== font.size) {
+                    throw new Error('A custom font in this project has invalid file data.');
+                }
+                totalFontBytes += font.size;
+                fontIds.add(font.id);
+            });
+            if (totalFontBytes > maximumCustomFontTotalBytes) {
+                throw new Error('Custom fonts in this project exceed the 10 MB total limit.');
+            }
+            if (!isSupportedFontFamily(state.fontFamily, projectFonts)) {
                 throw new Error('The project contains an unsupported font.');
             }
 
@@ -3772,7 +3995,7 @@
                         numeric[5] < 0 || numeric[5] > 12 ||
                         numeric[6] < 0 || numeric[6] > 32 ||
                         typeof layer.shadowEnabled !== 'boolean' ||
-                        !Array.from(fontFamilyInput.options).some((option) => option.value === layer.fontFamily)) {
+                        !isSupportedFontFamily(layer.fontFamily, projectFonts)) {
                         throw new Error('A text layer contains an invalid position or effect setting.');
                     }
                     return Object.assign({}, layer, {
@@ -3802,10 +4025,11 @@
                 { key: 'blendMode', input: blendModeSlider },
                 { key: 'imagePositionX', input: imagePositionXInput },
                 { key: 'imagePositionY', input: imagePositionYInput },
-                { key: 'imageZoom', input: imageZoomInput }
+                { key: 'imageZoom', input: imageZoomInput },
+                { key: 'wallpaperMaskImageOpacity', input: wallpaperMaskImageOpacityInput, defaultValue: 100 }
             ];
-            numericFields.forEach(({ key, input }) => {
-                const value = Number(state[key]);
+            numericFields.forEach(({ key, input, defaultValue }) => {
+                const value = Number(state[key] === undefined ? defaultValue : state[key]);
                 if (!Number.isFinite(value) || value < Number(input.min) || value > Number(input.max)) {
                     throw new Error(`The project contains an invalid ${key} setting.`);
                 }
@@ -3815,6 +4039,15 @@
             const wallpaperHeight = state.wallpaperHeight === undefined ? getDeviceWallpaperSize().height : Number(state.wallpaperHeight);
             if (state.wallpaperImageTextMask !== undefined && typeof state.wallpaperImageTextMask !== 'boolean') {
                 throw new Error('The project contains an invalid wallpaper text-mask setting.');
+            }
+            const wallpaperMaskBackgroundMode = state.wallpaperMaskBackgroundMode === undefined
+                ? 'transparent'
+                : state.wallpaperMaskBackgroundMode;
+            const wallpaperMaskBackgroundColor = state.wallpaperMaskBackgroundColor === undefined
+                ? '#172554'
+                : validateHexColor(state.wallpaperMaskBackgroundColor);
+            if (!['transparent', 'solid', 'gradient'].includes(wallpaperMaskBackgroundMode) || !wallpaperMaskBackgroundColor) {
+                throw new Error('The project contains an invalid wallpaper text-mask background.');
             }
             if (!Number.isInteger(wallpaperWidth) || !Number.isInteger(wallpaperHeight) ||
                 wallpaperWidth < 1 || wallpaperWidth > maximumWallpaperDimension ||
@@ -3849,6 +4082,12 @@
                     snapToGrid: state.snapToGrid !== false,
                     showSafeArea: state.showSafeArea !== false,
                     wallpaperImageTextMask: state.wallpaperImageTextMask === true,
+                    wallpaperMaskImageOpacity: String(state.wallpaperMaskImageOpacity === undefined
+                        ? 100
+                        : state.wallpaperMaskImageOpacity),
+                    wallpaperMaskBackgroundMode,
+                    wallpaperMaskBackgroundColor,
+                    customFonts: projectFonts.map((font) => Object.assign({}, font)),
                     wallpaperWidth,
                     wallpaperHeight
                 })
@@ -3879,8 +4118,8 @@
                 return;
             }
             try {
-                if (file.size > 30 * 1024 * 1024) {
-                    throw new Error('Project files must be no larger than 30 MB.');
+                if (file.size > 50 * 1024 * 1024) {
+                    throw new Error('Project files must be no larger than 50 MB.');
                 }
                 const project = JSON.parse(await file.text());
                 const validatedProject = validateProjectFile(project);
@@ -4319,7 +4558,7 @@
             const y = rect.top - containerRect.top + rect.height / 2 + fontSize / 8;
             const computedStrokeWidth = parseFloat(style.webkitTextStrokeWidth);
             context.save();
-            context.globalAlpha = layer.opacity;
+            context.globalAlpha = maskOnly ? 1 : layer.opacity;
             context.font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
             context.textAlign = 'center';
             context.textBaseline = 'middle';
@@ -4484,6 +4723,8 @@
 
             context.save();
             context.setTransform(1, 0, 0, 1, 0, 0);
+            context.globalCompositeOperation = getActiveBlendMode();
+            context.globalAlpha = Number(wallpaperMaskImageOpacityInput.value) / 100;
             context.drawImage(maskedImageCanvas, 0, 0);
             context.restore();
         }
@@ -4493,29 +4734,20 @@
             const previewWidth = Math.max(1, containerRect.width);
             const previewHeight = Math.max(1, containerRect.height);
             const scale = width / previewWidth;
-            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
             const imageTextMask = currentMode === 'behind' && wallpaperImageTextMaskInput.checked;
+            const background = currentMode === 'behind'
+                ? (imageTextMask ? wallpaperMaskBackgroundModeInput.value : 'image')
+                : backgroundModeInput.value;
             const containerStyle = getComputedStyle(screenshotContainer);
 
             hiddenCtx.save();
             hiddenCtx.scale(scale, scale);
             hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
 
-            if (imageTextMask && format === 'image/jpeg') {
+            if (background === 'transparent' && format === 'image/jpeg') {
                 hiddenCtx.fillStyle = '#FFFFFF';
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
-            } else if (format === 'image/jpeg' && background === 'transparent') {
-                hiddenCtx.fillStyle = '#FFFFFF';
-                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
-            } else if (imageTextMask) {
-                hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
-            } else if (currentMode === 'behind') {
-                hiddenCtx.fillStyle = containerStyle.backgroundColor;
-                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
-            } else if (background === 'image') {
-                hiddenCtx.fillStyle = containerStyle.backgroundColor;
-                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
-            } else if (background === 'solid') {
+            } else if (background === 'solid' || background === 'image') {
                 hiddenCtx.fillStyle = containerStyle.backgroundColor;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
             } else if (background === 'gradient') {
@@ -4524,13 +4756,14 @@
                 gradient.addColorStop(1, getTitleLayer().color2);
                 hiddenCtx.fillStyle = gradient;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
-            } else if (background !== 'image' && background !== 'transparent') {
+            } else if (background !== 'transparent' && background !== 'image') {
                 hiddenCtx.restore();
                 throw new Error('Choose a supported canvas background style.');
             }
 
             if (currentMode === 'behind') {
                 if (imageTextMask) {
+                    drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
                     drawImageInsideText(hiddenCtx, containerRect, previewWidth, previewHeight);
                 } else {
                     drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
@@ -4557,8 +4790,10 @@
                 : currentMode === 'logo'
                     ? [1024, 1024]
                     : [2560, 1440];
-            const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
-            if (background === 'image') {
+            const background = currentMode === 'behind'
+                ? (wallpaperImageTextMaskInput.checked ? wallpaperMaskBackgroundModeInput.value : 'image')
+                : backgroundModeInput.value;
+            if (currentMode === 'behind' || background === 'image') {
                 await waitForUploadedImage();
             }
 
@@ -4584,7 +4819,9 @@
             exportPreviewUrl = URL.createObjectURL(blob);
             exportPreview.src = exportPreviewUrl;
             const formatLabel = exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG';
-            const transparencyNote = currentMode === 'behind' && wallpaperImageTextMaskInput.checked
+            const transparencyNote = currentMode === 'behind' &&
+                wallpaperImageTextMaskInput.checked &&
+                wallpaperMaskBackgroundModeInput.value === 'transparent'
                 ? (formatLabel === 'PNG' ? ' · transparent outside text' : ' · white outside text')
                 : currentMode === 'logo' && backgroundModeInput.value === 'transparent'
                     ? (formatLabel === 'PNG' ? ' · transparent background' : ' · white background for JPEG')
