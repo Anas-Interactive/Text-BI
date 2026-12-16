@@ -315,6 +315,32 @@
             background-image: linear-gradient(135deg, var(--design-color-one, #FFD700), var(--design-color-two, #00BFFF));
         }
 
+        .image-container[data-mode="behind"][data-text-mask="true"] {
+            background-color: #1e293b;
+            background-image: linear-gradient(45deg, #ffffff12 25%, transparent 25%), linear-gradient(-45deg, #ffffff12 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ffffff12 75%), linear-gradient(-45deg, transparent 75%, #ffffff12 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        }
+
+        .image-container[data-mode="behind"][data-text-mask="true"] .uploaded-image {
+            mix-blend-mode: normal;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: 0 0;
+            -webkit-mask-size: 100% 100%;
+            mask-repeat: no-repeat;
+            mask-position: 0 0;
+            mask-size: 100% 100%;
+        }
+
+        .image-container[data-mode="behind"][data-text-mask="true"] .text-layer-surface > *,
+        .image-container[data-mode="behind"][data-text-mask="true"] .text-layer-surface > * > span {
+            color: transparent !important;
+            -webkit-text-fill-color: transparent !important;
+            -webkit-text-stroke-color: transparent !important;
+            text-shadow: none !important;
+            background-image: none !important;
+        }
+
         .image-container[data-mode="banner"] .text-behind {
             top: 28%;
             height: 45%;
@@ -600,7 +626,7 @@
         }
 
         .toolbar-group--project .btn {
-            flex: 1 1 0;
+            flex: 1 1 auto;
             white-space: nowrap;
         }
 
@@ -616,6 +642,24 @@
 
         .editor-toolbar .btn-secondary:hover:not(:disabled) {
             background: rgba(255, 255, 255, 0.16);
+        }
+
+        .export-jump-btn i {
+            display: inline-block;
+            animation: export-arrow-bounce 1.1s ease-in-out infinite;
+        }
+
+        @keyframes export-arrow-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .wallpaper-controls {
+            display: none;
+        }
+
+        #workspaceGrid[data-mode="behind"] .wallpaper-controls {
+            display: block;
         }
 
         .project-file-input {
@@ -1406,6 +1450,7 @@
                 position: sticky;
                 top: 8px;
                 z-index: 30;
+                flex-wrap: wrap;
                 max-width: 100%;
                 padding: 6px;
                 border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1424,6 +1469,18 @@
             .toolbar-group--project .btn {
                 padding-inline: 5px;
                 font-size: 0.78rem;
+            }
+
+            #saveProjectBtn .save-project-label {
+                display: none;
+            }
+
+            #saveProjectBtn::after {
+                content: 'JSON';
+            }
+
+            .toolbar-group--project {
+                flex: 1 1 100%;
             }
 
             .logo {
@@ -1560,9 +1617,10 @@
                 <button class="btn btn-secondary" id="redoBtn" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd+Y)" disabled><i class="fas fa-redo" aria-hidden="true"></i></button>
             </div>
             <div class="toolbar-group toolbar-group--project" role="group" aria-label="Project files">
-                <button class="btn btn-secondary" id="saveProjectBtn" type="button"><i class="fas fa-save" aria-hidden="true"></i> Save</button>
+                <button class="btn btn-secondary" id="saveProjectBtn" type="button" aria-label="Save project as JSON" title="Save this editable project as a JSON file"><i class="fas fa-save" aria-hidden="true"></i> <span class="save-project-label">Save JSON</span></button>
                 <button class="btn btn-secondary" id="openProjectBtn" type="button"><i class="fas fa-folder-open" aria-hidden="true"></i> Open</button>
                 <button class="btn btn-secondary" id="newProjectBtn" type="button" aria-label="Start a new project" title="Start a new project"><i class="fas fa-file" aria-hidden="true"></i> New</button>
+                <button class="btn btn-secondary export-jump-btn" id="exportJumpBtn" type="button" aria-label="Scroll to Export Image" title="Scroll down to Export Image"><i class="fas fa-arrow-down" aria-hidden="true"></i> Export</button>
             </div>
         </div>
         <input class="project-file-input" id="projectFileInput" type="file" accept=".json,application/json">
@@ -1622,6 +1680,15 @@
                 </div>
                 <button class="framing-reset" id="resetImageFraming" type="button">Reset framing</button>
                 <p class="helper-text" id="imageFramingHelp">Move the image with either position slider. Zoom adds more crop room for precise framing.</p>
+            </div>
+
+            <div class="control-group wallpaper-controls">
+                <h2><i class="fas fa-font" aria-hidden="true"></i> Image-filled text</h2>
+                <label class="inline-toggle" for="wallpaperImageTextMask">
+                    <input type="checkbox" id="wallpaperImageTextMask">
+                    Show the image only inside the text
+                </label>
+                <p class="helper-text">The image outside your text becomes transparent. PNG keeps transparency; JPEG uses white outside the letters.</p>
             </div>
 
             <div class="control-group creative-controls logo-controls banner-controls">
@@ -2055,7 +2122,9 @@
         const openProjectBtn = document.getElementById('openProjectBtn');
         const newProjectBtn = document.getElementById('newProjectBtn');
         const projectFileInput = document.getElementById('projectFileInput');
+        const exportJumpBtn = document.getElementById('exportJumpBtn');
         const imageFramingControls = document.getElementById('imageFramingControls');
+        const wallpaperImageTextMaskInput = document.getElementById('wallpaperImageTextMask');
         const imagePositionXInput = document.getElementById('imagePositionX');
         const imagePositionYInput = document.getElementById('imagePositionY');
         const imageZoomInput = document.getElementById('imageZoom');
@@ -2147,6 +2216,7 @@
         let autosaveRevision = 0;
         let autosaveCachedImageSource = null;
         let autosaveCachedImage = null;
+        let wallpaperMaskRenderFrame = null;
         
         // Color picker state
         let currentColorPart = 1; // 1 for first part, 2 for second part
@@ -2174,6 +2244,7 @@
             imagePositionXValue.textContent = `${horizontal}%`;
             imagePositionYValue.textContent = `${vertical}%`;
             imageZoomValue.textContent = `${zoom.toFixed(1)}×`;
+            updateWallpaperTextMaskPreview();
         }
 
         function getDeviceWallpaperSize() {
@@ -2324,6 +2395,7 @@
             node.classList.toggle('is-selected', layer.id === selectedLayerId);
             node.setAttribute('aria-pressed', String(layer.id === selectedLayerId));
             node.hidden = !layer.text && layer.type === 'subtitle';
+            updateWallpaperTextMaskPreview();
         }
 
         function renderLayerList() {
@@ -2423,6 +2495,7 @@
                     node.remove();
                 }
             });
+            updateWallpaperTextMaskPreview();
             renderLayerList();
         }
 
@@ -2548,7 +2621,9 @@
 
         function updateCanvasBackground() {
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
+            const textMaskEnabled = currentMode === 'behind' && wallpaperImageTextMaskInput.checked;
             screenshotContainer.dataset.background = background;
+            screenshotContainer.dataset.textMask = String(textMaskEnabled);
             screenshotContainer.style.setProperty('--design-background', backgroundColorInput.value);
             screenshotContainer.style.setProperty('--design-color-one', getTitleLayer().color1);
             screenshotContainer.style.setProperty('--design-color-two', getTitleLayer().color2);
@@ -2557,6 +2632,9 @@
                 screenshotContainer.dataset.background = 'gradient';
             }
             imageFramingControls.hidden = screenshotContainer.dataset.background !== 'image';
+            blendModeSlider.disabled = textMaskEnabled;
+            updateBlendMode();
+            updateWallpaperTextMaskPreview();
         }
 
         function setEditorMode(mode) {
@@ -2610,6 +2688,7 @@
                 imagePositionX: imagePositionXInput.value,
                 imagePositionY: imagePositionYInput.value,
                 imageZoom: imageZoomInput.value,
+                wallpaperImageTextMask: wallpaperImageTextMaskInput.checked,
                 wallpaperWidth: wallpaperSize.width,
                 wallpaperHeight: wallpaperSize.height,
                 designPreset: activePreset ? activePreset.dataset.preset : ''
@@ -2710,6 +2789,7 @@
                 imagePositionXInput.value = state.imagePositionX;
                 imagePositionYInput.value = state.imagePositionY;
                 imageZoomInput.value = state.imageZoom;
+                wallpaperImageTextMaskInput.checked = state.wallpaperImageTextMask === true;
                 wallpaperSize = {
                     width: Number(state.wallpaperWidth) || getDeviceWallpaperSize().width,
                     height: Number(state.wallpaperHeight) || getDeviceWallpaperSize().height
@@ -3082,6 +3162,10 @@
 
             backgroundModeInput.addEventListener('change', updateCanvasBackground);
             backgroundColorInput.addEventListener('input', updateCanvasBackground);
+            wallpaperImageTextMaskInput.addEventListener('change', () => {
+                updateCanvasBackground();
+                recordHistoryState();
+            });
             imagePositionXInput.addEventListener('input', updateImageFraming);
             imagePositionYInput.addEventListener('input', updateImageFraming);
             imageZoomInput.addEventListener('input', updateImageFraming);
@@ -3388,7 +3472,9 @@
         function updateBlendMode() {
             const blendIndex = parseInt(blendModeSlider.value, 10) - 1;
             blendValue.textContent = blendLabels[blendIndex];
-            uploadedImage.style.mixBlendMode = getActiveBlendMode();
+            uploadedImage.style.mixBlendMode = currentMode === 'behind' && wallpaperImageTextMaskInput.checked
+                ? 'normal'
+                : getActiveBlendMode();
         }
 
         function getActiveBlendMode() {
@@ -3728,6 +3814,9 @@
 
             const wallpaperWidth = state.wallpaperWidth === undefined ? getDeviceWallpaperSize().width : Number(state.wallpaperWidth);
             const wallpaperHeight = state.wallpaperHeight === undefined ? getDeviceWallpaperSize().height : Number(state.wallpaperHeight);
+            if (state.wallpaperImageTextMask !== undefined && typeof state.wallpaperImageTextMask !== 'boolean') {
+                throw new Error('The project contains an invalid wallpaper text-mask setting.');
+            }
             if (!Number.isInteger(wallpaperWidth) || !Number.isInteger(wallpaperHeight) ||
                 wallpaperWidth < 1 || wallpaperWidth > maximumWallpaperDimension ||
                 wallpaperHeight < 1 || wallpaperHeight > maximumWallpaperDimension) {
@@ -3760,6 +3849,7 @@
                         : validatedLayers.find((layer) => layer.type === 'title').id,
                     snapToGrid: state.snapToGrid !== false,
                     showSafeArea: state.showSafeArea !== false,
+                    wallpaperImageTextMask: state.wallpaperImageTextMask === true,
                     wallpaperWidth,
                     wallpaperHeight
                 })
@@ -3775,6 +3865,11 @@
             } finally {
                 saveProjectBtn.disabled = false;
             }
+        });
+
+        exportJumpBtn.addEventListener('click', () => {
+            downloadBtn.scrollIntoView({ behavior: 'auto', block: 'center' });
+            downloadBtn.focus({ preventScroll: true });
         });
 
         newProjectBtn.addEventListener('click', startNewProject);
@@ -4208,7 +4303,7 @@
             context.restore();
         }
 
-        function drawStyledText(context, element, containerRect, layer, color, exportScale) {
+        function drawStyledText(context, element, containerRect, layer, color, exportScale, maskOnly) {
             const text = element.textContent;
             if (!text) {
                 return;
@@ -4231,7 +4326,10 @@
             context.textBaseline = 'middle';
             context.lineWidth = Number.isFinite(computedStrokeWidth) ? computedStrokeWidth : layer.strokeWidth;
             context.strokeStyle = style.webkitTextStrokeColor || layer.strokeColor;
-            if (layer.fillMode === 'gradient') {
+            if (maskOnly) {
+                context.fillStyle = '#FFFFFF';
+                context.strokeStyle = '#FFFFFF';
+            } else if (layer.fillMode === 'gradient') {
                 const left = rect.left - containerRect.left;
                 const top = rect.top - containerRect.top;
                 const gradient = context.createLinearGradient(left, top, left + Math.max(1, rect.width), top);
@@ -4241,7 +4339,7 @@
             } else {
                 context.fillStyle = color;
             }
-            if (layer.shadowEnabled) {
+            if (!maskOnly && layer.shadowEnabled) {
                 context.shadowColor = 'rgba(0, 0, 0, 0.72)';
                 context.shadowBlur = layer.shadowBlur * exportScale;
                 context.shadowOffsetX = 0;
@@ -4276,12 +4374,14 @@
             context.restore();
         }
 
-        function drawTextLayers(context, containerRect, previewWidth, previewHeight) {
+        function drawTextLayers(context, containerRect, previewWidth, previewHeight, maskOnly, canvasWidth, canvasHeight) {
+            const outputWidth = canvasWidth || hiddenCanvas.width;
+            const outputHeight = canvasHeight || hiddenCanvas.height;
             const titleCanvas = document.createElement('canvas');
-            titleCanvas.width = hiddenCanvas.width;
-            titleCanvas.height = hiddenCanvas.height;
+            titleCanvas.width = outputWidth;
+            titleCanvas.height = outputHeight;
             const titleContext = titleCanvas.getContext('2d');
-            titleContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.height / previewHeight);
+            titleContext.scale(outputWidth / previewWidth, outputHeight / previewHeight);
             titleContext.beginPath();
             titleContext.rect(0, 0, previewWidth, previewHeight);
             titleContext.clip();
@@ -4303,7 +4403,7 @@
                     const partColor = layer.fillMode === 'split'
                         ? (index === 0 ? layer.color1 : layer.color2)
                         : layer.fillColor;
-                    drawStyledText(titleContext, part, containerRect, layer, partColor, hiddenCanvas.width / previewWidth);
+                    drawStyledText(titleContext, part, containerRect, layer, partColor, outputWidth / previewWidth, maskOnly);
                 });
             });
 
@@ -4313,21 +4413,103 @@
             context.restore();
         }
 
+        function updateWallpaperTextMaskPreview() {
+            const enabled = currentMode === 'behind' && wallpaperImageTextMaskInput.checked;
+            if (!enabled) {
+                if (wallpaperMaskRenderFrame !== null) {
+                    window.cancelAnimationFrame(wallpaperMaskRenderFrame);
+                    wallpaperMaskRenderFrame = null;
+                }
+                uploadedImage.style.webkitMaskImage = '';
+                uploadedImage.style.maskImage = '';
+                return;
+            }
+            if (wallpaperMaskRenderFrame !== null) {
+                window.cancelAnimationFrame(wallpaperMaskRenderFrame);
+            }
+            wallpaperMaskRenderFrame = window.requestAnimationFrame(() => {
+                wallpaperMaskRenderFrame = null;
+                const containerRect = screenshotContainer.getBoundingClientRect();
+                const imageRect = uploadedImage.getBoundingClientRect();
+                if (!containerRect.width || !containerRect.height || !imageRect.width || !imageRect.height) {
+                    return;
+                }
+                const renderScale = Math.min(2, Math.max(1, Number(window.devicePixelRatio) || 1));
+                const maskCanvas = document.createElement('canvas');
+                maskCanvas.width = Math.max(1, Math.ceil(containerRect.width * renderScale));
+                maskCanvas.height = Math.max(1, Math.ceil(containerRect.height * renderScale));
+                const maskContext = maskCanvas.getContext('2d');
+                drawTextLayers(
+                    maskContext,
+                    containerRect,
+                    containerRect.width,
+                    containerRect.height,
+                    true,
+                    maskCanvas.width,
+                    maskCanvas.height
+                );
+
+                const imageMaskCanvas = document.createElement('canvas');
+                imageMaskCanvas.width = Math.max(1, Math.ceil(imageRect.width * renderScale));
+                imageMaskCanvas.height = Math.max(1, Math.ceil(imageRect.height * renderScale));
+                const imageMaskContext = imageMaskCanvas.getContext('2d');
+                imageMaskContext.drawImage(
+                    maskCanvas,
+                    (containerRect.left - imageRect.left) * renderScale,
+                    (containerRect.top - imageRect.top) * renderScale,
+                    containerRect.width * renderScale,
+                    containerRect.height * renderScale
+                );
+                const maskImage = `url("${imageMaskCanvas.toDataURL('image/png')}")`;
+                uploadedImage.style.webkitMaskImage = maskImage;
+                uploadedImage.style.maskImage = maskImage;
+            });
+        }
+
+        function drawImageInsideText(context, containerRect, previewWidth, previewHeight) {
+            const maskCanvas = document.createElement('canvas');
+            maskCanvas.width = hiddenCanvas.width;
+            maskCanvas.height = hiddenCanvas.height;
+            const maskContext = maskCanvas.getContext('2d');
+            drawTextLayers(maskContext, containerRect, previewWidth, previewHeight, true, hiddenCanvas.width, hiddenCanvas.height);
+
+            const maskedImageCanvas = document.createElement('canvas');
+            maskedImageCanvas.width = hiddenCanvas.width;
+            maskedImageCanvas.height = hiddenCanvas.height;
+            const maskedImageContext = maskedImageCanvas.getContext('2d');
+            maskedImageContext.scale(hiddenCanvas.width / previewWidth, hiddenCanvas.height / previewHeight);
+            drawFramedImage(maskedImageContext, uploadedImage, previewWidth, previewHeight);
+            maskedImageContext.globalCompositeOperation = 'destination-in';
+            maskedImageContext.setTransform(1, 0, 0, 1, 0, 0);
+            maskedImageContext.drawImage(maskCanvas, 0, 0);
+
+            context.save();
+            context.setTransform(1, 0, 0, 1, 0, 0);
+            context.drawImage(maskedImageCanvas, 0, 0);
+            context.restore();
+        }
+
         function drawExportDesign(width, height, format) {
             const containerRect = screenshotContainer.getBoundingClientRect();
             const previewWidth = Math.max(1, containerRect.width);
             const previewHeight = Math.max(1, containerRect.height);
             const scale = width / previewWidth;
             const background = currentMode === 'behind' ? 'image' : backgroundModeInput.value;
+            const imageTextMask = currentMode === 'behind' && wallpaperImageTextMaskInput.checked;
             const containerStyle = getComputedStyle(screenshotContainer);
 
             hiddenCtx.save();
             hiddenCtx.scale(scale, scale);
             hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
 
-            if (format === 'image/jpeg' && background === 'transparent') {
+            if (imageTextMask && format === 'image/jpeg') {
                 hiddenCtx.fillStyle = '#FFFFFF';
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (format === 'image/jpeg' && background === 'transparent') {
+                hiddenCtx.fillStyle = '#FFFFFF';
+                hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
+            } else if (imageTextMask) {
+                hiddenCtx.clearRect(0, 0, previewWidth, previewHeight);
             } else if (currentMode === 'behind') {
                 hiddenCtx.fillStyle = containerStyle.backgroundColor;
                 hiddenCtx.fillRect(0, 0, previewWidth, previewHeight);
@@ -4349,10 +4531,14 @@
             }
 
             if (currentMode === 'behind') {
-                drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
-                hiddenCtx.globalCompositeOperation = getActiveBlendMode();
-                drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
-                hiddenCtx.globalCompositeOperation = 'source-over';
+                if (imageTextMask) {
+                    drawImageInsideText(hiddenCtx, containerRect, previewWidth, previewHeight);
+                } else {
+                    drawTextLayers(hiddenCtx, containerRect, previewWidth, previewHeight);
+                    hiddenCtx.globalCompositeOperation = getActiveBlendMode();
+                    drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
+                    hiddenCtx.globalCompositeOperation = 'source-over';
+                }
             } else if (background === 'image') {
                 hiddenCtx.globalCompositeOperation = getActiveBlendMode();
                 drawFramedImage(hiddenCtx, uploadedImage, previewWidth, previewHeight);
@@ -4399,9 +4585,11 @@
             exportPreviewUrl = URL.createObjectURL(blob);
             exportPreview.src = exportPreviewUrl;
             const formatLabel = exportFormatInput.value === 'image/png' ? 'PNG' : 'JPEG';
-            const transparencyNote = currentMode === 'logo' && backgroundModeInput.value === 'transparent'
-                ? (formatLabel === 'PNG' ? ' · transparent background' : ' · white background for JPEG')
-                : '';
+            const transparencyNote = currentMode === 'behind' && wallpaperImageTextMaskInput.checked
+                ? (formatLabel === 'PNG' ? ' · transparent outside text' : ' · white outside text')
+                : currentMode === 'logo' && backgroundModeInput.value === 'transparent'
+                    ? (formatLabel === 'PNG' ? ' · transparent background' : ' · white background for JPEG')
+                    : '';
             exportDescription.textContent = `${formatLabel} · ${width.toLocaleString()} × ${height.toLocaleString()} px${transparencyNote} · ${(blob.size / 1024).toFixed(1)} KB`;
             finalDownloadBtn.innerHTML = `<i class="fas fa-download" aria-hidden="true"></i> Download ${formatLabel}`;
             finalDownloadBtn.disabled = false;
