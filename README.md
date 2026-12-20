@@ -25,12 +25,27 @@ Free wallpaper, YouTube banner, and text logo maker. Design device artwork onlin
 - **Mobile editing:** Use the sticky, two-column project toolbar and touch-friendly image controls on narrow screens.
 - **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
 - **PNG and JPEG export:** Review an enlarged preview of the full-size render, pixel dimensions, and file size before downloading. Transparent logo backgrounds are preserved in PNG; JPEG uses a white background instead.
+- **Design showcase:** Browse and download 60 real editor exports across wallpaper, logo, and YouTube banner canvases, and filter samples by format or effect.
 
 ## Use TextBI
 
 Open the published app, choose a design mode, edit the title and style, and select **Export Image**. The export preview is scaled to fit; the listed pixel dimensions are retained in the downloaded image. Wallpaper mode detects the device's screen size and pixel ratio, updates for orientation or display changes, and caps the longest output edge at 8192 px. Use the icon-only **Undo** and **Redo** buttons or Ctrl/Cmd+Z and Ctrl/Cmd+Y to step through changes. Add, duplicate, reorder, drag, or use the position sliders for text layers; the editor arranges related controls in responsive cards beside the sticky preview on wide screens. Star a built-in design style to keep a one-click shortcut in browser-local favorites. The editor autosaves a local draft and attempts to recover it when reopened. Select **Save** to download a portable JSON project file; use **Open** to restore it on another visit or device. Select **New** to clear the current design and its undo/redo history; save first if you want to keep a copy. Project files include uploaded images and should be treated like any other file you save or share. Adjust image position and zoom with Image framing controls when an image background is active; a small base crop keeps both axes usable and zoom adds more room for precise framing. For a logo, choose **Transparent PNG** under Canvas Background when you need transparency. For YouTube art, keep important text inside the optional safe-area guide.
 
-Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The optional sample photos are loaded from Unsplash.
+Supported uploads are PNG, JPEG, WebP, and GIF files up to 20 MB. The searchable image picker offers 29 free Unsplash photos across nature, landscapes, flowers, water, travel, architecture, food, cities, and night skies. Photographer links point to source pages where available; the other credits link to the license. Twelve photos are bundled locally, while the rest load from Unsplash.
+
+## Run browser tests
+
+Install the JavaScript test dependency and Chromium once, then run the regression suite:
+
+```powershell
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The suite checks favorite persistence and keyboard activation, PNG/JPEG dimensions and transparency, banner export performance, responsive overflow, page metadata, internal links, and local example images. GitHub Actions runs the same tests on pushes and pull requests.
+
+The 60-file design showcase was exported through the actual editor. Some examples use the editor's sample images; others use bundled Unsplash photos matched to the design subject. To regenerate it after changing editor rendering or sample definitions, install Playwright Chromium as above and run `npm run showcase:generate`; the command writes compressed image exports and `assets/showcase/samples.json`.
 
 ## Run browser tests
 
@@ -46,7 +61,7 @@ The suite checks favorite persistence and keyboard activation, PNG/JPEG dimensio
 
 ## Search visibility
 
-TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, plus practical guides for wallpaper text and image-filled text. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=wallpaper`, `?mode=banner`, and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
+TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, plus practical guides for wallpaper text and image-filled text. The [showcase](./showcase/index.html) adds 60 real editor exports and lets visitors find examples by tool, format, or effect. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=wallpaper`, `?mode=banner`, and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
 
 After publishing SEO changes, submit the sitemap to Google Search Console and Bing Webmaster Tools, request indexing for the canonical home page and landing pages, and verify the pages in URL Inspection or Bing's URL Inspection tool. TextBI also publishes an IndexNow key and submits canonical URLs when this repository is updated. Search engines decide indexing and ranking independently; no sitemap submission, IndexNow notification, or metadata change guarantees inclusion or a position.
 

@@ -19,6 +19,10 @@
 - Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
 - Added wallpaper-with-text and image-filled-text guides with accurate device-size and export-format details.
+- Added a responsive gallery of 60 real TextBI exports across wallpaper, text-logo, and YouTube banner formats, with sample downloads, feature tags, category/format filters, and search.
+- Added a searchable, category-filtered library of 29 free Unsplash background photos with photographer/source and license links; 12 photos are bundled locally.
+- Refined the 60-example gallery to preserve the editor's actual starter design and mix its sample imagery with subject-matched Unsplash photos, varied palettes, and built-in presets.
+- Reworked the homepage examples into a balanced, responsive gallery teaser and linked the sample collection from the homepage and guide directory.
 - Added Playwright browser regression tests for favorites, exports, dimensions, SEO metadata, links, images, and mobile overflow, with GitHub Actions execution.
 - Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
 - Replaced the first editor tab with Wallpaper mode, which detects the device's physical screen resolution and exports at that size.
