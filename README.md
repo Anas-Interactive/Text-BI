@@ -25,6 +25,7 @@ Free wallpaper, YouTube banner, and text logo maker. Design device artwork onlin
 - **Mobile editing:** Use the sticky, two-column project toolbar and touch-friendly image controls on narrow screens.
 - **Private local editing:** Uploaded files are processed in the browser and are not sent to a TextBI server.
 - **PNG and JPEG export:** Review an enlarged preview of the full-size render, pixel dimensions, and file size before downloading. Transparent logo backgrounds are preserved in PNG; JPEG uses a white background instead.
+- **Design showcase:** Browse and download 50 real editor exports across wallpaper, logo, and YouTube banner canvases, and filter samples by format or effect.
 
 ## Use TextBI
 
@@ -46,7 +47,7 @@ The suite checks favorite persistence and keyboard activation, PNG/JPEG dimensio
 
 ## Search visibility
 
-TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, plus practical guides for wallpaper text and image-filled text. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=wallpaper`, `?mode=banner`, and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
+TextBI has separate, useful landing pages for YouTube banners, text logos, and text-behind-image artwork, plus practical guides for wallpaper text and image-filled text. The [showcase](./showcase/index.html) adds 50 real editor exports and lets visitors find examples by tool or effect. Each page has a canonical URL, descriptive metadata, and crawlable links to related tools. The editor supports direct mode links such as `?mode=wallpaper`, `?mode=banner`, and `?mode=logo`. Candidate query clusters are recorded in [SEO_KEYWORD_MAP.md](./SEO_KEYWORD_MAP.md); they are not measured search volumes or guaranteed ranking terms.
 
 After publishing SEO changes, submit the sitemap to Google Search Console and Bing Webmaster Tools, request indexing for the canonical home page and landing pages, and verify the pages in URL Inspection or Bing's URL Inspection tool. TextBI also publishes an IndexNow key and submits canonical URLs when this repository is updated. Search engines decide indexing and ranking independently; no sitemap submission, IndexNow notification, or metadata change guarantees inclusion or a position.
 

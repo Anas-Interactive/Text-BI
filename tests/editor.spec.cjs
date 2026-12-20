@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
 
 test('favorite styles persist and their shortcut applies the preset', async ({ page }) => {
     await page.goto('/');
@@ -104,7 +106,8 @@ test('all published pages and local example images load', async ({ page }) => {
         '/guides/transparent-logo/',
         '/guides/text-behind-image/',
         '/guides/wallpaper-with-text/',
-        '/guides/image-filled-text/'
+        '/guides/image-filled-text/',
+        '/showcase/'
     ];
 
     for (const route of paths) {
@@ -141,6 +144,45 @@ test('favorite controls remain usable without horizontal overflow on mobile', as
     await page.goto('/');
     await page.getByRole('tab', { name: 'Logo' }).click();
     await page.getByRole('button', { name: 'Add Forest Light to favorites' }).click();
+    const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+test('showcase presents 50 real exports with working category and effect filters', async ({ page }) => {
+    const samples = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'showcase', 'samples.json'), 'utf8'));
+    expect(samples).toHaveLength(50);
+    for (const sample of samples) {
+        expect(fs.existsSync(path.join(__dirname, '..', 'assets', sample.file)), sample.file).toBeTruthy();
+    }
+
+    await page.goto('/showcase/');
+    await expect(page.getByRole('heading', { name: 'Ideas look better in full color.' })).toBeVisible();
+    await expect(page.locator('.sample-card')).toHaveCount(50);
+    await expect(page.locator('.hero-art img')).toHaveCount(3);
+
+    for (const image of await page.locator('.hero-art img, .sample-card img').all().then((items) => items.slice(0, 4))) {
+        await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+    }
+
+    await page.getByRole('button', { name: /Wallpapers/ }).click();
+    await expect(page.locator('.sample-card')).toHaveCount(17);
+    await page.getByRole('button', { name: /Logos/ }).click();
+    await expect(page.locator('.sample-card')).toHaveCount(17);
+    await page.getByRole('button', { name: /YouTube banners/ }).click();
+    await expect(page.locator('.sample-card')).toHaveCount(16);
+    await page.getByRole('button', { name: /^All/ }).click();
+    await page.getByRole('searchbox', { name: 'Search samples by name or effect' }).fill('Image-filled text');
+    await expect(page.locator('.sample-card')).toHaveCount(1);
+    await expect(page.locator('.sample-card h3')).toContainText('Aurora Hours');
+});
+
+test('showcase layout fits small mobile screens', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/showcase/');
+    await expect(page.locator('.sample-card')).toHaveCount(50);
     const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth
