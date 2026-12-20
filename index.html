@@ -1472,26 +1472,91 @@
         }
         
         .sample-images {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 10px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+            gap: 12px;
+            max-height: 410px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 8px 4px 8px 0;
             margin-top: 10px;
         }
-        
+
+        .sample-photo-card {
+            min-width: 0;
+            margin: 0;
+        }
+
         .sample-img {
-            width: 80px;
-            height: 80px;
-            border-radius: 10px;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            height: auto;
+            border-radius: 8px;
             object-fit: cover;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
-        
+
         .sample-img:hover, .sample-img.active {
             border-color: #FFD700;
-            transform: scale(1.05);
+            transform: translateY(-2px);
+        }
+
+        .sample-img:focus-visible {
+            outline: 2px solid #FFD700;
+            outline-offset: 2px;
+        }
+
+        .sample-photo-card[hidden] {
+            display: none;
+        }
+
+        .sample-photo-credit {
+            display: block;
+            overflow: hidden;
+            margin-top: 4px;
+            color: #b8c2d6;
+            font-size: 0.68rem;
+            line-height: 1.3;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sample-photo-credit:hover {
+            color: #fff;
+        }
+
+        .sample-library-tools {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(120px, 0.8fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .sample-library-tools label {
+            display: block;
+            margin-bottom: 5px;
+            color: #d3d8e4;
+            font-size: 0.82rem;
+        }
+
+        .sample-library-tools input,
+        .sample-library-tools select {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #48536a;
+            border-radius: 8px;
+            background: #101725;
+            color: #fff;
+        }
+
+        .sample-library-count {
+            margin: 8px 0 0;
+            color: #b8c2d6;
+            font-size: 0.82rem;
         }
         
         /* Export overlay */
@@ -1830,15 +1895,31 @@
                 </button>
                 <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
                 <p class="helper-text">Your images stay in this browser. Supported formats: JPEG, PNG, WebP, or GIF (up to 20 MB).</p>
-                
-                <p style="margin-top: 15px; font-size: 0.9rem; color: #aaa; text-align: center;">Or choose a sample:</p>
-                <div class="sample-images" role="group" aria-label="Sample backgrounds">
-                    <img class="sample-img active" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Mountain landscape sample">
-                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Night sky sample">
-                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Lake view sample">
-                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Beach sunset sample">
-                    <img class="sample-img" loading="lazy" decoding="async" width="80" height="80" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&amp;fit=crop&amp;w=160&amp;q=65" data-src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Forest path sample">
+                <p class="helper-text" style="margin-top: 15px; text-align: center;">Or choose from the free photo library:</p>
+                <div class="sample-library-tools">
+                    <div>
+                        <label for="sampleImageSearch">Search photos</label>
+                        <input id="sampleImageSearch" type="search" placeholder="Try “ocean” or “coffee”" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="sampleImageCategory">Category</label>
+                        <select id="sampleImageCategory">
+                            <option value="all">All photos</option>
+                            <option value="nature">Nature</option>
+                            <option value="landscapes">Landscapes</option>
+                            <option value="flowers">Flowers</option>
+                            <option value="water">Water</option>
+                            <option value="travel">Travel</option>
+                            <option value="architecture">Architecture</option>
+                            <option value="food">Food &amp; drink</option>
+                            <option value="city">Cities</option>
+                            <option value="night">Night sky</option>
+                        </select>
+                    </div>
                 </div>
+                <p class="sample-library-count" id="sampleImageCount" role="status" aria-live="polite"></p>
+                <div class="sample-images" role="group" aria-label="Free sample background photos"></div>
+                <p class="helper-text">Free Unsplash photos under the Unsplash License. Photographer links open the source page; other credits open license details. Some photos require an internet connection.</p>
             </div>
 
             <div class="control-group image-framing-controls" id="imageFramingControls">
@@ -2240,17 +2321,17 @@
             <h3>Made with TextBI</h3>
             <div class="showcase-callout">
                 <div class="showcase-callout-copy">
-                    <strong>50 real design samples. Zero boring placeholders.</strong>
+                    <strong>60 real design samples. Zero boring placeholders.</strong>
                     <p>Browse photo-filled wallpapers, vivid wordmarks, channel art, and the TextBI features behind them.</p>
-                    <a class="showcase-link" href="showcase/index.html">Explore all 50 designs <span aria-hidden="true">↗</span></a>
+                    <a class="showcase-link" href="showcase/index.html">Explore all 60 designs <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="showcase-preview" aria-label="Three examples from the TextBI sample gallery">
                     <figure class="showcase-preview-card showcase-preview-wallpaper">
-                        <img src="assets/showcase/sample-001.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="Portrait wallpaper with a landscape photo inside the title AFTERGLOW.">
+                        <img src="assets/showcase/sample-001.jpg" width="720" height="1280" loading="lazy" decoding="async" alt="TextBI starter wallpaper with bold split-color lettering over a mountain lake.">
                         <figcaption>WALLPAPER</figcaption>
                     </figure>
                     <figure class="showcase-preview-card showcase-preview-banner">
-                        <img src="assets/showcase/sample-035.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="Mountain lake YouTube banner with a gradient title and subtitle.">
+                        <img src="assets/showcase/sample-041.jpg" width="2560" height="1440" loading="lazy" decoding="async" alt="Mountain lake YouTube banner with a gradient title and subtitle.">
                         <figcaption>CHANNEL ART</figcaption>
                     </figure>
                     <figure class="showcase-preview-card showcase-preview-logo">
@@ -2264,7 +2345,7 @@
                 <li><a href="youtube-banner-maker/index.html">Create a YouTube banner online</a></li>
                 <li><a href="logo-maker/index.html">Make a custom text logo</a></li>
                 <li><a href="text-behind-image/index.html">Create a text-behind-image effect</a></li>
-                <li><a href="showcase/index.html">Explore 50 design samples</a></li>
+                <li><a href="showcase/index.html">Explore 60 design samples</a></li>
                 <li><a href="guides/index.html">Read TextBI design guides</a></li>
                 <li><a href="https://github.com/Anas-Interactive">Visit Anas Interactive on GitHub</a></li>
             </ul>
@@ -2279,6 +2360,7 @@
     <!-- Hidden canvas for manual export as fallback -->
     <canvas id="hiddenCanvas" class="hidden"></canvas>
 
+    <script src="assets/sample-library.js"></script>
     <script>
         // DOM elements
         const uploadedImage = document.getElementById('uploadedImage');
@@ -2330,7 +2412,58 @@
         const favoriteStylesStorageKey = 'textbi.favoriteStyles.v1';
         let favoriteDesignPresets = [];
         const downloadBtn = document.getElementById('downloadBtn');
+        const sampleImageContainer = document.querySelector('.sample-images');
+        window.TEXTBI_SAMPLE_LIBRARY.forEach((photo, index) => {
+            const card = document.createElement('figure');
+            card.className = 'sample-photo-card';
+            card.dataset.category = photo.category;
+            card.dataset.search = `${photo.name} ${photo.category} ${photo.alt}`.toLowerCase();
+
+            const image = document.createElement('img');
+            image.className = `sample-img${index === 0 ? ' active' : ''}`;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.width = 80;
+            image.height = 80;
+            image.src = photo.thumbnail;
+            image.dataset.src = photo.src;
+            image.alt = photo.alt;
+            image.setAttribute('aria-label', `Use ${photo.name} as the background`);
+
+            const caption = document.createElement('figcaption');
+            const credit = document.createElement('a');
+            credit.className = 'sample-photo-credit';
+            credit.href = photo.creditUrl;
+            credit.target = '_blank';
+            credit.rel = 'noopener noreferrer';
+            credit.textContent = `${photo.name} · ${photo.photographer}`;
+
+            caption.appendChild(credit);
+            card.append(image, caption);
+            sampleImageContainer.appendChild(card);
+        });
         const sampleImages = document.querySelectorAll('.sample-img');
+        const sampleImageSearch = document.getElementById('sampleImageSearch');
+        const sampleImageCategory = document.getElementById('sampleImageCategory');
+        const sampleImageCount = document.getElementById('sampleImageCount');
+        function filterSampleImageLibrary() {
+            const query = sampleImageSearch.value.trim().toLowerCase();
+            const category = sampleImageCategory.value;
+            let visibleCount = 0;
+            sampleImages.forEach((image) => {
+                const card = image.closest('.sample-photo-card');
+                const matches = (category === 'all' || card.dataset.category === category) &&
+                    (!query || card.dataset.search.includes(query));
+                card.hidden = !matches;
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+            sampleImageCount.textContent = `${visibleCount} of ${sampleImages.length} photos`;
+        }
+        sampleImageSearch.addEventListener('input', filterSampleImageLibrary);
+        sampleImageCategory.addEventListener('change', filterSampleImageLibrary);
+        filterSampleImageLibrary();
         const color1Label = document.getElementById('color1Label');
         const color2Label = document.getElementById('color2Label');
         

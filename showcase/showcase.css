@@ -231,10 +231,9 @@ figure {
     position: relative;
     display: grid;
     min-width: 0;
-    grid-template-columns: minmax(0, 1.45fr) minmax(125px, 0.72fr);
-    grid-template-rows: minmax(0, 1fr) minmax(0, 0.68fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
     gap: 14px;
-    aspect-ratio: 1.16;
 }
 
 .hero-art figure {
@@ -250,7 +249,8 @@ figure {
 }
 
 .hero-banner {
-    grid-row: span 2;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
 }
 
 .hero-banner img {
@@ -269,11 +269,13 @@ figure {
 .hero-banner figcaption {
     position: absolute;
     z-index: 1;
-    right: 18px;
-    bottom: 17px;
-    left: 18px;
-    display: grid;
-    gap: 6px;
+    top: 16px;
+    left: 16px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(6, 8, 17, 0.66);
+    backdrop-filter: blur(8px);
 }
 
 .hero-banner figcaption span,
@@ -286,14 +288,11 @@ figure {
     text-shadow: 0 1px 5px #000;
 }
 
-.hero-banner figcaption strong {
-    font-size: clamp(1rem, 1.8vw, 1.35rem);
-}
-
 .hero-logo,
 .hero-wallpaper {
     display: grid;
     place-items: center;
+    aspect-ratio: 1.8;
 }
 
 .hero-logo {
@@ -308,6 +307,8 @@ figure {
 }
 
 .hero-logo img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -327,6 +328,8 @@ figure {
 }
 
 .hero-wallpaper img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -454,6 +457,28 @@ figure {
     margin: 25px 0 15px;
 }
 
+.format-control {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #9893a7;
+    font-size: 0.77rem;
+}
+
+.format-control select {
+    max-width: 120px;
+    border: 0;
+    outline: 0;
+    background: #1c1b29;
+    color: #f7f5fb;
+    font-size: 0.79rem;
+}
+
 .category-filters {
     display: flex;
     flex-wrap: wrap;
@@ -537,11 +562,12 @@ figure {
 .samples-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: start;
     gap: 18px;
 }
 
 .sample-card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.11);
@@ -588,6 +614,8 @@ figure {
 }
 
 .sample-media img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -632,6 +660,9 @@ figure {
 }
 
 .sample-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 15px 15px 16px;
 }
 
@@ -662,11 +693,15 @@ figure {
 }
 
 .sample-card p {
+    display: -webkit-box;
     min-height: 42px;
     margin: 0 0 13px;
     color: #a9a5b5;
     font-size: 0.79rem;
     line-height: 1.55;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .sample-tags {
@@ -697,6 +732,7 @@ figure {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    margin-top: auto;
     padding-top: 11px;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
@@ -897,6 +933,15 @@ figure {
 
     .search-control {
         width: 100%;
+    }
+
+    .format-control {
+        justify-content: space-between;
+    }
+
+    .format-control select {
+        max-width: none;
+        flex: 1;
     }
 
     .samples-grid {

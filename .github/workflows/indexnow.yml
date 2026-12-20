@@ -44,7 +44,8 @@ jobs:
                 "https://anasjdev.github.io/TEXTBI/guides/transparent-logo/",
                 "https://anasjdev.github.io/TEXTBI/guides/text-behind-image/",
                 "https://anasjdev.github.io/TEXTBI/guides/wallpaper-with-text/",
-                "https://anasjdev.github.io/TEXTBI/guides/image-filled-text/"
+                "https://anasjdev.github.io/TEXTBI/guides/image-filled-text/",
+                "https://anasjdev.github.io/TEXTBI/showcase/"
               ]
             }' \
             "https://api.indexnow.org/indexnow"

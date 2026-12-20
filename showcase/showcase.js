@@ -3,6 +3,7 @@
     const count = document.getElementById('resultsCount');
     const emptyState = document.getElementById('emptyState');
     const search = document.getElementById('sampleSearch');
+    const formatFilter = document.getElementById('sampleFormatFilter');
     const filterButtons = Array.from(document.querySelectorAll('.filter-button'));
     let samples = [];
     let activeCategory = 'all';
@@ -85,8 +86,9 @@
         const query = search.value.trim().toLowerCase();
         const matches = samples.filter((sample) => {
             const categoryMatches = activeCategory === 'all' || sample.category === activeCategory;
+            const formatMatches = formatFilter.value === 'all' || sample.exportFormat === formatFilter.value;
             const searchable = [sample.name, sample.text, sample.description, ...sample.features].join(' ').toLowerCase();
-            return categoryMatches && (!query || searchable.includes(query));
+            return categoryMatches && formatMatches && (!query || searchable.includes(query));
         });
 
         grid.replaceChildren(...matches.map(renderSample));
@@ -108,6 +110,7 @@
     });
 
     search.addEventListener('input', render);
+    formatFilter.addEventListener('change', render);
 
     fetch('../assets/showcase/samples.json')
         .then((response) => {

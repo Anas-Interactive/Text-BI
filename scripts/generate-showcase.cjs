@@ -14,23 +14,113 @@ const fontOptions = [
     "'Trebuchet MS', sans-serif"
 ];
 const presets = ['sunset', 'ocean', 'mono', 'neon', 'rose', 'forest', 'midnight'];
-const imageNames = ['mountain', 'night-sky', 'lake', 'sunset', 'forest'];
-const palettes = [
-    ['#ffb25b', '#fc5d8d'],
-    ['#56d8e8', '#4477ff'],
-    ['#f3eee1', '#a8a29e'],
-    ['#a78bfa', '#f472b6'],
-    ['#ffa3c7', '#f8d68b'],
-    ['#99e3b2', '#b6d16b'],
-    ['#ffd773', '#f08c62']
+const presetStyles = {
+    sunset: { name: 'Sunset Glow', first: '#FF7A59', second: '#FBBF24', background: '#29132E', mode: 'gradient', font: fontOptions[1] },
+    ocean: { name: 'Ocean Creator', first: '#67E8F9', second: '#A5B4FC', background: '#172554', mode: 'gradient', font: fontOptions[0] },
+    mono: { name: 'Studio Mono', first: '#FFFFFF', second: '#CBD5E1', background: '#111827', mode: 'solid', font: fontOptions[2] },
+    neon: { name: 'Neon Pulse', first: '#F0ABFC', second: '#67E8F9', background: '#17112E', mode: 'gradient', font: fontOptions[1] },
+    rose: { name: 'Rose Quartz', first: '#F9A8D4', second: '#FDE68A', background: '#3B1832', mode: 'gradient', font: fontOptions[2] },
+    forest: { name: 'Forest Light', first: '#BBF7D0', second: '#FDE68A', background: '#12352D', mode: 'gradient', font: fontOptions[3] },
+    midnight: { name: 'Midnight Gold', first: '#FDE68A', second: '#FFFFFF', background: '#111827', mode: 'solid', font: fontOptions[0] }
+};
+const wallpaperPalettes = [
+    ['#FFD700', '#00BFFF'],
+    ['#FFF3B0', '#EF476F'],
+    ['#F72585', '#FFFFFF'],
+    ['#F28482', '#F7EDE2'],
+    ['#6C3DFF', '#FF6B9E'],
+    ['#A8DADC', '#457B9D'],
+    ['#FFBE0B', '#FB5607'],
+    ['#152238', '#FFE66D'],
+    ['#F1C0E8', '#CFBFF7'],
+    ['#FFD6A5', '#FDFFB6'],
+    ['#E9C46A', '#2A9D8F'],
+    ['#FFFFFF', '#FF6B6B'],
+    ['#FF4D6D', '#F8F9FA'],
+    ['#FFC6FF', '#BDE0FE'],
+    ['#FCA311', '#E5E5E5'],
+    ['#F4F1DE', '#E07A5F'],
+    ['#CAF0F8', '#90E0EF'],
+    ['#FFFFFF', '#FF4D6D'],
+    ['#FFAFCC', '#A2D2FF'],
+    ['#FFE66D', '#4ECDC4']
 ];
+const customCreativePalettes = [
+    ['#FF6B6B', '#FFE66D'],
+    ['#A8DADC', '#F1FAEE'],
+    ['#FFAFCC', '#BDE0FE'],
+    ['#80ED99', '#FF9F1C'],
+    ['#CDB4DB', '#FFC8DD'],
+    ['#E0FBFC', '#EE6C4D'],
+    ['#FFD166', '#06D6A0'],
+    ['#F72585', '#B8F2E6'],
+    ['#E9C46A', '#2A9D8F'],
+    ['#F1FAEE', '#E63946'],
+    ['#FFC6FF', '#BDE0FE'],
+    ['#CAF0F8', '#FF6B6B'],
+    ['#D8F3DC', '#95D5B2']
+];
+const imageNames = ['mountain', 'night-sky', 'lake', 'sunset', 'forest'];
+const internetPhotos = {
+    'red-rock-road.jpg': 'desert canyon road',
+    'golden-hills.jpg': 'golden sunrise hills',
+    'flower-field.jpg': 'bright flower field',
+    'ocean-waves.jpg': 'ocean waves',
+    'alpine-lake.jpg': 'alpine lake',
+    'forest-trail.jpg': 'sunlit forest trail',
+    'mountain-range.jpg': 'snowy mountain range',
+    'modern-studio.jpg': 'modern architecture',
+    'city-night.jpg': 'neon city street',
+    'star-field.jpg': 'colorful nebula',
+    'coffee-shop.jpg': 'coffee shop',
+    'sunset-hills.jpg': 'sunset valley'
+};
+const internetPhotoSelections = {
+    wallpaper: {
+        5: 'sunset-hills.jpg',
+        6: 'star-field.jpg',
+        7: 'flower-field.jpg',
+        8: 'ocean-waves.jpg',
+        9: 'coffee-shop.jpg',
+        10: 'golden-hills.jpg',
+        11: 'ocean-waves.jpg',
+        12: 'star-field.jpg',
+        13: 'ocean-waves.jpg',
+        14: 'mountain-range.jpg',
+        15: 'alpine-lake.jpg',
+        16: 'red-rock-road.jpg',
+        17: 'flower-field.jpg',
+        18: 'red-rock-road.jpg',
+        19: 'city-night.jpg'
+    },
+    logo: {
+        10: 'ocean-waves.jpg',
+        13: 'city-night.jpg',
+        17: 'flower-field.jpg'
+    },
+    banner: {
+        7: 'modern-studio.jpg',
+        8: 'ocean-waves.jpg',
+        9: 'star-field.jpg',
+        10: 'city-night.jpg',
+        11: 'coffee-shop.jpg',
+        12: 'forest-trail.jpg',
+        13: 'red-rock-road.jpg',
+        14: 'flower-field.jpg',
+        15: 'city-night.jpg',
+        16: 'modern-studio.jpg',
+        17: 'ocean-waves.jpg',
+        18: 'star-field.jpg',
+        19: 'red-rock-road.jpg'
+    }
+};
 
 const groups = [
     {
         category: 'wallpaper',
         mode: 'behind',
         items: [
-            ['Aurora Hours', 'AFTERGLOW', 'A photo-filled title with a cool dusk palette.'],
+            ['TextBI Starter', 'TEXTBI', "The editor's default split-color title over its starter landscape."],
             ['Cold Front', 'ALPINE', 'Layered lettering over a deep winter photograph.'],
             ['Cloud Atlas', 'BEYOND', 'A soft gradient treatment with generous breathing room.'],
             ['Wild Bloom', 'WILDFLOWER', 'Warm split colors and a full-bleed forest photo.'],
@@ -46,7 +136,10 @@ const groups = [
             ['High Tide', 'TIDELINE', 'A framed photo and high-contrast lettering.'],
             ['Still Point', 'BE HERE', 'Oversized text with precise vertical placement.'],
             ['Daydream', 'DREAM BIG', 'A bright gradient background and classic serif.'],
-            ['Solo', 'FOCUS', 'A minimal photo composition with wide letter spacing.']
+            ['Solo', 'FOCUS', 'A minimal photo composition with wide letter spacing.'],
+            ['Solar Bloom', 'SOLAR', 'A vivid two-color title with a framed lake image.'],
+            ['Northbound', 'NORTHBOUND', 'A bold, photo-filled title with a transparent edge.'],
+            ['Echoes', 'ECHOES', 'A calm image-mask composition with softened type.']
         ]
     },
     {
@@ -69,14 +162,17 @@ const groups = [
             ['Noir Atelier', 'NOIR', 'Classic serif lettering with a tight silhouette.'],
             ['Kindred Co.', 'KINDRED', 'Soft split colors with a delicate shadow.'],
             ['Cove Living', 'COVE', 'A simple outline-and-fill wordmark.'],
-            ['Pulse Lab', 'PULSE', 'Compact gradient lettering on a saturated field.']
+            ['Pulse Lab', 'PULSE', 'Compact gradient lettering on a saturated field.'],
+            ['Petal Press', 'PETAL', 'A warm, outlined wordmark on a transparent canvas.'],
+            ['Tide Room', 'TIDE ROOM', 'An ocean-colored gradient mark with a soft shadow.'],
+            ['Crafted Objects', 'CRAFTED', 'Spaced serif lettering on a clean square canvas.']
         ]
     },
     {
         category: 'banner',
         mode: 'banner',
         items: [
-            ['Frame by Frame', 'FRAME BY FRAME', 'Filmmaking, color, and a subtitle layer.'],
+            ['Frame by Frame', 'FRAME BY FRAME', 'A sunset style preset with a clear title and supporting line.'],
             ['Sound & Vision', 'SOUND & VISION', 'An image-backed creator channel header.'],
             ['The Good Edit', 'THE GOOD EDIT', 'A bold title with a clean banner hierarchy.'],
             ['Peak Season', 'PEAK SEASON', 'Outdoor imagery and a warm color split.'],
@@ -91,138 +187,132 @@ const groups = [
             ['Wild Standard', 'WILD STANDARD', 'An oversized title with outlined lettering.'],
             ['Open Roads', 'OPEN ROADS', 'A warm, cinematic image-backed banner.'],
             ['Garden State', 'GARDEN STATE', 'A calm green title with a supporting line.'],
-            ['New Frequency', 'NEW FREQUENCY', 'A vivid creator banner with multiple text layers.']
+            ['New Frequency', 'NEW FREQUENCY', 'A vivid creator banner with multiple text layers.'],
+            ['Made by Hand', 'MADE BY HAND', 'A warm maker-channel header with a supporting line.'],
+            ['Calm Current', 'CALM CURRENT', 'A quiet coastal banner with layered lettering.'],
+            ['Little Wonder', 'LITTLE WONDER', 'A creator banner with a soft image blend.'],
+            ['Signal Fire', 'SIGNAL FIRE', 'A bold channel title with strong outlines.']
         ]
     }
 ];
 
 function buildSamples() {
     let sampleNumber = 0;
-    return groups.flatMap((group, groupIndex) => group.items.map((item, index) => {
+    return groups.flatMap((group) => group.items.map((item, index) => {
         const id = String(++sampleNumber).padStart(3, '0');
-        const palette = group.category === 'logo' && index === 0
-            ? ['#ffd773', '#f05d83']
-            : palettes[(index + groupIndex * 2) % palettes.length];
-        const fillModes = ['gradient', 'split', 'solid', 'gradient', 'split'];
-        const useImage = group.category === 'wallpaper'
-            ? index % 4 !== 2 && index % 5 !== 4
-            : group.category === 'banner'
-                ? index % 5 < 3
-                : index % 6 === 4;
-        const transparent = group.category === 'logo' && index % 3 !== 1;
+        const creativeMode = group.category !== 'wallpaper';
+        const preset = creativeMode ? presets[index % presets.length] : '';
+        const style = preset ? presetStyles[preset] : null;
+        const usesPresetColors = style && index < presets.length;
+        const palette = style
+            ? usesPresetColors
+                ? [style.first, style.second]
+                : customCreativePalettes[(index - presets.length) % customCreativePalettes.length]
+            : wallpaperPalettes[index];
+        const backgroundPhoto = internetPhotoSelections[group.category][index] || '';
+        const photoDescription = backgroundPhoto ? internetPhotos[backgroundPhoto] : `${imageNames[index % imageNames.length]} editor sample`;
+        const imageMask = group.category === 'wallpaper' && [4, 9, 14, 19].includes(index);
+        const transparentMask = imageMask && index === 19;
+        const transparentLogo = group.category === 'logo' && [9, 13, 18].includes(index);
+        const textOpacity = group.category === 'wallpaper' && index === 0 ? 90 : 100;
         const background = group.category === 'wallpaper'
-            ? (index % 4 === 2 ? 'gradient' : 'image')
+            ? 'image'
             : group.category === 'logo'
-                ? (transparent ? 'transparent' : index % 2 === 0 ? 'gradient' : useImage ? 'image' : 'solid')
-                : (useImage ? 'image' : index % 2 === 0 ? 'gradient' : 'solid');
-        const mask = group.category === 'wallpaper' && index % 4 !== 1;
-        const outsideMode = index % 4 === 2 ? 'transparent' : index % 4 === 1 ? 'solid' : 'gradient';
+                ? (transparentLogo ? 'transparent' : backgroundPhoto ? 'image' : style.mode)
+                : (backgroundPhoto ? 'image' : style.mode);
+        const maskBackground = transparentMask ? 'transparent' : index === 9 ? 'solid' : 'gradient';
         const imageIndex = index % imageNames.length;
-        const fontIndex = (index + groupIndex) % fontOptions.length;
-        const fillMode = group.category === 'logo' && index === 0
-            ? 'gradient'
-            : fillModes[(index + groupIndex) % fillModes.length];
-        const strokeWidth = index % 5 === 3 ? 5 : index % 4 === 0 ? 2 : 0;
-        const shadowBlur = index % 4 === 1 ? 20 : index % 3 === 0 ? 12 : 5;
+        const font = style ? style.font : fontOptions[0];
+        const strokeWidth = index % 6 === 3 ? 2 : 0;
         const subtitle = group.category === 'banner' && index % 2 === 0
-            ? ['CREATIVE STORIES • NEW EPISODES', 'DESIGN, MAKE, REPEAT', 'FRESH IDEAS EVERY WEEK'][index % 3]
+            ? ['CREATE • INSPIRE • REPEAT', 'DESIGN • MAKE • REPEAT', 'FRESH IDEAS WEEKLY'][index % 3]
             : '';
-        const extraText = group.category === 'logo' && index % 6 === 2
-            ? 'EST. 2026'
-            : group.category === 'banner' && index % 5 === 3
-                ? 'NEW VIDEOS EVERY WEEK'
-                : '';
-        const features = new Set([
-            fillMode === 'split' ? 'Two-color split' : fillMode === 'gradient' ? 'Gradient text' : 'Solid text',
-            fontIndex === 2 ? 'Serif type' : fontIndex === 1 ? 'Display type' : fontIndex === 3 ? 'Rounded type' : 'Sans type',
-            strokeWidth > 0 ? 'Text outline' : 'Soft shadow',
-            mask
-                ? `${outsideMode} outside text`
-                : background === 'image'
-                    ? `${imageNames[imageIndex]} photo`
-                    : background === 'gradient'
-                        ? 'Gradient canvas'
-                        : background === 'transparent'
-                            ? 'Transparent PNG'
-                            : 'Solid canvas'
-        ]);
-        if (group.category === 'wallpaper' && mask) {
-            features.add('Image-filled text');
-            features.add('Image opacity control');
+        const description = group.category === 'wallpaper'
+            ? imageMask
+                ? (transparentMask
+                    ? `A ${photoDescription} photo clipped into the title and exported on transparency.`
+                    : `A ${photoDescription} photo clipped into the title over a ${maskBackground} background.`)
+                : `${index === 0 ? 'The editor starter design' : 'Split-color lettering'} over a ${photoDescription} photo.`
+            : group.category === 'logo'
+                ? (transparentLogo
+                    ? `${style.name} preset applied to a transparent wordmark.`
+                    : `${style.name} preset ${backgroundPhoto ? `over a ${photoDescription} photo` : `on a ${style.mode} canvas`}, using its built-in type style.`)
+                : `${style.name} preset ${backgroundPhoto ? `over a ${photoDescription} photo` : `on a ${style.mode} canvas`}${subtitle ? ' with a short subtitle' : ''}.`;
+        const features = new Set();
+        if (style) {
+            features.add(usesPresetColors ? style.name : `${style.name} colorway`);
+            features.add(usesPresetColors ? 'Built-in preset colors' : 'Custom text colors');
+            features.add(background === 'image' ? 'Photo background' : `${style.mode === 'gradient' ? 'Gradient' : 'Solid'} canvas`);
+            features.add(style.font === fontOptions[1] ? 'Display type' : style.font === fontOptions[2] ? 'Serif type' : style.font === fontOptions[3] ? 'Rounded type' : 'Sans type');
+        } else {
+            features.add(index === 0 ? 'TextBI starter template' : 'Default split-color lettering');
+            features.add(`${photoDescription} photo`);
         }
-        if (group.category === 'wallpaper' && !mask) {
-            features.add(`${['Normal', 'Screen', 'Overlay', 'Multiply', 'Hard Light'][index % 5]} photo blend`);
+        if (imageMask) {
+            features.add('Image-filled text');
+            features.add(transparentMask ? 'Transparent PNG' : 'Color background outside text');
+        } else if (group.category === 'wallpaper') {
+            features.add(`${['Multiply', 'Screen', 'Overlay', 'Hard Light', 'Normal'][index % 5]} photo blend`);
         }
         if (group.category === 'banner') {
             features.add('2560 × 1440 banner');
-            features.add(subtitle ? 'Title + subtitle layers' : 'Safe-area-ready layout');
+            features.add(subtitle ? 'Title + subtitle layers' : 'Centered title');
+            if (backgroundPhoto) {
+                features.add(`${photoDescription} photo background`);
+            }
         }
         if (group.category === 'logo') {
             features.add('1024 × 1024 wordmark');
-            if (background === 'transparent') {
+            if (transparentLogo) {
                 features.add('Transparent background');
             }
         }
-        if (extraText) {
-            features.add('Multiple text layers');
+        if (strokeWidth > 0) {
+            features.add('Text outline');
         }
-        if (index % 3 === 1) {
-            features.add('Custom image framing');
+        if (index % 5 === 2 && group.category !== 'wallpaper') {
+            features.add('Layered text');
         }
-        if (index % 4 === 2) {
-            features.add('Precise text placement');
-        }
-        if (index % 5 === 0) {
-            features.add('Letter spacing');
-        }
-        if (sampleNumber % 7 === 0) {
-            features.add('Text opacity');
-        }
-        if (group.category === 'wallpaper' && mask && outsideMode === 'transparent') {
-            features.add('Transparent PNG');
-        }
-
-        const transparentMask = group.category === 'wallpaper' && mask && outsideMode === 'transparent';
-        const exportFormat = transparent || transparentMask ? 'image/png' : 'image/jpeg';
+        const exportFormat = transparentLogo || transparentMask ? 'image/png' : 'image/jpeg';
         return {
             id,
             name: item[0],
             text: item[1],
-            description: item[2],
+            description,
             category: group.category,
             mode: group.mode,
-            preset: presets[(index + groupIndex) % presets.length],
-            font: fontOptions[fontIndex],
+            preset,
+            font,
             imageIndex,
+            backgroundPhoto: backgroundPhoto || null,
+            imageSource: backgroundPhoto ? 'Unsplash' : group.category === 'wallpaper' ? 'TextBI sample image' : 'not applicable',
             background,
-            backgroundColor: ['#0a1426', '#132033', '#1b1234', '#10271f', '#29132b', '#112535'][index % 6],
+            backgroundColor: style ? style.background : '#172554',
             colorOne: palette[0],
             colorTwo: palette[1],
-            fillMode,
-            textOpacity: [100, 92, 86, 96, 100][index % 5],
-            imageBlend: (index % 5) + 1,
-            imageX: [50, 42, 63, 55, 37][index % 5],
-            imageY: [48, 36, 58, 68, 44][index % 5],
-            imageZoom: [1, 1.2, 1.5, 1.1, 1.35][index % 5],
-            imageMask: mask,
-            maskBackground: outsideMode,
-            maskBackgroundColor: '#101a32',
-            maskOpacity: [100, 78, 92, 65, 88][index % 5],
+            fillMode: 'split',
+            textOpacity,
+            imageBlend: [4, 2, 1, 3, 5][index % 5],
+            imageX: 50,
+            imageY: 50,
+            imageZoom: 1,
+            imageMask,
+            maskBackground,
+            maskBackgroundColor: '#172554',
+            maskOpacity: 100,
             strokeWidth,
             strokeColor: '#08111f',
             shadow: true,
-            shadowBlur,
-            letterSpacing: [-2, 1, 5, -4, 8][index % 5],
-            positionX: [50, 48, 52, 50, 46][index % 5],
-            positionY: group.category === 'wallpaper' ? [50, 43, 55, 48, 59][index % 5] : 50,
+            shadowBlur: 8,
+            letterSpacing: -5,
+            positionX: 50,
+            positionY: 50,
             subtitle,
-            extraText,
+            extraText: '',
             exportFormat,
             features: Array.from(features),
             alt: `${group.category === 'banner' ? 'YouTube banner' : group.category === 'logo' ? 'Text logo' : 'Wallpaper'} sample "${item[1]}" with ${Array.from(features).slice(0, 3).join(', ').toLowerCase()}.`,
-            file: group.category === 'logo' && index === 0
-                ? 'examples/textbi-logo-nova.png'
-                : `showcase/sample-${id}.${exportFormat === 'image/png' ? 'png' : 'jpg'}`
+            file: `showcase/sample-${id}.${exportFormat === 'image/png' ? 'png' : 'jpg'}`
         };
     }));
 }
@@ -244,46 +334,45 @@ async function setColor(page, selector, value) {
 
 async function configureSample(page, sample) {
     await page.locator(`#mode${sample.category === 'wallpaper' ? 'Behind' : sample.category === 'logo' ? 'Logo' : 'Banner'}`).click();
-    if (sample.category !== 'wallpaper') {
+    if (sample.preset) {
         await page.locator(`.design-preset[data-preset="${sample.preset}"]`).click();
     }
-    const sampleImage = page.locator('.sample-images .sample-img').nth(sample.imageIndex);
-    await sampleImage.click();
-    await page.waitForFunction(() => {
-        const status = document.querySelector('#editorStatus').textContent;
-        return status === 'Background image ready.' || status.includes('This sample image cannot be exported');
-    }, null, { timeout: 30000 });
+    if (sample.backgroundPhoto) {
+        const photoUrl = `http://127.0.0.1:43174/assets/showcase/backgrounds/${encodeURIComponent(sample.backgroundPhoto)}`;
+        await page.evaluate((source) => setImageSource(source), photoUrl);
+        await page.waitForFunction((fileName) => {
+            const image = document.querySelector('#uploadedImage');
+            return image.src.endsWith(`/assets/showcase/backgrounds/${fileName}`) &&
+                image.complete &&
+                image.naturalWidth > 0 &&
+                document.querySelector('#editorStatus').textContent === 'Background image ready.';
+        }, sample.backgroundPhoto, { timeout: 30000 });
+    } else {
+        const sampleImage = page.locator('.sample-images .sample-img').nth(sample.imageIndex);
+        await sampleImage.click();
+        await page.waitForFunction(() => {
+            const image = document.querySelector('#uploadedImage');
+            return document.querySelector('#editorStatus').textContent === 'Background image ready.' &&
+                image.complete &&
+                image.naturalWidth > 0;
+        }, null, { timeout: 30000 });
+    }
     const imageStatus = await page.locator('#editorStatus').textContent();
     const imageReady = await page.locator('#uploadedImage').evaluate((image) => image.complete && image.naturalWidth > 0);
     if (imageStatus !== 'Background image ready.' || !imageReady) {
-        throw new Error(`Could not load sample image ${sample.imageIndex + 1}: ${imageStatus}`);
+        throw new Error(`Could not load background photo ${sample.backgroundPhoto || sample.imageIndex + 1}: ${imageStatus}`);
     }
 
     await page.locator('#textInput').fill(sample.text);
     await page.locator('#applyText').click();
-    await page.locator('#fontFamily').selectOption({ label: sample.font === fontOptions[0] ? 'Modern sans' : sample.font === fontOptions[1] ? 'Heavy display' : sample.font === fontOptions[2] ? 'Classic serif' : 'Rounded sans' });
-    await page.locator('#color1Hex').fill(sample.colorOne);
-    await page.locator('#color1Hex').dispatchEvent('change');
-    await page.locator('#color2Hex').fill(sample.colorTwo);
-    await page.locator('#color2Hex').dispatchEvent('change');
-    await page.locator('#layerFillMode').selectOption(sample.fillMode);
-    await setColor(page, '#layerFillColor', sample.colorOne);
-    await setColor(page, '#layerGradientEnd', sample.colorTwo);
-    await page.locator('#layerFillMode').selectOption(sample.fillMode);
-    const canvasTextWidth = sample.category === 'banner' ? 410 : 420;
-    const adaptiveTextSize = Math.min(150, Math.floor(canvasTextWidth / (sample.text.length * 0.64)));
-    await setRange(page, '#textSize', Math.max(28, adaptiveTextSize));
+    if (sample.id !== '001') {
+        await setColor(page, '#color1Hex', sample.colorOne);
+        await setColor(page, '#color2Hex', sample.colorTwo);
+    }
     await setRange(page, '#textOpacity', sample.textOpacity);
     await setRange(page, '#layerStrokeWidth', sample.strokeWidth);
     await setColor(page, '#layerStrokeColor', sample.strokeColor);
-    await setRange(page, '#layerShadowBlur', sample.shadowBlur);
-    await setRange(page, '#layerLetterSpacing', sample.letterSpacing);
-    await setRange(page, '#layerPositionXSlider', sample.positionX);
-    await setRange(page, '#layerPositionYSlider', sample.positionY);
     await setRange(page, '#blendMode', sample.imageBlend);
-    await setRange(page, '#imagePositionX', sample.imageX);
-    await setRange(page, '#imagePositionY', sample.imageY);
-    await setRange(page, '#imageZoom', sample.imageZoom);
 
     if (sample.category === 'wallpaper') {
         const maskControl = page.locator('#wallpaperImageTextMask');
@@ -291,27 +380,22 @@ async function configureSample(page, sample) {
             await maskControl.check();
             await page.locator('#wallpaperMaskBackgroundMode').selectOption(sample.maskBackground);
             await setRange(page, '#wallpaperMaskImageOpacity', sample.maskOpacity);
-            await setColor(page, '#wallpaperMaskBackgroundColor', sample.maskBackgroundColor);
+            if (sample.maskBackground === 'solid') {
+                await setColor(page, '#wallpaperMaskBackgroundColor', sample.maskBackgroundColor);
+            }
         } else {
             await maskControl.uncheck();
         }
     } else {
         await page.locator('#backgroundMode').selectOption(sample.background);
     }
-    await setColor(page, '#backgroundColor', sample.backgroundColor);
 
-    if (sample.subtitle || sample.extraText) {
-        const label = sample.subtitle || sample.extraText;
-        const addButton = sample.subtitle ? '#addSubtitleLayerBtn' : '#addTextLayerBtn';
-        await page.locator(addButton).click();
-        await page.locator('#textInput').fill(label);
+    if (sample.subtitle) {
+        await page.locator('#addSubtitleLayerBtn').click();
+        await page.locator('#textInput').fill(sample.subtitle);
         await page.locator('#applyText').click();
-        await page.locator('#fontFamily').selectOption({ label: sample.category === 'banner' ? 'Modern sans' : 'Classic serif' });
-        const supportTextSize = Math.max(20, Math.min(42, Math.floor(340 / (label.length * 0.62))));
-        await setRange(page, '#textSize', supportTextSize);
-        await setRange(page, '#layerPositionXSlider', 50);
-        await setRange(page, '#layerPositionYSlider', sample.subtitle ? 70 : 82);
-        await setRange(page, '#layerShadowBlur', 10);
+        await setRange(page, '#textSize', 24);
+        await setRange(page, '#layerPositionYSlider', 70);
     }
 
     await page.locator('#downloadBtn').click();
@@ -319,10 +403,12 @@ async function configureSample(page, sample) {
         const image = document.querySelector('#exportPreview');
         return image && image.complete && image.naturalWidth > 0;
     }, null, { timeout: 30000 });
-    if (sample.exportFormat === 'image/jpeg') {
-        await page.locator('#exportFormat').selectOption(sample.exportFormat);
-        await page.waitForFunction(() => document.querySelector('#editorStatus').textContent.startsWith('JPEG preview ready'));
-    }
+    await page.locator('#exportFormat').evaluate((element, format) => {
+        element.value = format;
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+    }, sample.exportFormat);
+    const formatLabel = sample.exportFormat === 'image/png' ? 'PNG' : 'JPEG';
+    await page.waitForFunction((label) => document.querySelector('#editorStatus').textContent.startsWith(`${label} preview ready`), formatLabel);
     const exported = await page.locator('#exportPreview').evaluate(async (image, format) => {
         let blob = await fetch(image.src).then((response) => response.blob());
         if (format === 'image/jpeg') {
@@ -349,8 +435,9 @@ async function configureSample(page, sample) {
             base64: btoa(binary)
         };
     }, sample.exportFormat);
-    if (exported.mime !== sample.exportFormat) {
-        throw new Error(`${sample.id} exported ${exported.mime}; expected ${sample.exportFormat}`);
+    const expectedMime = sample.exportFormat;
+    if (exported.mime !== expectedMime) {
+        throw new Error(`${sample.id} exported ${exported.mime}; expected ${expectedMime}`);
     }
     return exported;
 }
@@ -402,12 +489,6 @@ async function main() {
         await fs.mkdir(outputDirectory, { recursive: true });
         await fs.writeFile(manifestPath, `${JSON.stringify(samples, null, 2)}\n`);
         for (const sample of samples.slice(start, start + limit)) {
-            if (sample.file.startsWith('examples/')) {
-                sample.width = 1024;
-                sample.height = 1024;
-                console.log(`${sample.id}/50 logo: ${sample.name} (using the featured TextBI gradient export)`);
-                continue;
-            }
             await page.locator('#newProjectBtn').click();
             await page.waitForFunction(() => !document.querySelector('#newProjectBtn').disabled);
             const exported = await configureSample(page, sample);
@@ -415,7 +496,7 @@ async function main() {
             await fs.writeFile(target, Buffer.from(exported.base64, 'base64'));
             sample.width = exported.width;
             sample.height = exported.height;
-            console.log(`${sample.id}/50 ${sample.category}: ${sample.name} (${exported.width}×${exported.height}, ${Math.round(Buffer.from(exported.base64, 'base64').length / 1024)} KB)`);
+            console.log(`${sample.id}/${samples.length} ${sample.category}: ${sample.name} (${exported.width}×${exported.height}, ${Math.round(Buffer.from(exported.base64, 'base64').length / 1024)} KB)`);
             await page.locator('#cancelExportBtn').click();
         }
 

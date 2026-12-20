@@ -2,7 +2,8 @@
   "name": "textbi-static-site",
   "private": true,
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "showcase:generate": "node scripts/generate-showcase.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
