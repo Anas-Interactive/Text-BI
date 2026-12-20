@@ -1,0 +1,149 @@
+const { test, expect } = require('@playwright/test');
+
+test('favorite styles persist and their shortcut applies the preset', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('tab', { name: 'Logo' }).click();
+
+    const favoriteButton = page.getByRole('button', { name: 'Add Sunset Glow to favorites' });
+    await favoriteButton.focus();
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('button', { name: 'Remove Sunset Glow from favorites' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Apply favorite style Sunset Glow' })).toBeVisible();
+
+    await page.reload();
+    await page.getByRole('tab', { name: 'Logo' }).click();
+    await expect(page.getByRole('button', { name: 'Remove Sunset Glow from favorites' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Apply favorite style Sunset Glow' }).click();
+    await expect(page.locator('.design-preset[data-preset="sunset"]')).toHaveClass(/active/);
+});
+
+test('logo PNG transparency and JPEG background match their previews', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('tab', { name: 'Logo' }).click();
+    await page.locator('#backgroundMode').selectOption('transparent');
+    await page.getByRole('button', { name: 'Export Image', exact: true }).click();
+    await expect(page.locator('#exportDescription')).toContainText('PNG · 1,024 × 1,024 px · transparent background');
+
+    const png = await page.locator('#exportPreview').evaluate(async (image) => {
+        const blob = await fetch(image.src).then((response) => response.blob());
+        const bitmap = await createImageBitmap(blob);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1;
+        canvas.height = 1;
+        const context = canvas.getContext('2d');
+        context.drawImage(bitmap, 0, 0);
+        return {
+            mime: blob.type,
+            width: bitmap.width,
+            height: bitmap.height,
+            cornerAlpha: context.getImageData(0, 0, 1, 1).data[3]
+        };
+    });
+    expect(png).toEqual({ mime: 'image/png', width: 1024, height: 1024, cornerAlpha: 0 });
+
+    await page.locator('#exportFormat').selectOption('image/jpeg');
+    await expect(page.locator('#exportDescription')).toContainText('JPEG · 1,024 × 1,024 px · white background for JPEG');
+    await page.waitForFunction(() => !document.querySelector('#finalDownloadBtn').disabled);
+    const jpeg = await page.locator('#exportPreview').evaluate(async (image) => {
+        const blob = await fetch(image.src).then((response) => response.blob());
+        const bitmap = await createImageBitmap(blob);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1;
+        canvas.height = 1;
+        const context = canvas.getContext('2d');
+        context.drawImage(bitmap, 0, 0);
+        return {
+            mime: blob.type,
+            width: bitmap.width,
+            height: bitmap.height,
+            cornerAlpha: context.getImageData(0, 0, 1, 1).data[3]
+        };
+    });
+    expect(jpeg).toEqual({ mime: 'image/jpeg', width: 1024, height: 1024, cornerAlpha: 255 });
+});
+
+test('wallpaper dimensions are device-based and banner dimensions stay fixed', async ({ page }) => {
+    await page.goto('/?mode=wallpaper');
+    const wallpaperLabel = await page.evaluate(() => {
+        const ratio = Math.max(1, Number(window.devicePixelRatio) || 1);
+        let width = Math.round(window.screen.width * ratio);
+        let height = Math.round(window.screen.height * ratio);
+        const longestEdge = Math.max(width, height);
+        if (longestEdge > 8192) {
+            const scale = 8192 / longestEdge;
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+        }
+        return `${width.toLocaleString()} × ${height.toLocaleString()} px · Device`;
+    });
+    await expect(page.locator('#canvasDimensions')).toHaveText(wallpaperLabel);
+
+    await page.getByRole('tab', { name: 'YouTube Banner' }).click();
+    await expect(page.locator('#canvasDimensions')).toHaveText('2560 × 1440 px');
+});
+
+test('full-size banner PNG export stays within the 15 second smoke threshold', async ({ page }) => {
+    await page.goto('/?mode=banner');
+    await page.locator('#backgroundMode').selectOption('solid');
+    const startedAt = await page.evaluate(() => performance.now());
+    await page.locator('#downloadBtn').click();
+    await expect(page.locator('#exportDescription')).toContainText('PNG · 2,560 × 1,440 px');
+    const elapsed = await page.evaluate((start) => Math.round(performance.now() - start), startedAt);
+    console.log(`2560 × 1440 PNG preview generated in ${elapsed} ms.`);
+    expect(elapsed).toBeLessThan(15000);
+});
+
+test('all published pages and local example images load', async ({ page }) => {
+    const paths = [
+        '/',
+        '/youtube-banner-maker/',
+        '/logo-maker/',
+        '/text-behind-image/',
+        '/guides/',
+        '/guides/youtube-banner-size/',
+        '/guides/transparent-logo/',
+        '/guides/text-behind-image/',
+        '/guides/wallpaper-with-text/',
+        '/guides/image-filled-text/'
+    ];
+
+    for (const route of paths) {
+        const response = await page.goto(route);
+        expect(response && response.ok(), `${route} should load`).toBeTruthy();
+        await expect(page.locator('h1')).toBeVisible();
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:/);
+        await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+        const structuredData = page.locator('script[type="application/ld+json"]');
+        for (let index = 0; index < await structuredData.count(); index += 1) {
+            await structuredData.nth(index).evaluate((script) => JSON.parse(script.textContent));
+        }
+        const examples = page.locator('.seo-example img, .seo-copy-example img');
+        for (let index = 0; index < await examples.count(); index += 1) {
+            const example = examples.nth(index);
+            await example.scrollIntoViewIfNeeded();
+            await expect.poll(() => example.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+            await expect(example).toHaveAttribute('alt', /.+/);
+        }
+        const internalLinks = await page.locator('a[href]').evaluateAll((anchors) => Array.from(new Set(
+            anchors
+                .map((anchor) => anchor.href)
+                .filter((href) => new URL(href).origin === window.location.origin)
+        )));
+        for (const href of internalLinks) {
+            const linkedPage = await page.request.get(href);
+            expect(linkedPage.ok(), `${route} link ${href} should load`).toBeTruthy();
+        }
+    }
+});
+
+test('favorite controls remain usable without horizontal overflow on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.getByRole('tab', { name: 'Logo' }).click();
+    await page.getByRole('button', { name: 'Add Forest Light to favorites' }).click();
+    const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});

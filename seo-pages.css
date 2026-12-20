@@ -79,6 +79,25 @@ a:focus-visible {
     font-size: 1.15rem;
 }
 
+.seo-example {
+    margin: 28px 0;
+}
+
+.seo-example img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: #0b1020;
+}
+
+.seo-example figcaption {
+    margin-top: 8px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
 .seo-cta {
     display: inline-block;
     margin: 12px 0 20px;

@@ -42,7 +42,9 @@ jobs:
                 "https://anasjdev.github.io/TEXTBI/guides/",
                 "https://anasjdev.github.io/TEXTBI/guides/youtube-banner-size/",
                 "https://anasjdev.github.io/TEXTBI/guides/transparent-logo/",
-                "https://anasjdev.github.io/TEXTBI/guides/text-behind-image/"
+                "https://anasjdev.github.io/TEXTBI/guides/text-behind-image/",
+                "https://anasjdev.github.io/TEXTBI/guides/wallpaper-with-text/",
+                "https://anasjdev.github.io/TEXTBI/guides/image-filled-text/"
               ]
             }' \
             "https://api.indexnow.org/indexnow"

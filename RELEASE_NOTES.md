@@ -9,13 +9,17 @@
 - Clarified that the live design area is an editable canvas with direct text positioning.
 - Added custom TTF, OTF, WOFF, and WOFF2 font uploads, included in saved projects and browser drafts.
 - Added a New project action that optionally prompts users to save first and resets the canvas, autosave draft, and undo/redo history.
+- Added browser-local favorites for the built-in design styles, with one-click shortcuts and no account or project-file dependency.
+- Added real TextBI export examples to the editor and related landing pages, with optimized local image assets and descriptive alternative text.
 - Added local browser draft autosave and recovery, plus PNG/JPEG export previews with actual pixel dimensions, file size, and transparent-logo handling.
 - Replaced the visible Undo/Redo labels with icon-only controls while retaining accessible names and keyboard shortcuts.
 - Added bounded undo/redo history with keyboard shortcuts, image positioning and zoom/crop controls matched in PNG exports, and importable/exportable project JSON files.
-- Added four customizable design presets while preserving the original sample images, plus a sticky mobile project toolbar and larger touch targets.
+- Added seven customizable design presets while preserving the original sample images, plus a sticky mobile project toolbar and larger touch targets.
 - Added focused landing pages for YouTube banners, text logos, and text-behind-image designs, plus a mapped set of candidate search queries.
 - Added canonical page coverage in the sitemap, breadcrumb structured data, and direct links from the landing pages into the selected editor modes.
 - Added focused on-page guidance for free YouTube banner and logo creation, including canvas dimensions, export details, and setup steps.
+- Added wallpaper-with-text and image-filled-text guides with accurate device-size and export-format details.
+- Added Playwright browser regression tests for favorites, exports, dimensions, SEO metadata, links, images, and mobile overflow, with GitHub Actions execution.
 - Added dedicated logo and YouTube banner design modes while retaining the text-behind-image editor.
 - Replaced the first editor tab with Wallpaper mode, which detects the device's physical screen resolution and exports at that size.
 - Added a branded SVG favicon linked from the editor and all three SEO landing pages.
@@ -39,7 +43,7 @@
 - Pointed canonical, Open Graph, structured-data, and sitemap URLs to the Anas Interactive deployment.
 - Restored Image Blend control behavior in Logo and YouTube Banner while keeping preview and export compositing identical.
 - Darkened Logo and YouTube Banner sample or uploaded image backgrounds consistently in preview and export while preserving the Text Behind Image treatment.
-- Added the exact TextBİ and Text Bı brand spellings to page titles, descriptions, structured data, and crawlable copy for better brand-query discovery.
+- Standardized the product name to TextBI across page titles, descriptions, structured data, and crawlable copy.
 - Added explicit WebSite and organization entity metadata, language/accessibility details, and documented Google/Bing sitemap submission steps.
 - Added sitemap autodiscovery, verified last-modified dates, and main WebPage entities for all four indexable pages.
 - Added IndexNow verification and canonical URL submission support for faster Bing discovery.
