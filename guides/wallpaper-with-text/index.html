@@ -87,5 +87,16 @@
         </main>
         <footer class="seo-footer">Guide maintained by Anas Interactive. TextBI's wallpaper size follows the current browser device, not a chosen target device.</footer>
     </div>
+<script>
+  fetch("https://script.google.com/macros/s/AKfycbwA_eUcVgzPDm3qVD74U6K4Ih_3zAcme3fgBiBcReWwNS4qZSHT7seBasIoMF3SzaMy/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      site: window.location.hostname,
+      page: window.location.pathname,
+      referrer: document.referrer
+    })
+  });
+</script>
 </body>
 </html>
